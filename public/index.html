@@ -32,7 +32,9 @@
             <span data-i18n="mode">Mode</span>
             <select id="opt-mode">
               <option value="serverless" data-i18n="modeServerless">Serverless</option>
-              <option value="server" data-i18n="modeServer">Server (artist and year)</option>
+              <option value="server" data-i18n="modeServer">
+                Server (Spotify artist and year)
+              </option>
             </select>
           </label>
           <!-- Shown while looking for server.py, and whenever Serverless is the mode -->
@@ -40,7 +42,9 @@
             Looking for a server…
           </p>
           <p id="note-serverless" class="note" hidden>
-            <strong data-i18n="serverlessLead">Serverless: no artist or year.</strong>
+            <strong data-i18n="serverlessLead"
+              >Serverless: no artist or year for Spotify songs.</strong
+            >
             <span data-i18n="serverlessWhy"
               >Spotify only lets the browser read the title and cover.</span
             >
@@ -61,14 +65,14 @@
             <input id="opt-countdown" type="number" min="0" max="10" step="1" inputmode="numeric" />
           </label>
           <label class="option">
-            <span data-i18n="previewOnly">Preview only (30 s)</span>
+            <span data-i18n="previewOnly">Spotify: preview only (30 s)</span>
             <input id="opt-preview" type="checkbox" />
           </label>
           <div id="full-song-note" class="note" hidden>
             <p>
               <span data-i18n="fullSongNote"
-                >⚠ The full song needs a Spotify login in this browser, and it only plays in a
-                computer browser other than Safari. Otherwise, the preview plays.</span
+                >⚠ The full Spotify song needs a Spotify login in this browser, and it only plays in
+                a computer browser other than Safari. Otherwise, the preview plays.</span
               >
               <a
                 href="https://accounts.spotify.com/login"
@@ -111,7 +115,7 @@
       <div class="scan-bottom">
         <p class="scan-hint" data-i18n="scanHint">Point at a card's QR code</p>
         <p id="scan-error" class="scan-error" hidden></p>
-        <!-- Alternative to the QR: paste a Spotify link -->
+        <!-- Alternative to the QR: paste a Spotify or YouTube link -->
         <form id="link-form" class="link-form" autocomplete="off">
           <input
             id="link-input"
@@ -119,8 +123,8 @@
             inputmode="url"
             spellcheck="false"
             autocapitalize="off"
-            placeholder="Or paste a Spotify link"
-            aria-label="Spotify link"
+            placeholder="Or paste a Spotify or YouTube link"
+            aria-label="Song link"
             data-i18n-placeholder="pasteLink"
             data-i18n-aria-label="linkLabel"
           />
@@ -186,17 +190,21 @@
       </div>
     </section>
 
-    <!-- Spotify player. It must be on screen to play by itself, so on the song
-         screen it sits under #stage, which covers it. It never leaves the page. -->
-    <div id="spotify" class="spotify"></div>
+    <!-- The player (Spotify or YouTube). It must be on screen to play by itself, so on
+         the song screen it sits under #stage, which covers it. It never leaves the page. -->
+    <div id="player" class="player"></div>
 
-    <!-- Animation on the song screen; also the cover over the Spotify player. The cover
-         always shows where the song comes from: the Spotify logo stays visible. -->
+    <!-- Animation on the song screen; also the cover over the player. The cover
+         always shows where the song comes from: the service's logo stays visible. -->
     <div id="stage" class="stage">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-      <p class="provider">
+      <p class="provider" data-provider="spotify">
         <img src="logos/spotify.svg" alt="" width="24" height="24" />
         <strong data-i18n="onSpotify">Playing on Spotify</strong>
+      </p>
+      <p class="provider" data-provider="youtube">
+        <img src="logos/youtube.svg" alt="" width="24" height="24" />
+        <strong data-i18n="onYoutube">Playing on YouTube</strong>
       </p>
     </div>
 

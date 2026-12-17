@@ -403,7 +403,7 @@ body[data-screen='start'] .btn-home {
 }
 
 /* ---------- Song ----------
-   #stage (animation) and #spotify (player) take exactly the same place at the
+   #stage (animation) and #player (Spotify or YouTube) take exactly the same place at the
    top of the song screen: the animation sits on top and covers the player. */
 #screen-song {
   padding-top: calc(var(--top) + var(--home-h) + var(--stage-h) + 1.5rem);
@@ -413,8 +413,13 @@ body[data-screen='start'] .btn-home {
   margin-top: 0;
 }
 
+/* YouTube requires embedded players of at least 200 × 200 px. */
+body[data-provider='youtube'] {
+  --stage-h: 200px;
+}
+
 .stage,
-.spotify {
+.player {
   position: fixed;
   top: calc(var(--top) + var(--home-h)); /* below ← Home */
   left: 50%;
@@ -426,20 +431,20 @@ body[data-screen='start'] .btn-home {
 }
 
 /* Off screen, but rendered, until the song screen shows it. */
-.spotify {
+.player {
   z-index: 1;
   left: -10000px;
   transform: none;
 }
 
-.spotify iframe {
+.player iframe {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-body[data-screen='song'] .spotify {
+body[data-screen='song'] .player {
   left: 50%;
   transform: translateX(-50%);
 }
@@ -459,13 +464,14 @@ body[data-screen='song'] .stage {
   display: flex;
 }
 
-/* Where the song comes from: the service's logo stays visible while the player is covered. */
+/* Where the song comes from: the service's logo stays visible while the player is covered.
+   Only the one of the song on screen shows (body[data-provider], set by app.js). */
 .provider {
   position: absolute;
   top: 12px;
   left: 0;
   right: 0;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -474,13 +480,18 @@ body[data-screen='song'] .stage {
   color: var(--fg);
 }
 
+body[data-provider='spotify'] .provider[data-provider='spotify'],
+body[data-provider='youtube'] .provider[data-provider='youtube'] {
+  display: flex;
+}
+
 .provider img {
   display: block;
   width: 24px;
   height: 24px;
 }
 
-/* "Reveal": the animation goes away and the Spotify player shows. */
+/* "Reveal": the animation goes away and the player shows. */
 body.revealed .stage {
   display: none;
 }

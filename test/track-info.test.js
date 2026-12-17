@@ -1,8 +1,14 @@
 import { afterEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchTrackInfo, fromOEmbed, fromServer } from '../public/js/track-info.js';
+import {
+  fetchTrackInfo,
+  fromOEmbed,
+  fromServer,
+  fromYouTubeOEmbed,
+} from '../public/js/track-info.js';
 
 const ID = '7AmmMC5pdRc6nyvbZXvnOp';
+const SONG = { provider: 'spotify', id: ID };
 const COVER = 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02cover';
 const realFetch = globalThis.fetch;
 const realWarn = console.warn;
@@ -46,7 +52,7 @@ test('returns null when the oEmbed response has nothing useful', () => {
 
 test('asks oEmbed for the track link', async () => {
   const urls = stubFetch(() => Response.json({ title: 'Obertura', thumbnail_url: COVER }));
-  const info = await fetchTrackInfo(ID);
+  const info = await fetchTrackInfo(SONG);
   assert.equal(info.title, 'Obertura');
   assert.equal(
     urls[0],
@@ -56,15 +62,15 @@ test('asks oEmbed for the track link', async () => {
 
 test('returns null instead of throwing when the data cannot be fetched', async () => {
   stubFetch(() => new Response('Not found', { status: 404 }));
-  assert.equal(await fetchTrackInfo(ID), null);
+  assert.equal(await fetchTrackInfo(SONG), null);
 
   stubFetch(() => {
     throw new TypeError('Failed to fetch');
   });
-  assert.equal(await fetchTrackInfo(ID), null);
+  assert.equal(await fetchTrackInfo(SONG), null);
 
   stubFetch(() => new Response('<html>', { status: 200 }));
-  assert.equal(await fetchTrackInfo(ID), null);
+  assert.equal(await fetchTrackInfo(SONG), null);
 });
 
 test('maps the server response', () => {
@@ -86,7 +92,7 @@ test('asks the server when there is one', async () => {
   const urls = stubFetch(() =>
     Response.json({ id: ID, title: 'Obertura', artist: 'Carpa Negra', year: 2022, cover: COVER }),
   );
-  const info = await fetchTrackInfo(ID, { serverUrl: 'https://server.example/' });
+  const info = await fetchTrackInfo(SONG, { serverUrl: 'https://server.example/' });
   assert.deepEqual(urls, [`https://server.example/api/track?id=${ID}`]);
   assert.equal(info.artist, 'Carpa Negra');
   assert.equal(info.year, 2022);
@@ -102,9 +108,53 @@ test('uses oEmbed when the server fails or has no data', async () => {
         ? Response.json({ title: 'Obertura', thumbnail_url: COVER })
         : serverAnswer(),
     );
-    const info = await fetchTrackInfo(ID, { serverUrl: '' });
+    const info = await fetchTrackInfo(SONG, { serverUrl: '' });
     assert.equal(urls.length, 2);
     assert.equal(urls[0], `api/track?id=${ID}`);
     assert.deepEqual(info, { title: 'Obertura', artist: null, year: null, cover: COVER });
   }
+});
+
+const VIDEO = { provider: 'youtube', id: 'dQw4w9WgXcQ' };
+const THUMBNAIL = 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg';
+
+test("maps YouTube's oEmbed response, without ' - Topic' in the channel", () => {
+  assert.deepEqual(
+    fromYouTubeOEmbed({
+      title: 'Obertura',
+      author_name: 'Carpa Negra - Topic',
+      thumbnail_url: THUMBNAIL,
+    }),
+    { title: 'Obertura', artist: 'Carpa Negra', year: null, cover: THUMBNAIL },
+  );
+  assert.deepEqual(fromYouTubeOEmbed({ title: 'Obertura', author_name: ' ' }), {
+    title: 'Obertura',
+    artist: null,
+    year: null,
+    cover: null,
+  });
+  for (const data of [null, {}, { author_name: 'Carpa Negra' }]) {
+    assert.equal(fromYouTubeOEmbed(data), null, JSON.stringify(data));
+  }
+});
+
+test("asks YouTube's oEmbed for a video, even with a server", async () => {
+  const urls = stubFetch(() =>
+    Response.json({ title: 'Obertura', author_name: 'Carpa Negra', thumbnail_url: THUMBNAIL }),
+  );
+  const info = await fetchTrackInfo(VIDEO, { serverUrl: '' });
+  assert.deepEqual(urls, [
+    `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=dQw4w9WgXcQ')}`,
+  ]);
+  assert.deepEqual(info, {
+    title: 'Obertura',
+    artist: 'Carpa Negra',
+    year: null,
+    cover: THUMBNAIL,
+  });
+});
+
+test('returns null when the video data cannot be fetched', async () => {
+  stubFetch(() => new Response('Unauthorized', { status: 401 })); // e.g. embedding not allowed
+  assert.equal(await fetchTrackInfo(VIDEO), null);
 });

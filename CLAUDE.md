@@ -4,7 +4,7 @@ Guidance for Claude Code (and other AI coding agents) working in this repository
 
 ## Project
 
-Guessify is a music guesser that runs in a phone's browser. Each card has a QR code with a Spotify track link; Guessify scans it, plays the song for a few seconds with the cover hidden, and then lets everyone reveal it.
+Guessify is a music guesser that runs in a phone's browser. Each card has a QR code with a Spotify track or YouTube video link; Guessify scans it, plays the song for a few seconds with the cover hidden, and then lets everyone reveal it.
 
 **[`SPECS.md`](SPECS.md) is the source of truth for what Guessify must do**, in build order.
 
@@ -18,13 +18,17 @@ public/            everything that is published (GitHub Pages serves only this f
   js/config.js     SERVER_URL: where server.py is ('' = same address as the page)
   js/i18n.js       every user-facing text (en, ca); data-i18n* attributes and t('key'); data-i18n-html only for our own markup (instructions)
   js/settings.js   options: defaults, validation, localStorage (pure, unit-tested)
-  js/player.js     Spotify embed via the iFrame API; preview = credentialless iframe
+  js/player.js     picks the player for each song (same interface for every service)
+  js/spotify-player.js  Spotify embed via the iFrame API; preview = credentialless iframe
+  js/youtube-player.js  YouTube embed via the IFrame Player API (always the full video)
   js/server.js     detects server.py (GET api/ping)
-  js/track-info.js song data for Reveal: server.py, or Spotify oEmbed (title + cover)
+  js/track-info.js song data for Reveal: server.py, or Spotify/YouTube oEmbed
   js/version.js    VERSION shown on the start screen (must match package.json)
+  js/links.js      which service a scanned/pasted link is (pure, unit-tested)
   js/spotify.js    pure functions for Spotify links (no browser APIs, unit-tested)
+  js/youtube.js    pure functions for YouTube links: video id and start time (unit-tested)
   icon.svg         logo and favicon
-  logos/           the Spotify icon, shown on the cover while a song plays (Simple Icons, CC0)
+  logos/           the Spotify and YouTube icons, shown on the cover while a song plays (Simple Icons, CC0)
   vendor/          third-party code copied as-is (qr-scanner); never edit, not linted
 server.py          optional server: serves public/ + /api/track, /api/ping (stdlib only)
 test/              unit tests: *.test.js (node --test), test_server.py (unittest)
@@ -49,8 +53,8 @@ python3 -m unittest discover -s test   # Python tests
 - **No build step.** Plain HTML, CSS and JavaScript served as-is from `public/`. Node.js is for dev tools only; don't add runtime npm dependencies or bundlers.
 - **English everywhere** in code, identifiers, comments, commit messages, PRs and docs. User-facing texts are the exception: they live in `public/js/i18n.js`, in English and Catalan. Never hard-code a visible text: add a key to both languages and use `data-i18n` in HTML or `t('key')` in JavaScript (`test/i18n.test.js` checks it).
 - **Python standard library only** in `server.py`: no runtime pip dependencies, so it runs anywhere with Python 3.10+.
-- **Spotify only.** Playback goes through the Spotify embed (iFrame API); no other music providers, including for metadata.
-- **Their terms.** The README's _How Guessify uses Spotify_ lists the ways Guessify uses the Spotify player that may not fit every point of its terms: keep it up to date when a change adds or removes one.
+- **Spotify and YouTube only.** Playback goes through their official embeds (Spotify's iFrame API, YouTube's IFrame Player API), and song data comes from those same services; no other music providers, including for metadata.
+- **Their terms.** The README's _How Guessify uses Spotify and YouTube_ lists the ways Guessify uses their players that may not fit every point of their terms: keep it up to date when a change adds or removes one.
 - **Testable logic.** Keep logic that doesn't need the browser (parsing, formatting) in pure functions and cover it in `test/`.
 - **No CDNs.** Third-party browser code is copied into `public/vendor/<name>/` with its license, and listed in the README.
 - **Keep it simple.** Small, readable functions; no frameworks. Prefer the smallest change that solves the problem.

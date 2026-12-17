@@ -29,12 +29,3 @@ export function parseSpotifyTrack(text) {
   const id = /^(?:\/intl-[a-z-]+)?(?:\/embed)?\/track\/([^/]+)\/?$/i.exec(url.pathname)?.[1];
   return id && TRACK_ID.test(id) ? { id } : { error: 'not-a-track' };
 }
-
-/**
- * Takes the link out of a pasted text. Sharing a song from an app often
- * adds words around it ("Listen to … on Spotify: https://…").
- */
-export function extractLink(text) {
-  const value = String(text).trim();
-  return /https?:\/\/\S+|spotify:track:\S+/.exec(value)?.[0] ?? value;
-}
