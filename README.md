@@ -6,6 +6,18 @@ A music guesser that runs in your phone's browser: each card has a QR code with 
 
 > 🚧 **Work in progress.** Guessify is being built step by step.
 
+## Development
+
+Guessify itself is plain HTML, CSS and JavaScript, with no build step. Node.js (22+) is only needed for the development tools:
+
+```sh
+npm install        # install the dev tools (Prettier, ESLint)
+npm run check      # lint + format check (the same as CI)
+npm run format     # format all files
+```
+
+Every pull request runs these checks on GitHub Actions.
+
 ## License
 
 [MIT](LICENSE) © 2026 Carles Sole Grau
