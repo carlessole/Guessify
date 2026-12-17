@@ -55,30 +55,40 @@ In YouTube, _Share → Start at_ makes this link for you.
 Guessify is a personal, non-profit project, made to enjoy music cards at home with family and friends, with physical cards around one phone.
 
 - **No money involved.** It is free and has no ads, no paid features, no donations and no sponsors. Nobody earns anything from it.
-- **No music is copied.** Guessify doesn't host, download, record or redistribute any song or cover. Every song plays through the official Spotify embedded player, streamed by Spotify itself, as on any web page that embeds it.
-- **Only public addresses.** Each card holds the song's public link, the same one Spotify gives with _Share_ and that anyone can open in a browser. Guessify only uses the public addresses that a browser would use for that song: the official embedded player (`open.spotify.com/embed/…`), the public oEmbed (title and cover), and, in Server mode, the song's public Spotify embed page. It uses no private APIs, keys, logins or accounts of its own, and it doesn't get around any restriction: what can't be played in a browser can't be played in Guessify either.
-- **Rights holders stay in control.** Only what Spotify allows to be embedded can be played. By default, Spotify plays its own 30-second preview, and the full song needs your own Spotify account.
-- **The source is always visible.** While the song plays, the player is covered so that everyone guesses by ear, but the Spotify logo stays on screen. **Reveal** shows the official player, with its links to the song on Spotify, plus the title and cover Spotify gives.
-- **Light on the services.** Song data is asked for one song at a time, only when a card is scanned or a link is pasted, through Spotify's public oEmbed; the optional `server.py` reads one public Spotify page per song and keeps it in memory.
+- **No music is copied.** Guessify doesn't host, download, record or redistribute any song, video or cover. Every song plays through the official Spotify or YouTube embedded player, streamed by Spotify or YouTube themselves, as on any web page that embeds them.
+- **Only public addresses.** Each card holds the song's public link, the same one Spotify or YouTube gives with _Share_ and that anyone can open in a browser. Guessify only uses the public addresses that a browser would use for that song: the official embedded player (`open.spotify.com/embed/…`, `youtube.com/embed/…`), the public oEmbed (title and cover), and, in Server mode, the song's public Spotify embed page. It uses no private APIs, keys, logins or accounts of its own, and it doesn't get around any restriction: what can't be played in a browser can't be played in Guessify either.
+- **Rights holders stay in control.** Only what Spotify and YouTube allow to be embedded can be played: if a video's owner turns embedding off, Guessify shows an error and doesn't play it. YouTube's ads play untouched; nothing is blocked or skipped. By default, Spotify plays its own 30-second preview, and the full song needs your own Spotify account.
+- **The source is always visible.** While the song plays, the player is covered so that everyone guesses by ear, but the Spotify or YouTube logo stays on screen. **Reveal** shows the official player, with its links to the song on Spotify or YouTube, plus the title and cover those services give.
+- **Light on the services.** Song data is asked for one song at a time, only when a card is scanned or a link is pasted, through Spotify's and YouTube's public oEmbed; the optional `server.py` reads one public Spotify page per song and keeps it in memory.
 - **Your own cards.** It comes with no cards, artwork or content: the cards are your own, made from your own song links.
 - **No personal data.** See [Privacy and terms](#privacy-and-terms).
 - **Open source.** All the code is public under the [MIT License](LICENSE), so anyone can check what it does.
 
-If you are a rights holder, or from Spotify, and something here concerns you, please [open an issue](https://github.com/carlessole/guessify/issues): it will be answered, and Guessify will be changed or the feature removed if needed.
+If you are a rights holder, or from Spotify or YouTube, and something here concerns you, please [open an issue](https://github.com/carlessole/guessify/issues): it will be answered, and Guessify will be changed or the feature removed if needed.
 
-### How Guessify uses Spotify
+### How Guessify uses Spotify and YouTube
 
-Guessify plays every song through Spotify's official embedded player. So that everyone can guess by ear, it uses the player in a few particular ways, listed here for transparency:
+Guessify plays every song through the official Spotify and YouTube embedded players. So that everyone can guess by ear, it uses them in a few particular ways, listed here for transparency:
+
+**Spotify**
 
 - While the song plays, the player is covered, so its cover art and song details are not visible. The Spotify logo stays on screen the whole time, so it is always clear that the song comes from Spotify, and **Reveal** uncovers the full player.
 - **Preview only** opens the player without the browser's Spotify cookies (a `credentialless` iframe), so it plays Spotify's 30-second preview even if someone is logged in.
 - In Server mode, `server.py` reads the song's public Spotify embed page to get the artist and year.
 
-Not every point of [Spotify's developer terms](https://developer.spotify.com/policy) was written with this kind of use in mind. Guessify is a small, non-profit project for personal use, and these choices are noted here openly. If Spotify or a rights holder has any concern, we will gladly change or remove whatever they ask.
+**YouTube**
+
+- While the video plays, the player is covered, with the YouTube logo on screen the whole time, and **Reveal** uncovers it. The video itself plays unchanged behind the cover.
+- The video starts by itself after a card is scanned.
+- If YouTube shows an ad, it plays untouched, but it can't be skipped while the player is covered.
+
+Not every point of the services' developer terms ([Spotify](https://developer.spotify.com/policy), [YouTube](https://developers.google.com/youtube/terms/developer-policies)) was written with this kind of use in mind. Guessify is a small, non-profit project for personal use, and these choices are noted here openly. If Spotify, YouTube or a rights holder has any concern, we will gladly change or remove whatever they ask.
 
 ## Privacy and terms
 
-Guessify collects no personal data: no accounts, no analytics and no cookies of its own. The options and the language are saved only in the browser, and the camera is only used in the browser to read QR codes. The songs play, and their data for Reveal is read, through the official Spotify player, which follows the [Spotify Privacy Policy](https://www.spotify.com/legal/privacy-policy/). In Server mode, the id of each Spotify song is also sent to `server.py`. Playing Spotify songs means agreeing to the [Spotify Terms of Use](https://www.spotify.com/legal/end-user-agreement/). The start screen has a **Privacy and terms** section that says the same, in English and Catalan.
+Guessify collects no personal data: no accounts, no analytics and no cookies of its own. The options and the language are saved only in the browser, and the camera is only used in the browser to read QR codes. The songs play, and their data for Reveal is read, through the official Spotify and YouTube players, which follow their own [Spotify](https://www.spotify.com/legal/privacy-policy/) and [Google](https://policies.google.com/privacy) privacy policies. In Server mode, the id of each Spotify song is also sent to `server.py`. Playing YouTube videos means agreeing to the [YouTube Terms of Service](https://www.youtube.com/t/terms), and playing Spotify songs, to the [Spotify Terms of Use](https://www.spotify.com/legal/end-user-agreement/). The start screen has a **Privacy and terms** section that says the same, in English and Catalan.
+
+YouTube videos may sometimes start with an ad. It can't be skipped, because the player is covered while the song plays; if it happens often, [open an issue](https://github.com/carlessole/guessify/issues) and we'll look for a way to handle it. While a YouTube video is on screen, the player is 200 px tall, YouTube's minimum for embedded players.
 
 ## Development
 

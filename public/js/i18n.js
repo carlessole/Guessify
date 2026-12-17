@@ -79,7 +79,8 @@ export const TEXTS = {
         <li><b>YouTube videos:</b> <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code> or
           <code>music.youtube.com/watch?v=…</code>. A start time in the link starts the song
           there (see below). YouTube always plays the full song, with no account, but it may
-          show an ad first; Reveal shows the title and the channel, never the year.</li>
+          show an ad first (see below); Reveal shows the title and the channel, never the
+          year.</li>
       </ul>
       <p>Other services don't work.</p>
       <h3>Start a YouTube video at a given second</h3>
@@ -112,25 +113,30 @@ export const TEXTS = {
       <ul>
         <li><b>No sound:</b> tap <b>▶ Tap to play</b> if it appears, and check the volume.</li>
         <li><b>No camera:</b> allow the camera for this page in the browser, or paste the link.</li>
+        <li><b>An ad plays (YouTube):</b> a YouTube video may sometimes start with an ad. It
+          can't be skipped, because the player is covered: wait for it to end. If it happens
+          often, tell us on <a href="https://github.com/carlessole/guessify/issues" target="_blank" rel="noopener">GitHub</a> and we'll look for a way to handle it.</li>
       </ul>`,
     privacy: 'Privacy and terms',
     privacyBody: `
       <p>Guessify collects no personal data: no accounts, no analytics and no cookies of its
         own. The options and the language are saved only in this browser. The camera is only
         used here, in the browser, to read QR codes: no image leaves the phone.</p>
-      <p>The songs play, and their data for <b>Reveal</b> is read, through Spotify, whose
-        player may use its own cookies and collect data under its own policy:
-        <a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener">Spotify Privacy Policy</a>.
+      <p>The songs play, and their data for <b>Reveal</b> is read, through Spotify and YouTube,
+        whose players may use their own cookies and collect data under their own policies:
+        <a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener">Spotify Privacy Policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
         In <b>Server</b> mode, the id of each Spotify song is also sent to the Guessify server,
         to get its artist and year.</p>
       <p>Guessify only uses the public addresses that a browser would use for each song: the
-        link on the card (the same one Spotify gives with <i>Share</i>), its official player
-        and its public song data. It uses no private APIs, keys or accounts of its own, and
-        what can't be played in a browser can't be played here either.</p>
-      <p>By playing Spotify songs, you agree to the <a href="https://www.spotify.com/legal/end-user-agreement/" target="_blank" rel="noopener">Spotify Terms of Use</a>.</p>
-      <p>Guessify is a free, non-profit hobby project, not affiliated with Spotify. It uses
-        Spotify's official player (<a href="https://github.com/carlessole/guessify#how-guessify-uses-spotify" target="_blank" rel="noopener">more about it</a>). If Spotify or a rights holder has any concern, we will
-        gladly change or remove whatever they ask.</p>`,
+        link on the card (the same one Spotify or YouTube gives with <i>Share</i>), their official
+        player and their public song data. It uses no private APIs, keys or accounts of its own,
+        and what can't be played in a browser can't be played here either.</p>
+      <p>By playing YouTube videos, you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>;
+        by playing Spotify songs, to the <a href="https://www.spotify.com/legal/end-user-agreement/" target="_blank" rel="noopener">Spotify Terms of Use</a>.</p>
+      <p>Guessify is a free, non-profit hobby project, not affiliated with Spotify or YouTube.
+        It uses their official players (<a href="https://github.com/carlessole/guessify#how-guessify-uses-spotify-and-youtube" target="_blank" rel="noopener">more about it</a>). If Spotify,
+        YouTube or a rights holder has any concern, we will gladly change or remove whatever
+        they ask.</p>`,
     home: '← Home',
     playAgain: '↻ Play again',
     onSpotify: 'Playing on Spotify',
@@ -203,7 +209,8 @@ export const TEXTS = {
         <li><b>Vídeos de YouTube:</b> <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code> o
           <code>music.youtube.com/watch?v=…</code>. Si l'enllaç porta un temps d'inici, la cançó
           comença allà (mira més avall). YouTube sempre posa la cançó sencera, sense compte,
-          però pot posar un anunci abans; Revela mostra el títol i el canal, mai l'any.</li>
+          però pot posar un anunci abans (mira més avall); Revela mostra el títol i el canal, mai
+          l'any.</li>
       </ul>
       <p>Altres serveis no funcionen.</p>
       <h3>Començar un vídeo de YouTube en un segon concret</h3>
@@ -241,6 +248,9 @@ export const TEXTS = {
           volum.</li>
         <li><b>No va la càmera:</b> dona permís de càmera a aquesta pàgina al navegador, o
           enganxa l'enllaç.</li>
+        <li><b>Surt un anunci (YouTube):</b> de vegades, un vídeo de YouTube pot començar amb un
+          anunci. No es pot saltar, perquè el reproductor està tapat: espera que acabi. Si passa
+          sovint, digues-ho a <a href="https://github.com/carlessole/guessify/issues" target="_blank" rel="noopener">GitHub</a> i ja estudiarem com solucionar-ho.</li>
       </ul>`,
     privacy: 'Privacitat i condicions',
     privacyBody: `
@@ -248,21 +258,24 @@ export const TEXTS = {
         pròpies. Les opcions i l'idioma només es desen en aquest navegador. La càmera només es
         fa servir aquí, al navegador, per llegir els QR: cap imatge surt del mòbil.</p>
       <p>Les cançons sonen, i les seves dades per a <b>Revela</b> es llegeixen, a través de
-        Spotify, el reproductor del qual pot fer servir les seves pròpies galetes i recollir
-        dades segons la seva política:
-        <a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener">política de privacitat de Spotify</a>.
-        En el mode <b>Amb servidor</b>, l'identificador de cada cançó de Spotify també s'envia
-        al servidor de Guessify per obtenir-ne l'artista i l'any.</p>
+        Spotify i YouTube, els reproductors dels quals poden fer servir les seves pròpies galetes
+        i recollir dades segons les seves polítiques:
+        <a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener">política de privacitat de Spotify</a> i
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacitat de Google</a>. En el mode <b>Amb servidor</b>,
+        l'identificador de cada cançó de Spotify també s'envia al servidor de Guessify per
+        obtenir-ne l'artista i l'any.</p>
       <p>Guessify només fa servir les adreces públiques que faria servir un navegador per a cada
-        cançó: l'enllaç de la carta (el mateix que dona Spotify amb <i>Comparteix</i>), el seu
-        reproductor oficial i les dades públiques de la cançó. No fa servir cap API privada,
-        clau ni compte propi, i el que no es pot reproduir en un navegador tampoc es pot
+        cançó: l'enllaç de la carta (el mateix que dona Spotify o YouTube amb <i>Comparteix</i>),
+        el seu reproductor oficial i les dades públiques de la cançó. No fa servir cap API
+        privada, clau ni compte propi, i el que no es pot reproduir en un navegador tampoc es pot
         reproduir aquí.</p>
-      <p>En reproduir cançons de Spotify, acceptes les
+      <p>En reproduir vídeos de YouTube, acceptes les
+        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">condicions del servei de YouTube</a>; en reproduir cançons de Spotify, les
         <a href="https://www.spotify.com/legal/end-user-agreement/" target="_blank" rel="noopener">condicions d'ús de Spotify</a>.</p>
       <p>Guessify és un projecte personal, gratuït i sense ànim de lucre, sense cap relació amb
-        Spotify. Fa servir el seu reproductor oficial (<a href="https://github.com/carlessole/guessify#how-guessify-uses-spotify" target="_blank" rel="noopener">més informació</a>). Si Spotify o algun titular de drets té
-        qualsevol inquietud, canviarem o traurem de bon grat el que ens demanin.</p>`,
+        Spotify ni YouTube. Fa servir els seus reproductors oficials (<a href="https://github.com/carlessole/guessify#how-guessify-uses-spotify-and-youtube" target="_blank" rel="noopener">més informació</a>). Si Spotify, YouTube
+        o algun titular de drets té qualsevol inquietud, canviarem o traurem de bon grat el que
+        ens demanin.</p>`,
     home: '← Inici',
     playAgain: '↻ Torna-la a posar',
     onSpotify: 'Sonant a Spotify',

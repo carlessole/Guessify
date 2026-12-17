@@ -12,7 +12,7 @@ Milestones follow the build order.
 - [x] **Start** opens the scanner.
 - [x] Shows the version at the bottom, linked to its release notes on GitHub.
 - [x] Has an **Instructions** section (collapsed by default) explaining how it works, which QR codes work, preview vs full song, and the two modes.
-- [x] Has a **Privacy and terms** section (collapsed by default), in English and Catalan: Guessify collects no personal data and has no cookies of its own; the options are saved only in the browser; the camera is only used in the browser to read QR codes; in Server mode the song id is sent to the server; only the public addresses a browser would use for each song are used, with no private APIs, keys or accounts of its own; the Spotify player follows its own privacy policy (linked); playing Spotify songs means agreeing to the Spotify Terms of Use (linked); Guessify is a free, non-profit hobby project that uses Spotify's official player (linked to the README), and anything Spotify or a rights holder asks us to change or remove will be.
+- [x] Has a **Privacy and terms** section (collapsed by default), in English and Catalan: Guessify collects no personal data and has no cookies of its own; the options are saved only in the browser; the camera is only used in the browser to read QR codes; in Server mode the song id is sent to the server; only the public addresses a browser would use for each song are used, with no private APIs, keys or accounts of its own; the Spotify and YouTube players follow their own privacy policies (linked); playing YouTube videos and Spotify songs means agreeing to the YouTube Terms of Service and the Spotify Terms of Use (linked); Guessify is a free, non-profit hobby project that uses their official players (linked to the README), and anything Spotify, YouTube or a rights holder asks us to change or remove will be.
 
 ## 2. Scanner
 
@@ -95,9 +95,9 @@ Milestones follow the build order.
 - [x] A video that can't be played in an embed (removed, private or not allowed by its owner) shows an error screen that says so.
 - [x] The instructions and the scanner texts mention YouTube links.
 - [x] The player is at least 200 × 200 px while a YouTube video is on screen (YouTube's minimum for embedded players).
-- [ ] The instructions say that a YouTube video may start with an ad that can't be skipped (the player is covered), and that if it happens often we'll look for a way to handle it.
+- [x] The instructions say that a YouTube video may start with an ad that can't be skipped (the player is covered), and that if it happens often we'll look for a way to handle it.
 - [x] While the player is covered, the cover shows the YouTube logo and "Playing on YouTube", like the Spotify logo for Spotify songs.
-- [ ] The **Privacy and terms** section and the README also cover YouTube: the Google Privacy Policy and the YouTube Terms of Service (linked).
+- [x] The **Privacy and terms** section and the README also cover YouTube: the Google Privacy Policy and the YouTube Terms of Service (linked).
 
 ## Out of scope
 
