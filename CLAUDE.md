@@ -34,7 +34,7 @@ python3 -m http.server -d public     # run Guessify locally (http://localhost:80
 - **Spotify only.** Playback goes through the Spotify embed (iFrame API); no other music providers, including for metadata.
 - **Keep it simple.** Small, readable functions; no frameworks. Prefer the smallest change that solves the problem.
 - **Mobile first.** Everything must work on Android (Chrome) and iPhone (Safari). The camera needs HTTPS or `localhost`.
-- Update `README.md` (and this file) when behaviour, structure or commands change.
+- Update `README.md` (and this file) when behaviour, structure or commands change. Every file added to the repository must be listed in the README's _Repository layout_ section.
 
 ## Git workflow
 
