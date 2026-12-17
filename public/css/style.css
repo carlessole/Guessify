@@ -283,6 +283,17 @@ body[data-screen='start'] .btn-home {
   color: var(--muted);
 }
 
+/* Version, at the bottom of the start screen */
+.version {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.version a {
+  color: inherit;
+}
+
 /* ---------- Scanner ---------- */
 #screen-scan {
   position: relative;

@@ -118,6 +118,7 @@ Guessify detects the server by itself: without one, the **Server** mode can't be
 | `public/js/server.js`       | Detects whether `server.py` is behind the page                                                                                                                     |
 | `public/js/track-info.js`   | Song data for Reveal: from the server, or from Spotify's oEmbed (title and cover)                                                                                  |
 | `public/js/spotify.js`      | Reads the track id from a Spotify link                                                                                                                             |
+| `public/js/version.js`      | Guessify's version, shown on the start screen                                                                                                                      |
 | `public/icon.svg`           | Logo and favicon                                                                                                                                                   |
 | `public/logos/spotify.svg`  | The Spotify icon, shown while a song plays to say where it comes from. From [Simple Icons](https://simpleicons.org/) (CC0); "Spotify" is a trademark of Spotify AB |
 | `public/vendor/qr-scanner/` | [qr-scanner](https://github.com/nimiq/qr-scanner) 1.4.2 (MIT), copied as-is from npm so Guessify doesn't depend on a CDN                                           |
@@ -130,12 +131,13 @@ Guessify detects the server by itself: without one, the **Server** mode can't be
 
 **Project files:**
 
-| Path        | What it is                                                             |
-| ----------- | ---------------------------------------------------------------------- |
-| `README.md` | This page                                                              |
-| `SPECS.md`  | What Guessify must do, as a checklist ticked off as features are built |
-| `CLAUDE.md` | Conventions for AI agents (and humans) working on the code             |
-| `LICENSE`   | MIT License                                                            |
+| Path           | What it is                                                             |
+| -------------- | ---------------------------------------------------------------------- |
+| `README.md`    | This page                                                              |
+| `CHANGELOG.md` | What changed in each version                                           |
+| `SPECS.md`     | What Guessify must do, as a checklist ticked off as features are built |
+| `CLAUDE.md`    | Conventions for AI agents (and humans) working on the code             |
+| `LICENSE`      | MIT License                                                            |
 
 <details>
 <summary><b>Tooling and configuration files</b></summary>
