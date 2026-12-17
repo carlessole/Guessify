@@ -14,15 +14,20 @@ Guessify is a music guesser that runs in a phone's browser. Each card has a QR c
 public/            everything that is published (GitHub Pages serves only this folder)
   index.html       screens (one <section class="screen"> per screen)
   css/style.css    styles; body[data-screen="…"] selects the visible screen
+  js/app.js        entry point (ES module): screens and the QR scanner
+  js/spotify.js    pure functions for Spotify links (no browser APIs, unit-tested)
   icon.svg         logo and favicon
-.github/workflows  ci.yml (lint + format check), pages.yml (deploy public/ on push to main)
+  vendor/          third-party code copied as-is (qr-scanner); never edit, not linted
+test/              unit tests (node --test)
+.github/workflows  ci.yml (lint + format check, tests), pages.yml (deploy public/ on push to main)
 ```
 
 ## Commands
 
 ```sh
 npm install                          # dev tools only (Prettier, ESLint)
-npm run check                        # lint + format check — must pass before every commit
+npm run check                        # lint + format check + tests — must pass before every commit
+npm test                             # unit tests only
 npm run format                       # auto-format
 python3 -m http.server -d public     # run Guessify locally (http://localhost:8000)
 ```
@@ -32,6 +37,8 @@ python3 -m http.server -d public     # run Guessify locally (http://localhost:80
 - **No build step.** Plain HTML, CSS and JavaScript served as-is from `public/`. Node.js is for dev tools only; don't add runtime npm dependencies or bundlers.
 - **English everywhere** in code, identifiers, comments, commit messages, PRs and docs. User-facing texts are translated (English and Catalan); never hard-code UI text in only one language once i18n exists.
 - **Spotify only.** Playback goes through the Spotify embed (iFrame API); no other music providers, including for metadata.
+- **Testable logic.** Keep logic that doesn't need the browser (parsing, formatting) in pure functions and cover it in `test/`.
+- **No CDNs.** Third-party browser code is copied into `public/vendor/<name>/` with its license, and listed in the README.
 - **Keep it simple.** Small, readable functions; no frameworks. Prefer the smallest change that solves the problem.
 - **Mobile first.** Everything must work on Android (Chrome) and iPhone (Safari). The camera needs HTTPS or `localhost`.
 - When a PR makes a spec in `SPECS.md` work, tick it (`[x]`) in that same PR. New requirements go to `SPECS.md` first.
@@ -39,7 +46,7 @@ python3 -m http.server -d public     # run Guessify locally (http://localhost:80
 
 ## Git workflow
 
-- `main` is protected: every change goes through a branch and a pull request; the **Lint and format** check must pass.
+- `main` is protected: every change goes through a branch and a pull request; the **Lint and format** and **Tests** checks must pass.
 - Branch names: `feat/…`, `fix/…`, `docs/…`, `chore/…`, `ci/…`, `refactor/…`.
 - Commit messages and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`).
 - Fill in the PR template (Summary, Changes, How to test, Checklist).

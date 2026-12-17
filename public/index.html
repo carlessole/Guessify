@@ -8,6 +8,7 @@
     <title>Guessify</title>
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
   </head>
   <body data-screen="start">
     <!-- Start screen -->
@@ -19,5 +20,40 @@
         <button id="btn-start" class="btn btn-primary btn-big" type="button">Start</button>
       </div>
     </section>
+
+    <!-- Scanner -->
+    <section class="screen" id="screen-scan">
+      <video id="cam" playsinline muted></video>
+      <div class="scan-bottom">
+        <p class="scan-hint">Point at a card's QR code</p>
+        <p id="scan-error" class="scan-error" hidden></p>
+        <!-- Alternative to the QR: paste a Spotify link -->
+        <form id="link-form" class="link-form" autocomplete="off">
+          <input
+            id="link-input"
+            type="text"
+            inputmode="url"
+            spellcheck="false"
+            autocapitalize="off"
+            placeholder="Or paste a Spotify link"
+            aria-label="Spotify link"
+          />
+          <button class="btn btn-primary" type="submit">▶ Play</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Song (playback comes in a later step) -->
+    <section class="screen" id="screen-song">
+      <div class="center-col">
+        <p class="sub">Song found</p>
+        <code id="song-id" class="song-id"></code>
+        <button id="btn-next" class="btn btn-primary btn-big" type="button">
+          Scan the next one
+        </button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

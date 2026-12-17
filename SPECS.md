@@ -9,19 +9,19 @@ Milestones follow the build order.
 - [x] Shows the logo, the name "Guessify", a one-line tagline and a **Start** button.
 - [x] The browser tab shows the Guessify icon and the title "Guessify".
 - [x] Looks right on a phone (portrait) and on a desktop browser.
-- [ ] **Start** opens the scanner.
+- [x] **Start** opens the scanner.
 - [ ] Has an **Instructions** section (collapsed by default) explaining how it works, which QR codes work, preview vs full song, and the two modes.
 
 ## 2. Scanner
 
-- [ ] Opens the rear camera full screen, with a hint "Point at a card's QR code".
-- [ ] Reads a QR code and, if it is a Spotify track, starts the song flow.
-- [ ] Accepted formats: `https://open.spotify.com/track/<id>` (also with `/intl-xx/`, `/embed/` or `?si=…`) and `spotify:track:<id>`.
-- [ ] Any other QR (albums, playlists, other services, plain text) shows a short notice and keeps scanning; the same notice is not repeated while the code stays in view.
-- [ ] A short Spotify link shows a specific notice: use the full `open.spotify.com/track/…` link.
-- [ ] Below the camera, a box to **paste a Spotify link** and a **▶ Play** button, with the same rules as a QR. If the pasted text contains more than the link, the link is extracted.
-- [ ] If the camera can't be used (no permission, no HTTPS), the error is shown on the same screen and pasting a link still works.
-- [ ] The camera stops when leaving the scanner, and restarts when coming back to the tab.
+- [x] Opens the rear camera full screen, with a hint "Point at a card's QR code".
+- [x] Reads a QR code and, if it is a Spotify track, starts the song flow.
+- [x] Accepted formats: `https://open.spotify.com/track/<id>` (also with `/intl-xx/`, `/embed/` or `?si=…`) and `spotify:track:<id>`.
+- [x] Any other QR (albums, playlists, other services, plain text) shows a short notice and keeps scanning; the same notice is not repeated while the code stays in view.
+- [x] A short Spotify link shows a specific notice: use the full `open.spotify.com/track/…` link.
+- [x] Below the camera, a box to **paste a Spotify link** and a **▶ Play** button, with the same rules as a QR. If the pasted text contains more than the link, the link is extracted.
+- [x] If the camera can't be used (no permission, no HTTPS), the error is shown on the same screen and pasting a link still works.
+- [x] The camera stops when leaving the scanner, and restarts when coming back to the tab.
 
 ## 3. Countdown
 
