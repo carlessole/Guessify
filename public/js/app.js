@@ -1,0 +1,336 @@
+// Guessify: screens, the QR scanner, song playback and reveal.
+import QrScanner from '../vendor/qr-scanner/qr-scanner.min.js';
+import { SERVER_URL } from './config.js';
+import * as player from './player.js';
+import { detectServer } from './server.js';
+import { extractLink, parseSpotifyTrack } from './spotify.js';
+import { fetchTrackInfo } from './track-info.js';
+
+// Settings (they become options later).
+// mode: where Reveal gets the song data. 'serverless': title and cover (Spotify's
+// oEmbed); 'server': also artist and year, from server.py.
+const settings = { duration: 20, countdown: true, previewOnly: true, mode: 'serverless' };
+
+const COUNTDOWN_SECONDS = 3;
+const TAP_TO_PLAY_AFTER_MS = 6000; // if nothing plays by then, the browser blocked the sound
+const TICK_MS = 250;
+
+const $ = (id) => document.getElementById(id);
+
+const state = {
+  scanner: null,
+  song: null, // { id, info, infoPromise }: the song on screen
+  play: null, // { song, startedAt, stopped }: the current playback
+  countdown: null,
+  tick: null,
+  tapTimer: null,
+  wakeLock: null,
+  server: 'checking', // is server.py behind the page? 'checking' | 'ok' | 'none'
+};
+
+// Mode really used: Server only if it was chosen and there is a server.
+const mode = () =>
+  settings.mode === 'server' && state.server !== 'none' ? 'server' : 'serverless';
+
+// ---------------------------------------------------------------- screens
+
+function show(screen) {
+  document.body.dataset.screen = screen;
+  $('toast').classList.remove('show'); // a notice belongs to the screen it was shown on
+  if (screen !== 'song') document.body.classList.remove('is-playing');
+}
+const currentScreen = () => document.body.dataset.screen;
+
+// Short message at the top of the screen.
+let toastTimer = null;
+let lastToast = { text: '', at: 0 };
+function toast(text, ms = 2500) {
+  // The scanner reads the same QR many times per second: while it stays in view,
+  // every read pushes the silence further, so the notice is shown only once.
+  const now = Date.now();
+  const repeated = text === lastToast.text && now - lastToast.at < ms;
+  lastToast = { text, at: now };
+  if (repeated) return;
+  const el = $('toast');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+
+function showError(message, detail = '') {
+  stopSong();
+  $('error-msg').textContent = message;
+  $('error-detail').textContent = detail;
+  show('error');
+}
+
+// Keeps the screen on while playing (where supported).
+async function keepScreenOn() {
+  if (state.wakeLock && !state.wakeLock.released) return;
+  try {
+    state.wakeLock = await navigator.wakeLock?.request('screen');
+  } catch {
+    // not critical
+  }
+}
+
+// ---------------------------------------------------------------- scanner
+
+async function startScanning() {
+  stopSong();
+  $('scan-error').hidden = true;
+  $('link-input').value = '';
+  show('scan');
+
+  try {
+    state.scanner ??= new QrScanner($('cam'), (result) => onCode(result.data), {
+      preferredCamera: 'environment',
+      highlightScanRegion: true,
+      highlightCodeOutline: true,
+      maxScansPerSecond: 10,
+    });
+    await state.scanner.start();
+    // The screen may have changed while the camera was opening.
+    if (currentScreen() !== 'scan') state.scanner.stop();
+  } catch (err) {
+    // Stay on the scanner: a link can still be pasted.
+    console.error('Camera error:', err);
+    const el = $('scan-error');
+    el.textContent = window.isSecureContext
+      ? "Can't use the camera. Allow camera access in the browser and try again, or paste a link."
+      : 'The camera only works over HTTPS. Paste a link instead.';
+    el.hidden = false;
+  }
+}
+
+function stopScanning() {
+  state.scanner?.stop();
+}
+
+// A QR code was read, or a link was pasted (fromLink = true).
+function onCode(text, fromLink = false) {
+  if (currentScreen() !== 'scan') return;
+  const track = parseSpotifyTrack(text);
+
+  if (track.error === 'short-link') {
+    toast('Short Spotify links don’t work: use the full open.spotify.com/track/… link.', 4000);
+    return;
+  }
+  if (track.error) {
+    toast(fromLink ? 'That is not a Spotify song link.' : 'This QR is not a Spotify song.');
+    return;
+  }
+
+  stopScanning();
+  document.activeElement?.blur(); // close the phone keyboard
+  navigator.vibrate?.(80);
+  keepScreenOn();
+  // Fetch the song data while the countdown runs, so Reveal is instant.
+  const song = { id: track.id, info: null };
+  const serverUrl = mode() === 'server' ? SERVER_URL : null;
+  song.infoPromise = fetchTrackInfo(song.id, { serverUrl }).then((info) => (song.info = info));
+  state.song = song;
+  if (settings.countdown) countdown(() => playSong(song));
+  else playSong(song);
+}
+
+// ---------------------------------------------------------------- countdown
+
+function countdown(done) {
+  let n = COUNTDOWN_SECONDS;
+  const el = $('count');
+  el.textContent = n;
+  show('countdown');
+  clearInterval(state.countdown);
+  state.countdown = setInterval(() => {
+    n -= 1;
+    if (n <= 0) {
+      clearInterval(state.countdown);
+      state.countdown = null;
+      done();
+      return;
+    }
+    el.textContent = n;
+    // Restart the "pop" animation for the new number.
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
+    navigator.vibrate?.(40);
+  }, 1000);
+}
+
+// ---------------------------------------------------------------- playback
+
+function playSong(song) {
+  const play = { song, startedAt: null, stopped: false };
+  state.play = play;
+
+  $('btn-tap-play').hidden = true;
+  $('btn-stop').hidden = false;
+  $('btn-reveal').hidden = false;
+  $('reveal').hidden = true;
+  document.body.classList.remove('revealed');
+  $('progress-bar').style.width = '0%';
+  $('remaining').textContent = 'Loading…';
+  show('song');
+
+  state.tick = setInterval(tick, TICK_MS);
+  state.tapTimer = setTimeout(askForTap, TAP_TO_PLAY_AFTER_MS);
+
+  player
+    .load(song.id, { previewOnly: settings.previewOnly })
+    .then(() => {
+      if (state.play === play) player.play();
+      else player.pause(); // left the song while the player was loading
+    })
+    .catch((err) => {
+      if (state.play === play) showError("Couldn't load the Spotify player.", err.message);
+    });
+}
+
+// Runs every TICK_MS while a song is on screen: animation, progress and the end.
+function tick() {
+  const play = state.play;
+  if (!play || play.stopped) return;
+  const { position, duration, isPaused } = player.playback;
+  document.body.classList.toggle('is-playing', !isPaused);
+
+  // Count from where the sound really started (Spotify may start a bit later).
+  if (play.startedAt === null) {
+    if (isPaused) return;
+    play.startedAt = position;
+    $('btn-tap-play').hidden = true;
+  }
+
+  const total = settings.duration;
+  const played = Math.min(total, Math.max(0, position - play.startedAt));
+  $('progress-bar').style.width = `${(played / total) * 100}%`;
+  $('remaining').textContent = `${Math.ceil(total - played)} s`;
+
+  // The 30-second preview may end before the chosen duration.
+  const previewEnded = isPaused && duration > 0 && position >= duration - 0.5;
+  if (played >= total - 0.15 || previewEnded) endSong();
+}
+
+function askForTap() {
+  if (state.play?.startedAt !== null || currentScreen() !== 'song') return;
+  $('remaining').textContent = 'The browser blocked the sound.';
+  $('btn-tap-play').hidden = false;
+}
+
+// The song ends (time is up or Stop): the song screen stays.
+function endSong() {
+  stopSong();
+  $('btn-stop').hidden = true;
+  $('btn-tap-play').hidden = true;
+  $('progress-bar').style.width = '100%';
+  $('remaining').textContent = 'Time’s up!';
+}
+
+// ---------------------------------------------------------------- reveal
+
+// Shows the song data and uncovers the Spotify player.
+async function reveal() {
+  const play = state.play;
+  if (!play) return;
+  $('btn-reveal').hidden = true;
+  const info = play.song.info ?? (await play.song.infoPromise);
+  if (state.play !== play || currentScreen() !== 'song') return; // left the song while waiting
+
+  $('reveal-title').textContent = info?.title ?? "Couldn't get the song details.";
+  $('reveal-artist').textContent = info?.artist ?? '';
+  $('reveal-year').textContent = info?.year ?? '';
+  const cover = $('reveal-cover');
+  cover.hidden = !info?.cover;
+  if (info?.cover) cover.src = info.cover;
+  $('reveal').hidden = false;
+
+  // A finished preview leaves Spotify's "listen to the full track" ad in the
+  // player: load the track again so it shows the song.
+  // (Only once it has stopped: reloading would cut a song that is playing or starting.)
+  if (play.stopped) player.showTrack(play.song.id);
+  document.body.classList.add('revealed');
+}
+
+// Stops everything that may be running: countdown, timers and music.
+function stopSong() {
+  clearInterval(state.countdown);
+  clearInterval(state.tick);
+  clearTimeout(state.tapTimer);
+  state.countdown = state.tick = state.tapTimer = null;
+  if (state.play) state.play.stopped = true;
+  player.pause();
+  document.body.classList.remove('is-playing');
+}
+
+// ---------------------------------------------------------------- mode
+
+const MODE_NOTES = {
+  checking: 'Looking for a server…',
+  none:
+    'Server mode is off: no server.py behind this page. Without a server, Spotify only ' +
+    'lets the browser read the title and cover, not the artist or year.',
+};
+
+// The mode selector: "Server" can't be chosen without a server, and a note says why.
+function renderMode() {
+  const select = $('opt-mode');
+  select.querySelector('option[value="server"]').disabled = state.server === 'none';
+  select.value = mode();
+  const note = MODE_NOTES[state.server];
+  $('mode-note').hidden = !note;
+  $('mode-note').textContent = note ?? '';
+}
+
+async function findServer() {
+  renderMode();
+  state.server = (await detectServer(SERVER_URL)) ? 'ok' : 'none';
+  renderMode();
+}
+
+// ---------------------------------------------------------------- setup
+
+function init() {
+  player.mount($('spotify'));
+  player.loadApi().catch(() => {}); // preload, so the first song doesn't wait
+
+  $('opt-mode').addEventListener('change', (event) => {
+    settings.mode = event.target.value;
+    renderMode();
+  });
+  findServer();
+
+  $('btn-start').addEventListener('click', startScanning);
+  $('btn-next').addEventListener('click', startScanning);
+  $('btn-error-next').addEventListener('click', startScanning);
+  $('btn-stop').addEventListener('click', endSong);
+  $('btn-reveal').addEventListener('click', reveal);
+  $('btn-tap-play').addEventListener('click', () => {
+    $('btn-tap-play').hidden = true;
+    $('remaining').textContent = 'Loading…';
+    player.play();
+    clearTimeout(state.tapTimer);
+    state.tapTimer = setTimeout(askForTap, TAP_TO_PLAY_AFTER_MS);
+  });
+
+  $('link-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const link = extractLink($('link-input').value);
+    if (link) onCode(link, true);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      // Free the camera while the tab is in the background.
+      if (currentScreen() === 'scan') stopScanning();
+      return;
+    }
+    if (currentScreen() === 'scan') {
+      state.scanner?.start().catch((err) => console.error('Camera error:', err));
+    }
+    if (currentScreen() !== 'start') keepScreenOn(); // the browser releases it when hidden
+  });
+}
+
+init();

@@ -9,58 +9,58 @@ Milestones follow the build order.
 - [x] Shows the logo, the name "Guessify", a one-line tagline and a **Start** button.
 - [x] The browser tab shows the Guessify icon and the title "Guessify".
 - [x] Looks right on a phone (portrait) and on a desktop browser.
-- [ ] **Start** opens the scanner.
+- [x] **Start** opens the scanner.
 - [ ] Has an **Instructions** section (collapsed by default) explaining how it works, which QR codes work, preview vs full song, and the two modes.
 
 ## 2. Scanner
 
-- [ ] Opens the rear camera full screen, with a hint "Point at a card's QR code".
-- [ ] Reads a QR code and, if it is a Spotify track, starts the song flow.
-- [ ] Accepted formats: `https://open.spotify.com/track/<id>` (also with `/intl-xx/`, `/embed/` or `?si=…`) and `spotify:track:<id>`.
-- [ ] Any other QR (albums, playlists, other services, plain text) shows a short notice and keeps scanning; the same notice is not repeated while the code stays in view.
-- [ ] A short Spotify link shows a specific notice: use the full `open.spotify.com/track/…` link.
-- [ ] Below the camera, a box to **paste a Spotify link** and a **▶ Play** button, with the same rules as a QR. If the pasted text contains more than the link, the link is extracted.
-- [ ] If the camera can't be used (no permission, no HTTPS), the error is shown on the same screen and pasting a link still works.
-- [ ] The camera stops when leaving the scanner, and restarts when coming back to the tab.
+- [x] Opens the rear camera full screen, with a hint "Point at a card's QR code".
+- [x] Reads a QR code and, if it is a Spotify track, starts the song flow.
+- [x] Accepted formats: `https://open.spotify.com/track/<id>` (also with `/intl-xx/`, `/embed/` or `?si=…`) and `spotify:track:<id>`.
+- [x] Any other QR (albums, playlists, other services, plain text) shows a short notice and keeps scanning; the same notice is not repeated while the code stays in view.
+- [x] A short Spotify link shows a specific notice: use the full `open.spotify.com/track/…` link.
+- [x] Below the camera, a box to **paste a Spotify link** and a **▶ Play** button, with the same rules as a QR. If the pasted text contains more than the link, the link is extracted.
+- [x] If the camera can't be used (no permission, no HTTPS), the error is shown on the same screen and pasting a link still works.
+- [x] The camera stops when leaving the scanner, and restarts when coming back to the tab.
 
 ## 3. Countdown
 
-- [ ] After a valid scan: 3, 2, 1 with "Turn the phone!", then the song starts.
+- [x] After a valid scan: 3, 2, 1 with "Turn the phone!", then the song starts.
 - [ ] Can be turned off in the options (the song starts straight away).
-- [ ] The song data is fetched during the countdown.
+- [x] The song data is fetched during the countdown.
 
 ## 4. Song playback
 
-- [ ] The song **plays by itself** after the scan, with no extra tap (on Android and iPhone).
-- [ ] Plays through the Spotify embed player, which stays on screen but **covered** by an animation, so the cover and title are not visible.
-- [ ] The animation only moves while the song is really playing.
-- [ ] A progress bar and the remaining seconds are shown.
-- [ ] The song stops automatically after the chosen duration (default 20 s), or when the 30 s preview ends.
-- [ ] A **Stop** button ends it early; then it disappears and the screen stays.
-- [ ] If nothing plays after 6 s (browser blocked the sound), a **Tap to play** button appears.
-- [ ] **Preview only** (default): plays Spotify's 30 s preview with no Spotify login, even if the browser is logged in (anonymous `credentialless` player on Chrome/Edge).
+- [x] The song **plays by itself** after the scan, with no extra tap (on Android and iPhone).
+- [x] Plays through the Spotify embed player, which stays on screen but **covered** by an animation, so the cover and title are not visible.
+- [x] The animation only moves while the song is really playing.
+- [x] A progress bar and the remaining seconds are shown.
+- [x] The song stops automatically after the chosen duration (default 20 s), or when the 30 s preview ends.
+- [x] A **Stop** button ends it early; then it disappears and the screen stays.
+- [x] If nothing plays after 6 s (browser blocked the sound), a **Tap to play** button appears.
+- [x] **Preview only** (default): plays Spotify's 30 s preview with no Spotify login, even if the browser is logged in (anonymous `credentialless` player on Chrome/Edge).
 - [ ] **Full song** (preview unchecked): plays from the beginning using the browser's Spotify session; the options warn that a Spotify login is needed, with a link to log in.
-- [ ] The screen doesn't turn off while playing (Wake Lock, where supported).
+- [x] The screen doesn't turn off while playing (Wake Lock, where supported).
 
 ## 5. Reveal
 
-- [ ] A **Reveal** button shows the cover and the title (Serverless) or the cover, year, title and artist (Server mode).
-- [ ] Reveal also uncovers the Spotify player; if the song had stopped, the player is reloaded first so it shows the track instead of Spotify's "listen to the full track" ad.
-- [ ] If no data can be fetched, it says so.
-- [ ] **Scan the next one** goes back to the scanner.
+- [x] A **Reveal** button shows the cover and the title (Serverless) or the cover, year, title and artist (Server mode).
+- [x] Reveal also uncovers the Spotify player; if the song had stopped, the player is reloaded first so it shows the track instead of Spotify's "listen to the full track" ad.
+- [x] If no data can be fetched, it says so.
+- [x] **Scan the next one** goes back to the scanner.
 
 ## 6. Server mode (optional)
 
-- [ ] `server.py` serves the page and `GET /api/track?id=<id>` → title, artist, year and cover, read from Spotify's public embed page.
-- [ ] `GET /api/ping` → `{"ok": true}`; the API sends open CORS so the page can be hosted elsewhere.
-- [ ] The page detects whether a server is behind it (`api/ping`, waiting long enough for a sleeping free host to wake up).
-- [ ] Without a server, the **Server** option is disabled and a note explains why (no server; Spotify only lets the browser read the title and cover).
-- [ ] The address of a remote server (for the GitHub Pages version) is configurable.
+- [x] `server.py` serves the page and `GET /api/track?id=<id>` → title, artist, year and cover, read from Spotify's public embed page.
+- [x] `GET /api/ping` → `{"ok": true}`; the API sends open CORS so the page can be hosted elsewhere.
+- [x] The page detects whether a server is behind it (`api/ping`, waiting long enough for a sleeping free host to wake up).
+- [x] Without a server, the **Server** option is disabled and a note explains why (no server; Spotify only lets the browser read the title and cover).
+- [x] The address of a remote server (for the GitHub Pages version) is configurable.
 
 ## 7. Options
 
 - [ ] Shown on the start screen, open by default, saved in the browser.
-- [ ] **Mode**: Serverless (default) or Server (full).
+- [x] **Mode**: Serverless (default) or Server (full).
 - [ ] **Duration**: 5–120 s, default 20.
 - [ ] **Countdown**: on by default.
 - [ ] **Preview only**: on by default.

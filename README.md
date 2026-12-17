@@ -14,23 +14,58 @@ Guessify itself is plain HTML, CSS and JavaScript, with no build step. Node.js (
 
 ```sh
 npm install        # install the dev tools (Prettier, ESLint)
-npm run check      # lint + format check (the same as CI)
+npm run check      # lint + format check + tests (the same as CI)
+npm test           # unit tests only (Node's built-in test runner)
 npm run format     # format all files
 ```
 
-To try Guessify locally, serve the `public/` folder, e.g. `python3 -m http.server -d public` and open http://localhost:8000.
+To try Guessify locally, run `python3 server.py` and open http://localhost:8000 (or serve the `public/` folder with any static server, e.g. `python3 -m http.server -d public`, to run it without a server). The camera only works over HTTPS or on `localhost`; to test on a phone, use the GitHub Pages version or paste a link.
+
+The Python server has its own tools ([Ruff](https://docs.astral.sh/ruff/) and the standard `unittest`):
+
+```sh
+pip install -r requirements-dev.txt   # install Ruff (better inside a virtual environment)
+ruff check . && ruff format --check . # lint + format check
+python3 -m unittest discover -s test  # server tests
+```
 
 Every pull request runs these checks on GitHub Actions. Every push to `main` deploys `public/` to GitHub Pages.
+
+## Server mode (optional)
+
+Guessify works without a server (**Serverless**): Reveal shows the song's title and cover, which Spotify lets the browser read.
+
+The artist and year are only on Spotify's embed page, which the browser can't read (no CORS). [`server.py`](server.py) reads it for Guessify: it serves the page and adds `GET /api/track?id=<id>` (title, artist, year and cover) and `GET /api/ping`. It only needs Python 3.10+.
+
+```sh
+python3 server.py         # http://localhost:8000
+python3 server.py 9000    # another port (or set the PORT variable)
+```
+
+Guessify detects the server by itself: without one, the **Server** mode can't be chosen. To use a server from a copy of Guessify hosted elsewhere (e.g. GitHub Pages), put its address in [`public/js/config.js`](public/js/config.js).
 
 ## Repository layout
 
 **The app** (everything in `public/` is published as-is):
 
-| Path                   | What it is             |
-| ---------------------- | ---------------------- |
-| `public/index.html`    | The screens of the app |
-| `public/css/style.css` | Styles                 |
-| `public/icon.svg`      | Logo and favicon       |
+| Path                        | What it is                                                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `public/index.html`         | The screens of the app                                                                                                   |
+| `public/css/style.css`      | Styles                                                                                                                   |
+| `public/js/app.js`          | App logic: screens, the QR scanner, countdown, playback and reveal                                                       |
+| `public/js/config.js`       | Where the server is, for whoever hosts Guessify                                                                          |
+| `public/js/player.js`       | The Spotify player (embed + iFrame API), with the anonymous preview mode                                                 |
+| `public/js/server.js`       | Detects whether `server.py` is behind the page                                                                           |
+| `public/js/track-info.js`   | Song data for Reveal: from the server, or from Spotify's oEmbed (title and cover)                                        |
+| `public/js/spotify.js`      | Reads the track id from a Spotify link                                                                                   |
+| `public/icon.svg`           | Logo and favicon                                                                                                         |
+| `public/vendor/qr-scanner/` | [qr-scanner](https://github.com/nimiq/qr-scanner) 1.4.2 (MIT), copied as-is from npm so Guessify doesn't depend on a CDN |
+
+**The server** (optional):
+
+| Path        | What it is                                                           |
+| ----------- | -------------------------------------------------------------------- |
+| `server.py` | Serves the page and the song data API (Python standard library only) |
 
 **Project files:**
 
@@ -44,23 +79,27 @@ Every pull request runs these checks on GitHub Actions. Every push to `main` dep
 <details>
 <summary><b>Tooling and configuration files</b></summary>
 
-| Path                               | What it is                                                                                                                                    |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `package.json`                     | Declares the dev tools and the `npm run` scripts (`check`, `lint`, `format`, `format:check`). `private: true` so it is never published to npm |
-| `package-lock.json`                | Exact versions of every dev dependency, so local and CI installs are identical. Generated by `npm install`; never edit by hand                |
-| `eslint.config.js`                 | [ESLint](https://eslint.org/) rules: catches JavaScript bugs. App code is checked as browser code, config files as Node code                  |
-| `.prettierrc.json`                 | [Prettier](https://prettier.io/) settings: automatic formatting (single quotes, 100-character lines)                                          |
-| `.prettierignore`                  | Files Prettier must not touch (`package-lock.json`)                                                                                           |
-| `.node-version`                    | Node.js version for the dev tools (22), used by CI and version managers like `nvm` or `fnm`                                                   |
-| `.editorconfig`                    | Basic editor settings shared by any editor: UTF-8, LF line endings, 2-space indentation (4 for Python)                                        |
-| `.gitattributes`                   | Keeps line endings as LF in the repository and marks images as binary                                                                         |
-| `.gitignore`                       | Files git must not track: `node_modules/`, OS and editor files, Python caches, `.env` secrets, personal Claude Code files                     |
-| `.vscode/extensions.json`          | VS Code suggests installing the Prettier, ESLint and EditorConfig extensions                                                                  |
-| `.vscode/settings.json`            | VS Code formats files with Prettier on save                                                                                                   |
-| `.github/workflows/ci.yml`         | **CI**: runs ESLint and the Prettier check on every pull request and push to `main`. Required to merge                                        |
-| `.github/workflows/pages.yml`      | **Deploy**: publishes `public/` to GitHub Pages on every push to `main`                                                                       |
-| `.github/dependabot.yml`           | [Dependabot](https://docs.github.com/code-security/dependabot) opens weekly PRs to update the dev tools and GitHub Actions                    |
-| `.github/pull_request_template.md` | Default description for new pull requests                                                                                                     |
+| Path                               | What it is                                                                                                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `package.json`                     | Declares the dev tools and the `npm run` scripts (`check`, `lint`, `format`, `format:check`, `test`). `private: true` so it is never published to npm               |
+| `package-lock.json`                | Exact versions of every dev dependency, so local and CI installs are identical. Generated by `npm install`; never edit by hand                                      |
+| `pyproject.toml`                   | [Ruff](https://docs.astral.sh/ruff/) settings (Python linter and formatter)                                                                                         |
+| `requirements-dev.txt`             | Python dev tools (Ruff), with exact versions                                                                                                                        |
+| `eslint.config.js`                 | [ESLint](https://eslint.org/) rules: catches JavaScript bugs. App code is checked as browser code, config files and tests as Node code; `public/vendor/` is skipped |
+| `.prettierrc.json`                 | [Prettier](https://prettier.io/) settings: automatic formatting (single quotes, 100-character lines)                                                                |
+| `.prettierignore`                  | Files Prettier must not touch (`package-lock.json`, `public/vendor/`)                                                                                               |
+| `.node-version`                    | Node.js version for the dev tools (22), used by CI and version managers like `nvm` or `fnm`                                                                         |
+| `.editorconfig`                    | Basic editor settings shared by any editor: UTF-8, LF line endings, 2-space indentation (4 for Python)                                                              |
+| `.gitattributes`                   | Keeps line endings as LF in the repository and marks images as binary                                                                                               |
+| `.gitignore`                       | Files git must not track: `node_modules/`, OS and editor files, Python caches, `.env` secrets, personal Claude Code files                                           |
+| `.vscode/extensions.json`          | VS Code suggests installing the Prettier, ESLint and EditorConfig extensions                                                                                        |
+| `.vscode/settings.json`            | VS Code formats files with Prettier on save                                                                                                                         |
+| `test/*.test.js`                   | Unit tests for the modules in `public/js/` that don't need a browser, run with `npm test`                                                                           |
+| `test/test_server.py`              | Tests for `server.py`, run with `python3 -m unittest discover -s test`                                                                                              |
+| `.github/workflows/ci.yml`         | **CI**: runs ESLint, the Prettier check, the JavaScript tests, and Ruff and the server tests on every pull request and push to `main`. Required to merge            |
+| `.github/workflows/pages.yml`      | **Deploy**: publishes `public/` to GitHub Pages on every push to `main`                                                                                             |
+| `.github/dependabot.yml`           | [Dependabot](https://docs.github.com/code-security/dependabot) opens weekly PRs to update the dev tools (npm and pip) and GitHub Actions                            |
+| `.github/pull_request_template.md` | Default description for new pull requests                                                                                                                           |
 
 `node_modules/` (created by `npm install`) is not part of the repository.
 
@@ -72,7 +111,7 @@ Guessify is **100% vibe-coded**: all the code, configuration and docs in this re
 
 My part is the human one: deciding what Guessify should do, choosing between options, testing it on real phones and reviewing every pull request before it is merged.
 
-The project follows the usual engineering practices anyway: protected `main`, pull requests, Conventional Commits, linting and formatting checks in CI, and automatic deployment. [`CLAUDE.md`](CLAUDE.md) holds the conventions that AI agents (and humans) follow when working on the code.
+The project follows the usual engineering practices anyway: protected `main`, pull requests, Conventional Commits, linting, formatting checks and tests in CI, and automatic deployment. [`CLAUDE.md`](CLAUDE.md) holds the conventions that AI agents (and humans) follow when working on the code.
 
 Treat it as a hobby project: review the code before reusing it.
 
