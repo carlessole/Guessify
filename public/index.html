@@ -13,18 +13,24 @@
   <body data-screen="start">
     <!-- Start screen -->
     <section class="screen" id="screen-start">
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ca" aria-pressed="false">CA</button>
+      </div>
       <div class="center-col">
         <img class="logo" src="icon.svg" alt="" />
         <h1>Guessify</h1>
-        <p class="sub">Scan a card, listen to the song and guess it.</p>
-        <button id="btn-start" class="btn btn-primary btn-big" type="button">Start</button>
+        <p class="sub" data-i18n="tagline">Scan a card, listen to the song and guess it.</p>
+        <button id="btn-start" class="btn btn-primary btn-big" type="button" data-i18n="start">
+          Start
+        </button>
 
         <div class="options">
           <label class="option">
-            <span>Mode</span>
+            <span data-i18n="mode">Mode</span>
             <select id="opt-mode">
-              <option value="serverless">Serverless</option>
-              <option value="server">Server (artist and year)</option>
+              <option value="serverless" data-i18n="modeServerless">Serverless</option>
+              <option value="server" data-i18n="modeServer">Server (artist and year)</option>
             </select>
           </label>
           <p id="mode-note" class="note" hidden></p>
@@ -36,7 +42,7 @@
     <section class="screen" id="screen-scan">
       <video id="cam" playsinline muted></video>
       <div class="scan-bottom">
-        <p class="scan-hint">Point at a card's QR code</p>
+        <p class="scan-hint" data-i18n="scanHint">Point at a card's QR code</p>
         <p id="scan-error" class="scan-error" hidden></p>
         <!-- Alternative to the QR: paste a Spotify link -->
         <form id="link-form" class="link-form" autocomplete="off">
@@ -48,8 +54,10 @@
             autocapitalize="off"
             placeholder="Or paste a Spotify link"
             aria-label="Spotify link"
+            data-i18n-placeholder="pasteLink"
+            data-i18n-aria-label="linkLabel"
           />
-          <button class="btn btn-primary" type="submit">▶ Play</button>
+          <button class="btn btn-primary" type="submit" data-i18n="playLink">▶ Play</button>
         </form>
       </div>
     </section>
@@ -58,7 +66,7 @@
     <section class="screen" id="screen-countdown">
       <div class="center-col">
         <div id="count" class="count">3</div>
-        <p class="turn">Turn the phone!</p>
+        <p class="turn" data-i18n="turnPhone">Turn the phone!</p>
       </div>
     </section>
 
@@ -67,10 +75,16 @@
       <div class="center-col">
         <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
         <p id="remaining" class="remaining"></p>
-        <button id="btn-tap-play" class="btn btn-primary btn-big" type="button" hidden>
+        <button
+          id="btn-tap-play"
+          class="btn btn-primary btn-big"
+          type="button"
+          hidden
+          data-i18n="tapToPlay"
+        >
           ▶ Tap to play
         </button>
-        <button id="btn-stop" class="btn" type="button">■ Stop</button>
+        <button id="btn-stop" class="btn" type="button" data-i18n="stop">■ Stop</button>
 
         <div id="reveal" class="reveal" hidden>
           <img id="reveal-cover" class="reveal-cover" alt="" hidden />
@@ -79,8 +93,8 @@
           <div id="reveal-artist" class="reveal-artist"></div>
         </div>
 
-        <button id="btn-reveal" class="btn" type="button">Reveal</button>
-        <button id="btn-next" class="btn btn-primary btn-big" type="button">
+        <button id="btn-reveal" class="btn" type="button" data-i18n="reveal">Reveal</button>
+        <button id="btn-next" class="btn btn-primary btn-big" type="button" data-i18n="next">
           Scan the next one
         </button>
       </div>
@@ -91,7 +105,14 @@
       <div class="center-col">
         <p id="error-msg" class="error-msg"></p>
         <p id="error-detail" class="sub"></p>
-        <button id="btn-error-next" class="btn btn-primary btn-big" type="button">Try again</button>
+        <button
+          id="btn-error-next"
+          class="btn btn-primary btn-big"
+          type="button"
+          data-i18n="tryAgain"
+        >
+          Try again
+        </button>
       </div>
     </section>
 

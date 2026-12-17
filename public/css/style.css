@@ -112,6 +112,38 @@ h1 {
   padding: 1.1rem 1.2rem;
 }
 
+/* ---------- Language selector (start screen, top right) ---------- */
+#screen-start {
+  position: relative;
+}
+
+.lang {
+  position: absolute;
+  top: var(--top);
+  right: max(1rem, env(safe-area-inset-right));
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang button {
+  appearance: none;
+  border: 0;
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed='true'] {
+  background: var(--bg2);
+  color: var(--fg);
+}
+
 /* ---------- Options ---------- */
 .options {
   width: 100%;

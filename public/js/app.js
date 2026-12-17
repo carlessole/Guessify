@@ -1,6 +1,7 @@
 // Guessify: screens, the QR scanner, song playback and reveal.
 import QrScanner from '../vendor/qr-scanner/qr-scanner.min.js';
 import { SERVER_URL } from './config.js';
+import { applyTexts, getLanguage, LANGUAGES, setLanguage, t } from './i18n.js';
 import * as player from './player.js';
 import { detectServer } from './server.js';
 import { extractLink, parseSpotifyTrack } from './spotify.js';
@@ -97,9 +98,7 @@ async function startScanning() {
     // Stay on the scanner: a link can still be pasted.
     console.error('Camera error:', err);
     const el = $('scan-error');
-    el.textContent = window.isSecureContext
-      ? "Can't use the camera. Allow camera access in the browser and try again, or paste a link."
-      : 'The camera only works over HTTPS. Paste a link instead.';
+    el.textContent = t(window.isSecureContext ? 'cameraPermission' : 'cameraHttps');
     el.hidden = false;
   }
 }
@@ -114,11 +113,11 @@ function onCode(text, fromLink = false) {
   const track = parseSpotifyTrack(text);
 
   if (track.error === 'short-link') {
-    toast('Short Spotify links don’t work: use the full open.spotify.com/track/… link.', 4000);
+    toast(t('shortLink'), 4000);
     return;
   }
   if (track.error) {
-    toast(fromLink ? 'That is not a Spotify song link.' : 'This QR is not a Spotify song.');
+    toast(t(fromLink ? 'notSpotifyLink' : 'notSpotifyQr'));
     return;
   }
 
@@ -172,7 +171,7 @@ function playSong(song) {
   $('reveal').hidden = true;
   document.body.classList.remove('revealed');
   $('progress-bar').style.width = '0%';
-  $('remaining').textContent = 'Loading…';
+  $('remaining').textContent = t('loading');
   show('song');
 
   state.tick = setInterval(tick, TICK_MS);
@@ -185,7 +184,7 @@ function playSong(song) {
       else player.pause(); // left the song while the player was loading
     })
     .catch((err) => {
-      if (state.play === play) showError("Couldn't load the Spotify player.", err.message);
+      if (state.play === play) showError(t('playerError'), err.message);
     });
 }
 
@@ -215,7 +214,7 @@ function tick() {
 
 function askForTap() {
   if (state.play?.startedAt !== null || currentScreen() !== 'song') return;
-  $('remaining').textContent = 'The browser blocked the sound.';
+  $('remaining').textContent = t('soundBlocked');
   $('btn-tap-play').hidden = false;
 }
 
@@ -225,7 +224,7 @@ function endSong() {
   $('btn-stop').hidden = true;
   $('btn-tap-play').hidden = true;
   $('progress-bar').style.width = '100%';
-  $('remaining').textContent = 'Time’s up!';
+  $('remaining').textContent = t('timesUp');
 }
 
 // ---------------------------------------------------------------- reveal
@@ -238,7 +237,7 @@ async function reveal() {
   const info = play.song.info ?? (await play.song.infoPromise);
   if (state.play !== play || currentScreen() !== 'song') return; // left the song while waiting
 
-  $('reveal-title').textContent = info?.title ?? "Couldn't get the song details.";
+  $('reveal-title').textContent = info?.title ?? t('noData');
   $('reveal-artist').textContent = info?.artist ?? '';
   $('reveal-year').textContent = info?.year ?? '';
   const cover = $('reveal-cover');
@@ -266,12 +265,7 @@ function stopSong() {
 
 // ---------------------------------------------------------------- mode
 
-const MODE_NOTES = {
-  checking: 'Looking for a server…',
-  none:
-    'Server mode is off: no server.py behind this page. Without a server, Spotify only ' +
-    'lets the browser read the title and cover, not the artist or year.',
-};
+const MODE_NOTES = { checking: 'serverChecking', none: 'serverNone' };
 
 // The mode selector: "Server" can't be chosen without a server, and a note says why.
 function renderMode() {
@@ -280,7 +274,7 @@ function renderMode() {
   select.value = mode();
   const note = MODE_NOTES[state.server];
   $('mode-note').hidden = !note;
-  $('mode-note').textContent = note ?? '';
+  $('mode-note').textContent = note ? t(note) : '';
 }
 
 async function findServer() {
@@ -289,9 +283,28 @@ async function findServer() {
   renderMode();
 }
 
+// ---------------------------------------------------------------- language
+
+function renderLanguage() {
+  applyTexts();
+  for (const button of document.querySelectorAll('[data-lang]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === getLanguage()));
+  }
+  renderMode(); // its note is set from JavaScript
+}
+
 // ---------------------------------------------------------------- setup
 
 function init() {
+  renderLanguage();
+  for (const button of document.querySelectorAll('[data-lang]')) {
+    button.title = LANGUAGES[button.dataset.lang];
+    button.addEventListener('click', () => {
+      setLanguage(button.dataset.lang);
+      renderLanguage();
+    });
+  }
+
   player.mount($('spotify'));
   player.loadApi().catch(() => {}); // preload, so the first song doesn't wait
 
@@ -308,7 +321,7 @@ function init() {
   $('btn-reveal').addEventListener('click', reveal);
   $('btn-tap-play').addEventListener('click', () => {
     $('btn-tap-play').hidden = true;
-    $('remaining').textContent = 'Loading…';
+    $('remaining').textContent = t('loading');
     player.play();
     clearTimeout(state.tapTimer);
     state.tapTimer = setTimeout(askForTap, TAP_TO_PLAY_AFTER_MS);

@@ -16,6 +16,7 @@ public/            everything that is published (GitHub Pages serves only this f
   css/style.css    styles; body[data-screen="…"] selects the visible screen
   js/app.js        entry point (ES module): screens, scanner, countdown, playback timing, reveal
   js/config.js     SERVER_URL: where server.py is ('' = same address as the page)
+  js/i18n.js       every user-facing text (en, ca); data-i18n* attributes and t('key')
   js/player.js     Spotify embed via the iFrame API; preview = credentialless iframe
   js/server.js     detects server.py (GET api/ping)
   js/track-info.js song data for Reveal: server.py, or Spotify oEmbed (title + cover)
@@ -43,7 +44,7 @@ python3 -m unittest discover -s test   # Python tests
 ## Rules
 
 - **No build step.** Plain HTML, CSS and JavaScript served as-is from `public/`. Node.js is for dev tools only; don't add runtime npm dependencies or bundlers.
-- **English everywhere** in code, identifiers, comments, commit messages, PRs and docs. User-facing texts are translated (English and Catalan); never hard-code UI text in only one language once i18n exists.
+- **English everywhere** in code, identifiers, comments, commit messages, PRs and docs. User-facing texts are the exception: they live in `public/js/i18n.js`, in English and Catalan. Never hard-code a visible text: add a key to both languages and use `data-i18n` in HTML or `t('key')` in JavaScript (`test/i18n.test.js` checks it).
 - **Python standard library only** in `server.py`: no runtime pip dependencies, so it runs anywhere with Python 3.10+.
 - **Spotify only.** Playback goes through the Spotify embed (iFrame API); no other music providers, including for metadata.
 - **Testable logic.** Keep logic that doesn't need the browser (parsing, formatting) in pure functions and cover it in `test/`.

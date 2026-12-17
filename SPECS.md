@@ -67,8 +67,8 @@ Milestones follow the build order.
 
 ## 8. Languages
 
-- [ ] English (default) and Catalan, with a selector on the start screen; the choice is saved.
-- [ ] Every visible text, including the instructions and notices, is translated.
+- [x] English (default) and Catalan, with a selector on the start screen; the choice is saved.
+- [x] Every visible text, including the instructions and notices, is translated.
 
 ## 9. Navigation
 

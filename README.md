@@ -54,6 +54,7 @@ Guessify detects the server by itself: without one, the **Server** mode can't be
 | `public/css/style.css`      | Styles                                                                                                                   |
 | `public/js/app.js`          | App logic: screens, the QR scanner, countdown, playback and reveal                                                       |
 | `public/js/config.js`       | Where the server is, for whoever hosts Guessify                                                                          |
+| `public/js/i18n.js`         | Every text users see, in English and Catalan, and the language switch                                                    |
 | `public/js/player.js`       | The Spotify player (embed + iFrame API), with the anonymous preview mode                                                 |
 | `public/js/server.js`       | Detects whether `server.py` is behind the page                                                                           |
 | `public/js/track-info.js`   | Song data for Reveal: from the server, or from Spotify's oEmbed (title and cover)                                        |
