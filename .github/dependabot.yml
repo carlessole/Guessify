@@ -1,4 +1,4 @@
-# Keeps dev dependencies and GitHub Actions up to date with weekly PRs.
+# Keeps dev dependencies (npm and pip) and GitHub Actions up to date with weekly PRs.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -9,6 +9,10 @@ updates:
       dev-tools:
         patterns: ['*']
   - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
     directory: /
     schedule:
       interval: weekly

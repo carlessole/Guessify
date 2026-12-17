@@ -1,0 +1,2 @@
+# Python dev tools (the server itself only needs the standard library).
+ruff==0.17.7

@@ -1,0 +1,9 @@
+# Settings for Ruff, the Python linter and formatter (server.py and its tests).
+# https://docs.astral.sh/ruff/configuration/
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# pycodestyle, Pyflakes, isort, pyupgrade, flake8-bugbear
+select = ["E", "F", "W", "I", "UP", "B"]
