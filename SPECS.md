@@ -39,7 +39,7 @@ Milestones follow the build order.
 - [x] A **Stop** button ends it early; then it disappears and the screen stays.
 - [x] If nothing plays after 6 s (browser blocked the sound), a **Tap to play** button appears.
 - [x] **Preview only** (default): plays Spotify's 30 s preview with no Spotify login, even if the browser is logged in (anonymous `credentialless` player on Chrome/Edge).
-- [ ] **Full song** (preview unchecked): plays from the beginning using the browser's Spotify session; the options warn that it needs a Spotify login and a computer browser other than Safari, with a link to log in and the tip of Chrome's “Desktop site” on Android.
+- [x] **Full song** (preview unchecked): plays from the beginning using the browser's Spotify session; the options warn that it needs a Spotify login and a computer browser other than Safari, with a link to log in and the tip of Chrome's “Desktop site” on Android.
 - [x] The screen doesn't turn off while playing (Wake Lock, where supported).
 
 ## 5. Reveal
@@ -77,9 +77,9 @@ Milestones follow the build order.
 
 ## 10. Quality and release
 
-- [ ] Works on iPhone (Safari) and Android (Chrome): 5 cards in a row play without touching anything.
-- [ ] Works from GitHub Pages (Serverless) and from `server.py` (Server).
-- [ ] README and CLAUDE.md describe the final behaviour.
+- [x] Works on iPhone (Safari) and Android (Chrome): 5 cards in a row play without touching anything.
+- [x] Works from GitHub Pages (Serverless) and from `server.py` (Server).
+- [x] README and CLAUDE.md describe the final behaviour.
 - [ ] Release tagged `v1.0.0`.
 
 ## Out of scope

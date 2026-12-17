@@ -1,12 +1,40 @@
-# Guessify
+<p align="center">
+  <img src="public/icon.svg" width="96" alt="Guessify logo">
+</p>
 
-Scan a card, listen to the song and guess it.
+<h1 align="center">Guessify</h1>
 
-A music guesser that runs in your phone's browser: each card has a QR code with a [Spotify](https://open.spotify.com/) track link, Guessify plays the song for a few seconds, and then you reveal it.
+<p align="center">
+  Scan a card, listen to the song and guess it.<br>
+  A music guesser that runs in your phone's browser.
+</p>
 
-> 🚧 **Work in progress.** Guessify is being built step by step.
+<p align="center">
+  <a href="https://carlessole.github.io/guessify/"><b>Open Guessify</b></a>
+</p>
 
-**▶ Play: https://carlessole.github.io/guessify/**
+---
+
+Each card has a QR code with a [Spotify](https://open.spotify.com/) song link: Guessify plays the song for a few seconds with its cover hidden, and then you reveal it.
+
+## How to use it
+
+1. Open Guessify on a phone and tap **Start**. Allow the camera.
+2. Scan a card's QR code (or paste a Spotify song link). After a short countdown, the song plays by itself for a few seconds, with its cover hidden.
+3. Guess the song, then tap **Reveal** to see it. **↻ Play again** plays it again; **Scan the next one** goes back to the camera.
+
+The start screen has the **options** (saved in the browser) and the full **instructions**, in English and Catalan:
+
+| Option       | Default    | What it does                                                                                                                      |
+| ------------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Mode         | Serverless | Serverless: Reveal shows the title and cover. Server: also the artist and year (needs `server.py`)                                |
+| Duration     | 20 s       | How long the song plays (5–120 s)                                                                                                 |
+| Countdown    | 3 s        | "Get ready!" before the song (0–10 s; 0 = none)                                                                                   |
+| Preview only | On         | Spotify's 30-second preview, no account needed. Off: the full song, logged in to Spotify, in a computer browser other than Safari |
+
+### Making cards
+
+Any QR code with a Spotify **song** link works: `https://open.spotify.com/track/…` (in Spotify: _Share → Copy Song Link_) or `spotify:track:…`. Put the QR on one side of the card and, if you like, the title, artist and year on the other. Short links (`spotify.link/…`), albums and playlists don't work.
 
 ## Development
 
