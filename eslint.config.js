@@ -3,19 +3,23 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
+  {
+    // Third-party code, copied as-is.
+    ignores: ['public/vendor/'],
+  },
   js.configs.recommended,
   {
-    // App code: runs in the browser.
-    files: ['js/**/*.js'],
+    // App code: ES modules that run in the browser.
+    files: ['public/js/**/*.js'],
     languageOptions: {
       ecmaVersion: 'latest',
-      sourceType: 'script',
+      sourceType: 'module',
       globals: { ...globals.browser },
     },
   },
   {
-    // Tooling config files: run in Node.
-    files: ['*.config.js'],
+    // Tooling config and tests: run in Node.
+    files: ['*.config.js', 'test/**/*.js'],
     languageOptions: {
       sourceType: 'module',
       globals: { ...globals.node },
