@@ -9,6 +9,7 @@
   --radius: 14px;
   --stage-h: 152px; /* height of the compact Spotify player, and of the animation that covers it */
   --top: max(1rem, env(safe-area-inset-top));
+  --home-h: 3.25rem; /* room for the ← Home button above the song player */
   font-family:
     system-ui,
     -apple-system,
@@ -112,8 +113,66 @@ h1 {
   padding: 1.1rem 1.2rem;
 }
 
-/* ---------- Options ---------- */
-.options {
+/* ---------- Language selector (start screen, top right) ---------- */
+#screen-start {
+  position: relative;
+  padding-top: calc(var(--top) + 3rem); /* tall content must not slide under the selector */
+}
+
+.lang {
+  position: absolute;
+  top: var(--top);
+  right: max(1rem, env(safe-area-inset-right));
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang button {
+  appearance: none;
+  border: 0;
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed='true'] {
+  background: var(--bg2);
+  color: var(--fg);
+}
+
+/* ---------- ← Home (every screen but the start screen, top left) ---------- */
+.btn-home {
+  position: fixed;
+  top: var(--top);
+  left: max(1rem, env(safe-area-inset-left));
+  z-index: 5;
+  appearance: none;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgb(20 18 31 / 85%);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-home:active {
+  transform: scale(0.96);
+}
+
+body[data-screen='start'] .btn-home {
+  display: none;
+}
+
+/* ---------- Options and instructions (collapsible panels) ---------- */
+.panel {
   width: 100%;
   padding: 0.75rem 1rem;
   border: 1px solid var(--border);
@@ -121,15 +180,26 @@ h1 {
   text-align: left;
 }
 
+.panel summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.panel[open] summary {
+  margin-bottom: 0.5rem;
+}
+
 .option {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding: 0.4rem 0;
   font-weight: 600;
 }
 
-.option select {
+.option select,
+.option input[type='number'] {
   min-width: 0;
   padding: 0.5rem 0.6rem;
   border: 1px solid var(--border);
@@ -137,11 +207,78 @@ h1 {
   background: var(--bg);
   color: var(--fg);
   font: inherit;
+  font-size: 16px; /* 16px: iOS doesn't zoom in on focus */
   font-weight: 400;
 }
 
+.option input[type='number'] {
+  width: 5.5rem;
+  text-align: center;
+}
+
+.option input[type='checkbox'] {
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--accent);
+}
+
+.hint {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.note strong {
+  color: var(--accent2);
+}
+
+.note a {
+  color: var(--accent2);
+}
+
+.note p {
+  margin: 0;
+}
+
+.note .tip {
+  margin-top: 0.4rem;
+}
+
+.instructions {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.instructions h3 {
+  margin: 1rem 0 0.3rem;
+  font-size: 1rem;
+  color: var(--accent2);
+}
+
+.instructions h3:first-child {
+  margin-top: 0.25rem;
+}
+
+.instructions p,
+.instructions ol,
+.instructions ul {
+  margin: 0.3rem 0;
+  color: var(--muted);
+}
+
+.instructions ol,
+.instructions ul {
+  padding-left: 1.3rem;
+}
+
+.instructions b {
+  color: var(--fg);
+}
+
 .note {
-  margin: 0.6rem 0 0;
+  margin: 0.2rem 0 0.4rem;
   font-size: 0.9rem;
   color: var(--muted);
 }
@@ -236,7 +373,7 @@ h1 {
   animation: pop 1s ease-out infinite;
 }
 
-.turn {
+.get-ready {
   margin: 0;
   font-size: 1.8rem;
   font-weight: 700;
@@ -258,7 +395,7 @@ h1 {
    #stage (animation) and #spotify (player) take exactly the same place at the
    top of the song screen: the animation sits on top and covers the player. */
 #screen-song {
-  padding-top: calc(var(--top) + var(--stage-h) + 1.5rem);
+  padding-top: calc(var(--top) + var(--home-h) + var(--stage-h) + 1.5rem);
 }
 
 #screen-song .center-col {
@@ -268,7 +405,7 @@ h1 {
 .stage,
 .spotify {
   position: fixed;
-  top: var(--top);
+  top: calc(var(--top) + var(--home-h)); /* below ← Home */
   left: 50%;
   transform: translateX(-50%);
   width: min(92vw, 420px);

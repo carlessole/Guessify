@@ -13,22 +13,83 @@
   <body data-screen="start">
     <!-- Start screen -->
     <section class="screen" id="screen-start">
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria-label="language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ca" aria-pressed="false">CA</button>
+      </div>
       <div class="center-col">
         <img class="logo" src="icon.svg" alt="" />
         <h1>Guessify</h1>
-        <p class="sub">Scan a card, listen to the song and guess it.</p>
-        <button id="btn-start" class="btn btn-primary btn-big" type="button">Start</button>
+        <p class="sub" data-i18n="tagline">Scan a card, listen to the song and guess it.</p>
+        <button id="btn-start" class="btn btn-primary btn-big" type="button" data-i18n="start">
+          Start
+        </button>
 
-        <div class="options">
+        <!-- Options: saved in the browser (js/settings.js) -->
+        <details class="panel options" open>
+          <summary data-i18n="options">Options</summary>
           <label class="option">
-            <span>Mode</span>
+            <span data-i18n="mode">Mode</span>
             <select id="opt-mode">
-              <option value="serverless">Serverless</option>
-              <option value="server">Server (artist and year)</option>
+              <option value="serverless" data-i18n="modeServerless">Serverless</option>
+              <option value="server" data-i18n="modeServer">Server (artist and year)</option>
             </select>
           </label>
-          <p id="mode-note" class="note" hidden></p>
-        </div>
+          <!-- Shown while looking for server.py, and whenever Serverless is the mode -->
+          <p id="note-checking" class="note" hidden data-i18n="serverChecking">
+            Looking for a server…
+          </p>
+          <p id="note-serverless" class="note" hidden>
+            <strong data-i18n="serverlessLead">Serverless: no artist or year.</strong>
+            <span data-i18n="serverlessWhy"
+              >Spotify only lets the browser read the title and cover.</span
+            >
+            <span id="note-server-none" data-i18n="serverNone"
+              >Server mode needs server.py behind this page, and there is none.</span
+            >
+            <span id="note-server-ok" data-i18n="serverAvailable">Choose Server to see them.</span>
+          </p>
+          <label class="option">
+            <span data-i18n="duration">Duration (seconds)</span>
+            <input id="opt-duration" type="number" min="5" max="120" step="1" inputmode="numeric" />
+          </label>
+          <label class="option">
+            <span
+              ><span data-i18n="countdownOption">Countdown (seconds)</span>
+              <small class="hint" data-i18n="countdownOff">0 = off</small></span
+            >
+            <input id="opt-countdown" type="number" min="0" max="10" step="1" inputmode="numeric" />
+          </label>
+          <label class="option">
+            <span data-i18n="previewOnly">Preview only (30 s)</span>
+            <input id="opt-preview" type="checkbox" />
+          </label>
+          <div id="full-song-note" class="note" hidden>
+            <p>
+              <span data-i18n="fullSongNote"
+                >⚠ The full song needs a Spotify login in this browser, and it only plays in a
+                computer browser other than Safari. Otherwise, the preview plays.</span
+              >
+              <a
+                href="https://accounts.spotify.com/login"
+                target="_blank"
+                rel="noopener"
+                data-i18n="spotifyLogin"
+                >Log in to Spotify</a
+              >
+            </p>
+            <p class="tip" data-i18n="fullSongTip">
+              Tip for Android: in Chrome, turn on “Desktop site” and the phone works like a
+              computer.
+            </p>
+          </div>
+        </details>
+
+        <!-- How it works: the text is in js/i18n.js (data-i18n-html) -->
+        <details class="panel instructions">
+          <summary data-i18n="instructions">Instructions</summary>
+          <div data-i18n-html="instructionsBody"></div>
+        </details>
       </div>
     </section>
 
@@ -36,7 +97,7 @@
     <section class="screen" id="screen-scan">
       <video id="cam" playsinline muted></video>
       <div class="scan-bottom">
-        <p class="scan-hint">Point at a card's QR code</p>
+        <p class="scan-hint" data-i18n="scanHint">Point at a card's QR code</p>
         <p id="scan-error" class="scan-error" hidden></p>
         <!-- Alternative to the QR: paste a Spotify link -->
         <form id="link-form" class="link-form" autocomplete="off">
@@ -48,8 +109,10 @@
             autocapitalize="off"
             placeholder="Or paste a Spotify link"
             aria-label="Spotify link"
+            data-i18n-placeholder="pasteLink"
+            data-i18n-aria-label="linkLabel"
           />
-          <button class="btn btn-primary" type="submit">▶ Play</button>
+          <button class="btn btn-primary" type="submit" data-i18n="playLink">▶ Play</button>
         </form>
       </div>
     </section>
@@ -58,7 +121,7 @@
     <section class="screen" id="screen-countdown">
       <div class="center-col">
         <div id="count" class="count">3</div>
-        <p class="turn">Turn the phone!</p>
+        <p class="get-ready" data-i18n="getReady">Get ready!</p>
       </div>
     </section>
 
@@ -67,10 +130,19 @@
       <div class="center-col">
         <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
         <p id="remaining" class="remaining"></p>
-        <button id="btn-tap-play" class="btn btn-primary btn-big" type="button" hidden>
+        <button
+          id="btn-tap-play"
+          class="btn btn-primary btn-big"
+          type="button"
+          hidden
+          data-i18n="tapToPlay"
+        >
           ▶ Tap to play
         </button>
-        <button id="btn-stop" class="btn" type="button">■ Stop</button>
+        <button id="btn-stop" class="btn" type="button" data-i18n="stop">■ Stop</button>
+        <button id="btn-replay" class="btn" type="button" hidden data-i18n="playAgain">
+          ↻ Play again
+        </button>
 
         <div id="reveal" class="reveal" hidden>
           <img id="reveal-cover" class="reveal-cover" alt="" hidden />
@@ -79,8 +151,8 @@
           <div id="reveal-artist" class="reveal-artist"></div>
         </div>
 
-        <button id="btn-reveal" class="btn" type="button">Reveal</button>
-        <button id="btn-next" class="btn btn-primary btn-big" type="button">
+        <button id="btn-reveal" class="btn" type="button" data-i18n="reveal">Reveal</button>
+        <button id="btn-next" class="btn btn-primary btn-big" type="button" data-i18n="next">
           Scan the next one
         </button>
       </div>
@@ -91,7 +163,14 @@
       <div class="center-col">
         <p id="error-msg" class="error-msg"></p>
         <p id="error-detail" class="sub"></p>
-        <button id="btn-error-next" class="btn btn-primary btn-big" type="button">Try again</button>
+        <button
+          id="btn-error-next"
+          class="btn btn-primary btn-big"
+          type="button"
+          data-i18n="tryAgain"
+        >
+          Try again
+        </button>
       </div>
     </section>
 
@@ -103,6 +182,9 @@
     <div id="stage" class="stage" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
+
+    <!-- Back to the start screen, on every other screen -->
+    <button id="btn-home" class="btn-home" type="button" data-i18n="home">← Home</button>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>

@@ -1,0 +1,234 @@
+// Languages: every text users see, in English and Catalan.
+//
+// In index.html, elements say which text they show:
+//   data-i18n="key"             → textContent
+//   data-i18n-placeholder="key" → placeholder
+//   data-i18n-aria-label="key"  → aria-label
+//   data-i18n-html="key"        → innerHTML (only for long texts with markup, like the
+//                                 instructions; the texts are ours, never user input)
+// In JavaScript, t('key') gives the text in the current language.
+
+export const LANGUAGES = { en: 'English', ca: 'Català' };
+const DEFAULT_LANGUAGE = 'en';
+const STORAGE_KEY = 'guessify.language';
+
+export const TEXTS = {
+  en: {
+    tagline: 'Scan a card, listen to the song and guess it.',
+    start: 'Start',
+    language: 'Language',
+    mode: 'Mode',
+    modeServerless: 'Serverless',
+    modeServer: 'Server (artist and year)',
+    serverChecking: 'Looking for a server…',
+    serverlessLead: 'Serverless: no artist or year.',
+    serverlessWhy: 'Spotify only lets the browser read the title and cover.',
+    serverNone: 'Server mode needs server.py behind this page, and there is none.',
+    serverAvailable: 'Choose Server to see them.',
+    scanHint: "Point at a card's QR code",
+    pasteLink: 'Or paste a Spotify link',
+    linkLabel: 'Spotify link',
+    playLink: '▶ Play',
+    cameraPermission:
+      "Can't use the camera. Allow camera access in the browser and try again, or paste a link.",
+    cameraHttps: 'The camera only works over HTTPS. Paste a link instead.',
+    shortLink: 'Short Spotify links don’t work: use the full open.spotify.com/track/… link.',
+    notSpotifyLink: 'That is not a Spotify song link.',
+    notSpotifyQr: 'This QR is not a Spotify song.',
+    getReady: 'Get ready!',
+    loading: 'Loading…',
+    tapToPlay: '▶ Tap to play',
+    soundBlocked: 'The browser blocked the sound.',
+    stop: '■ Stop',
+    timesUp: 'Time’s up!',
+    reveal: 'Reveal',
+    noData: "Couldn't get the song details.",
+    next: 'Scan the next one',
+    playerError: "Couldn't load the Spotify player.",
+    tryAgain: 'Try again',
+    options: 'Options',
+    duration: 'Duration (seconds)',
+    countdownOption: 'Countdown (seconds)',
+    countdownOff: '0 = off',
+    previewOnly: 'Preview only (30 s)',
+    fullSongNote:
+      '⚠ The full song needs a Spotify login in this browser, and it only plays in a computer browser other than Safari. Otherwise, the preview plays.',
+    fullSongTip:
+      'Tip for Android: in Chrome, turn on “Desktop site” and the phone works like a computer.',
+    spotifyLogin: 'Log in to Spotify',
+    instructions: 'Instructions',
+    instructionsBody: `
+      <h3>How it works</h3>
+      <ol>
+        <li>Tap <b>Start</b> and allow the camera.</li>
+        <li>Point at a card's QR code, or paste a Spotify link in the box and tap <b>▶ Play</b>.
+          First comes the countdown, if it is on (3 seconds by default).</li>
+        <li>The song plays by itself for the chosen seconds (at most 30 with the preview),
+          with its cover hidden. <b>■ Stop</b> ends it early, and <b>↻ Play again</b> plays it
+          again from the start.</li>
+        <li><b>Reveal</b> shows the song; <b>Scan the next one</b> goes back to the camera.
+          <b>← Home</b> comes back here from any screen.</li>
+      </ol>
+      <h3>Which QR codes work</h3>
+      <p>Only Spotify <b>song</b> links: <code>open.spotify.com/track/…</code> or
+        <code>spotify:track:…</code>. Short links (<code>spotify.link</code>), albums, playlists
+        and other services don't work.</p>
+      <h3>Preview or full song</h3>
+      <ul>
+        <li><b>Preview only</b> (on): Spotify's 30-second clip. No Spotify account needed.</li>
+        <li><b>Full song</b> (off): plays from the beginning. It needs a Spotify login in this
+          browser, and it only plays in a computer browser other than Safari. Otherwise, the preview
+          plays. Tip for Android: in Chrome, turn on “Desktop site” and the phone works like a
+          computer.</li>
+      </ul>
+      <h3>Modes</h3>
+      <ul>
+        <li><b>Serverless</b> (default): Reveal shows the cover and the title, plus the Spotify
+          player. Works anywhere, with nothing else to run.</li>
+        <li><b>Server</b>: also the artist and the <b>year</b>. It needs <code>server.py</code>
+          behind the page; if there is none, the option is disabled.</li>
+      </ul>
+      <p>Why? From a web page, Spotify only lets the browser read a song's title and cover.
+        The artist and year are on Spotify's player page, which only a server can read.</p>
+      <h3>If something goes wrong</h3>
+      <ul>
+        <li><b>No sound:</b> tap <b>▶ Tap to play</b> if it appears, and check the volume.</li>
+        <li><b>No camera:</b> allow the camera for this page in the browser, or paste the link.</li>
+      </ul>`,
+    home: '← Home',
+    playAgain: '↻ Play again',
+  },
+  ca: {
+    tagline: 'Escaneja una carta, escolta la cançó i endevina-\u2060la.', // \u2060: no line break at the hyphen
+    start: 'Comença',
+    language: 'Idioma',
+    mode: 'Mode',
+    modeServerless: 'Sense servidor',
+    modeServer: 'Amb servidor (artista i any)',
+    serverChecking: 'Buscant el servidor…',
+    serverlessLead: 'Sense servidor: ni artista ni any.',
+    serverlessWhy: 'Des del navegador, Spotify només deixa llegir el títol i la caràtula.',
+    serverNone: "El mode amb servidor necessita server.py darrere la pàgina, i no n'hi ha.",
+    serverAvailable: "Tria «Amb servidor» per veure'ls.",
+    scanHint: "Apunta al QR d'una carta",
+    pasteLink: 'O enganxa un enllaç de Spotify',
+    linkLabel: 'Enllaç de Spotify',
+    playLink: '▶ Sona',
+    cameraPermission:
+      'No es pot fer servir la càmera. Dona permís de càmera al navegador i torna-ho a provar, o enganxa un enllaç.',
+    cameraHttps: 'La càmera només funciona amb HTTPS. Enganxa un enllaç.',
+    shortLink:
+      "Els enllaços curts de Spotify no funcionen: fes servir l'enllaç sencer open.spotify.com/track/…",
+    notSpotifyLink: 'Aquest enllaç no és una cançó de Spotify.',
+    notSpotifyQr: 'Aquest QR no és una cançó de Spotify.',
+    getReady: 'Preparats!',
+    loading: 'Carregant…',
+    tapToPlay: '▶ Toca per fer-la sonar',
+    soundBlocked: 'El navegador ha bloquejat el so.',
+    stop: '■ Atura',
+    timesUp: "S'ha acabat el temps!",
+    reveal: 'Revela',
+    noData: "No s'han pogut obtenir les dades de la cançó.",
+    next: 'Escaneja la següent',
+    playerError: "No s'ha pogut carregar el reproductor de Spotify.",
+    tryAgain: 'Torna-ho a provar',
+    options: 'Opcions',
+    duration: 'Durada (segons)',
+    countdownOption: 'Compte enrere (segons)',
+    countdownOff: '0 = sense',
+    previewOnly: 'Només la previsualització (30 s)',
+    fullSongNote:
+      '⚠ La cançó sencera necessita haver iniciat sessió a Spotify en aquest navegador, i només sona en un navegador d’ordinador que no sigui Safari. Si no, sona la previsualització.',
+    fullSongTip:
+      'Truc per a Android: a Chrome, activa «Desktop site» (versió per a ordinador) i el mòbil funcionarà com un ordinador.',
+    spotifyLogin: 'Inicia sessió a Spotify',
+    instructions: 'Instruccions',
+    instructionsBody: `
+      <h3>Com funciona</h3>
+      <ol>
+        <li>Toca <b>Comença</b> i dona permís a la càmera.</li>
+        <li>Apunta al QR d'una carta, o enganxa un enllaç de Spotify a la caixa i toca
+          <b>▶ Sona</b>. Primer hi ha el compte enrere, si està activat (3 segons per defecte).</li>
+        <li>La cançó sona sola durant els segons triats (com a màxim 30 amb la previsualització),
+          amb la caràtula amagada. <b>■ Atura</b> l'acaba abans, i <b>↻ Torna-la a posar</b> la
+          fa sonar de nou des del principi.</li>
+        <li><b>Revela</b> mostra la cançó; <b>Escaneja la següent</b> torna a la càmera.
+          <b>← Inici</b> torna aquí des de qualsevol pantalla.</li>
+      </ol>
+      <h3>Quins QR funcionen</h3>
+      <p>Només enllaços de <b>cançons</b> de Spotify: <code>open.spotify.com/track/…</code> o
+        <code>spotify:track:…</code>. Els enllaços curts (<code>spotify.link</code>), els àlbums,
+        les llistes i altres serveis no funcionen.</p>
+      <h3>Previsualització o cançó sencera</h3>
+      <ul>
+        <li><b>Només la previsualització</b> (activada): el fragment de 30 segons de Spotify.
+          No cal compte de Spotify.</li>
+        <li><b>Cançó sencera</b> (desactivada): sona des del principi. Cal haver iniciat sessió a Spotify en
+          aquest navegador, i només sona en un navegador d’ordinador que no sigui Safari. Si no, sona
+          la previsualització. Truc per a Android: a Chrome, activa «Desktop site» (versió per a
+          ordinador) i el mòbil funcionarà com un ordinador.</li>
+      </ul>
+      <h3>Modes</h3>
+      <ul>
+        <li><b>Sense servidor</b> (per defecte): Revela mostra la caràtula i el títol, i el
+          reproductor de Spotify. Funciona a qualsevol lloc, sense res més.</li>
+        <li><b>Amb servidor</b>: també l'artista i l'<b>any</b>. Necessita <code>server.py</code>
+          darrere la pàgina; si no n'hi ha, l'opció està desactivada.</li>
+      </ul>
+      <p>Per què? Des d'una pàgina web, Spotify només deixa llegir el títol i la caràtula
+        d'una cançó. L'artista i l'any són a la pàgina del reproductor de Spotify, que només
+        pot llegir un servidor.</p>
+      <h3>Si alguna cosa falla</h3>
+      <ul>
+        <li><b>No se sent res:</b> toca <b>▶ Toca per fer-la sonar</b> si apareix, i mira el
+          volum.</li>
+        <li><b>No va la càmera:</b> dona permís de càmera a aquesta pàgina al navegador, o
+          enganxa l'enllaç.</li>
+      </ul>`,
+    home: '← Inici',
+    playAgain: '↻ Torna-la a posar',
+  },
+};
+
+let current = readSavedLanguage();
+
+function readSavedLanguage() {
+  try {
+    const saved = globalThis.localStorage?.getItem(STORAGE_KEY);
+    return saved in LANGUAGES ? saved : DEFAULT_LANGUAGE;
+  } catch {
+    return DEFAULT_LANGUAGE; // storage blocked (e.g. some private modes)
+  }
+}
+
+export const getLanguage = () => current;
+
+/** Text for `key` in the current language (English if missing, the key if unknown). */
+export function t(key) {
+  return TEXTS[current][key] ?? TEXTS[DEFAULT_LANGUAGE][key] ?? key;
+}
+
+/** Changes and saves the language, and updates the page's texts. */
+export function setLanguage(language) {
+  if (!(language in LANGUAGES)) return;
+  current = language;
+  try {
+    localStorage.setItem(STORAGE_KEY, language);
+  } catch {
+    // not saved: it lasts until the page is reloaded
+  }
+  applyTexts();
+}
+
+/** Puts the texts of the current language in the page (see the header). */
+export function applyTexts(root = document) {
+  document.documentElement.lang = current;
+  for (const el of root.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of root.querySelectorAll('[data-i18n-placeholder]')) {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  }
+  for (const el of root.querySelectorAll('[data-i18n-aria-label]')) {
+    el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
+  }
+  for (const el of root.querySelectorAll('[data-i18n-html]')) el.innerHTML = t(el.dataset.i18nHtml);
+}
