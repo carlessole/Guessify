@@ -3,8 +3,9 @@
 // This one picks the right player for each song and keeps only one of them
 // on the page at a time (they share the same element).
 import * as spotify from './spotify-player.js';
+import * as youtube from './youtube-player.js';
 
-const players = { spotify };
+const players = { spotify, youtube };
 let active = spotify;
 
 /** Element where the players are created. Call once before load(). */
@@ -12,12 +13,15 @@ export function mount(element) {
   for (const player of Object.values(players)) player.mount(element);
 }
 
-/** Loads Spotify's player script ahead, so the first song doesn't wait. */
+/** Loads the players' scripts ahead, so the first song doesn't wait. */
 export function preload() {
-  spotify.loadApi().catch(() => {});
+  for (const player of Object.values(players)) player.loadApi().catch(() => {});
 }
 
-/** Playback state of the current player: { position, duration, isPaused } in seconds. */
+/**
+ * Playback state of the current player: { position, duration, isPaused } in seconds,
+ * and `error` when the song can't be played (YouTube only).
+ */
 export const playback = () => active.playback;
 
 /**

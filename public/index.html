@@ -61,7 +61,7 @@
             <input id="opt-countdown" type="number" min="0" max="10" step="1" inputmode="numeric" />
           </label>
           <label class="option">
-            <span data-i18n="previewOnly">Preview only (30 s)</span>
+            <span data-i18n="previewOnly">Spotify: preview only (30 s)</span>
             <input id="opt-preview" type="checkbox" />
           </label>
           <div id="full-song-note" class="note" hidden>
@@ -111,7 +111,7 @@
       <div class="scan-bottom">
         <p class="scan-hint" data-i18n="scanHint">Point at a card's QR code</p>
         <p id="scan-error" class="scan-error" hidden></p>
-        <!-- Alternative to the QR: paste a Spotify link -->
+        <!-- Alternative to the QR: paste a Spotify or YouTube link -->
         <form id="link-form" class="link-form" autocomplete="off">
           <input
             id="link-input"
@@ -119,8 +119,8 @@
             inputmode="url"
             spellcheck="false"
             autocapitalize="off"
-            placeholder="Or paste a Spotify link"
-            aria-label="Spotify link"
+            placeholder="Or paste a Spotify or YouTube link"
+            aria-label="Song link"
             data-i18n-placeholder="pasteLink"
             data-i18n-aria-label="linkLabel"
           />

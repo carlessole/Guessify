@@ -116,7 +116,7 @@ function onCode(text, fromLink = false) {
     return;
   }
   if (link.error) {
-    toast(t(fromLink ? 'notSpotifyLink' : 'notSpotifyQr'));
+    toast(t(fromLink ? 'notSongLink' : 'notSongQr'));
     return;
   }
 
@@ -127,7 +127,7 @@ function onCode(text, fromLink = false) {
   // Fetch the song data while the countdown runs, so Reveal is instant.
   const song = { ...link, info: null };
   const serverUrl = mode() === 'server' ? SERVER_URL : null;
-  song.infoPromise = fetchTrackInfo(song.id, { serverUrl }).then((info) => (song.info = info));
+  song.infoPromise = fetchTrackInfo(song, { serverUrl }).then((info) => (song.info = info));
   state.song = song;
   if (settings.countdown > 0) countdown(() => playSong(song));
   else playSong(song);
@@ -195,7 +195,11 @@ function playSong(song, { keepReveal = false } = {}) {
 function tick() {
   const play = state.play;
   if (!play || play.stopped) return;
-  const { position, duration, isPaused } = player.playback();
+  const { position, duration, isPaused, error } = player.playback();
+  if (error) {
+    showError(t('videoError'), `YouTube error ${error}`);
+    return;
+  }
   document.body.classList.toggle('is-playing', !isPaused);
 
   // Count from where the sound really started (Spotify may start a bit later).

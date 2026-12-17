@@ -26,15 +26,15 @@ export const TEXTS = {
     serverNone: 'Server mode needs server.py behind this page, and there is none.',
     serverAvailable: 'Choose Server to see them.',
     scanHint: "Point at a card's QR code",
-    pasteLink: 'Or paste a Spotify link',
-    linkLabel: 'Spotify link',
+    pasteLink: 'Or paste a Spotify or YouTube link',
+    linkLabel: 'Song link',
     playLink: '▶ Play',
     cameraPermission:
       "Can't use the camera. Allow camera access in the browser and try again, or paste a link.",
     cameraHttps: 'The camera only works over HTTPS. Paste a link instead.',
     shortLink: 'Short Spotify links don’t work: use the full open.spotify.com/track/… link.',
-    notSpotifyLink: 'That is not a Spotify song link.',
-    notSpotifyQr: 'This QR is not a Spotify song.',
+    notSongLink: 'That is not a Spotify song or YouTube video link.',
+    notSongQr: 'This QR is not a Spotify song or a YouTube video.',
     getReady: 'Get ready!',
     loading: 'Loading…',
     tapToPlay: '▶ Tap to play',
@@ -44,13 +44,15 @@ export const TEXTS = {
     reveal: 'Reveal',
     noData: "Couldn't get the song details.",
     next: 'Scan the next one',
-    playerError: "Couldn't load the Spotify player.",
+    playerError: "Couldn't load the player.",
+    videoError:
+      "This YouTube video can't be played here: it was removed, it is private or its owner doesn't allow it.",
     tryAgain: 'Try again',
     options: 'Options',
     duration: 'Duration (seconds)',
     countdownOption: 'Countdown (seconds)',
     countdownOff: '0 = off',
-    previewOnly: 'Preview only (30 s)',
+    previewOnly: 'Spotify: preview only (30 s)',
     fullSongNote:
       '⚠ The full song needs a Spotify login in this browser, and it only plays in a computer browser other than Safari. Otherwise, the preview plays.',
     fullSongTip:
@@ -61,7 +63,8 @@ export const TEXTS = {
       <h3>How it works</h3>
       <ol>
         <li>Tap <b>Start</b> and allow the camera.</li>
-        <li>Point at a card's QR code, or paste a Spotify link in the box and tap <b>▶ Play</b>.
+        <li>Point at a card's QR code, or paste a Spotify or YouTube link in the box and tap
+          <b>▶ Play</b>.
           First comes the countdown, if it is on (3 seconds by default).</li>
         <li>The song plays by itself for the chosen seconds (at most 30 with the preview),
           with its cover hidden. <b>■ Stop</b> ends it early, and <b>↻ Play again</b> plays it
@@ -70,10 +73,17 @@ export const TEXTS = {
           <b>← Home</b> comes back here from any screen.</li>
       </ol>
       <h3>Which QR codes work</h3>
-      <p>Only Spotify <b>song</b> links: <code>open.spotify.com/track/…</code> or
-        <code>spotify:track:…</code>. Short links (<code>spotify.link</code>), albums, playlists
-        and other services don't work.</p>
-      <h3>Preview or full song</h3>
+      <ul>
+        <li><b>Spotify songs:</b> <code>open.spotify.com/track/…</code> or
+          <code>spotify:track:…</code>. Short links (<code>spotify.link</code>), albums and
+          playlists don't work.</li>
+        <li><b>YouTube videos:</b> <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code> or
+          <code>music.youtube.com/watch?v=…</code>. A start time in the link (<code>t=90</code>)
+          starts the song there. YouTube always plays the full song, with no account, but it may
+          show an ad first; Reveal shows the title and the channel, never the year.</li>
+      </ul>
+      <p>Other services don't work.</p>
+      <h3>Preview or full song (Spotify)</h3>
       <ul>
         <li><b>Preview only</b> (on): Spotify's 30-second clip. No Spotify account needed.</li>
         <li><b>Full song</b> (off): plays from the beginning. It needs a Spotify login in this
@@ -85,7 +95,7 @@ export const TEXTS = {
       <ul>
         <li><b>Serverless</b> (default): Reveal shows the cover and the title, plus the Spotify
           player. Works anywhere, with nothing else to run.</li>
-        <li><b>Server</b>: also the artist and the <b>year</b>. It needs <code>server.py</code>
+        <li><b>Server</b>: also the artist and the <b>year</b> of Spotify songs. It needs <code>server.py</code>
           behind the page; if there is none, the option is disabled.</li>
       </ul>
       <p>Why? From a web page, Spotify only lets the browser read a song's title and cover.
@@ -130,16 +140,16 @@ export const TEXTS = {
     serverNone: "El mode amb servidor necessita server.py darrere la pàgina, i no n'hi ha.",
     serverAvailable: "Tria «Amb servidor» per veure'ls.",
     scanHint: "Apunta al QR d'una carta",
-    pasteLink: 'O enganxa un enllaç de Spotify',
-    linkLabel: 'Enllaç de Spotify',
+    pasteLink: 'O enganxa un enllaç de Spotify o YouTube',
+    linkLabel: 'Enllaç de la cançó',
     playLink: '▶ Sona',
     cameraPermission:
       'No es pot fer servir la càmera. Dona permís de càmera al navegador i torna-ho a provar, o enganxa un enllaç.',
     cameraHttps: 'La càmera només funciona amb HTTPS. Enganxa un enllaç.',
     shortLink:
       "Els enllaços curts de Spotify no funcionen: fes servir l'enllaç sencer open.spotify.com/track/…",
-    notSpotifyLink: 'Aquest enllaç no és una cançó de Spotify.',
-    notSpotifyQr: 'Aquest QR no és una cançó de Spotify.',
+    notSongLink: 'Aquest enllaç no és ni una cançó de Spotify ni un vídeo de YouTube.',
+    notSongQr: 'Aquest QR no és ni una cançó de Spotify ni un vídeo de YouTube.',
     getReady: 'Preparats!',
     loading: 'Carregant…',
     tapToPlay: '▶ Toca per fer-la sonar',
@@ -149,13 +159,15 @@ export const TEXTS = {
     reveal: 'Revela',
     noData: "No s'han pogut obtenir les dades de la cançó.",
     next: 'Escaneja la següent',
-    playerError: "No s'ha pogut carregar el reproductor de Spotify.",
+    playerError: "No s'ha pogut carregar el reproductor.",
+    videoError:
+      "Aquest vídeo de YouTube no es pot reproduir aquí: l'han esborrat, és privat o el propietari no ho permet.",
     tryAgain: 'Torna-ho a provar',
     options: 'Opcions',
     duration: 'Durada (segons)',
     countdownOption: 'Compte enrere (segons)',
     countdownOff: '0 = sense',
-    previewOnly: 'Només la previsualització (30 s)',
+    previewOnly: 'Spotify: només la previsualització (30 s)',
     fullSongNote:
       '⚠ La cançó sencera necessita haver iniciat sessió a Spotify en aquest navegador, i només sona en un navegador d’ordinador que no sigui Safari. Si no, sona la previsualització.',
     fullSongTip:
@@ -166,7 +178,7 @@ export const TEXTS = {
       <h3>Com funciona</h3>
       <ol>
         <li>Toca <b>Comença</b> i dona permís a la càmera.</li>
-        <li>Apunta al QR d'una carta, o enganxa un enllaç de Spotify a la caixa i toca
+        <li>Apunta al QR d'una carta, o enganxa un enllaç de Spotify o YouTube a la caixa i toca
           <b>▶ Sona</b>. Primer hi ha el compte enrere, si està activat (3 segons per defecte).</li>
         <li>La cançó sona sola durant els segons triats (com a màxim 30 amb la previsualització),
           amb la caràtula amagada. <b>■ Atura</b> l'acaba abans, i <b>↻ Torna-la a posar</b> la
@@ -175,10 +187,17 @@ export const TEXTS = {
           <b>← Inici</b> torna aquí des de qualsevol pantalla.</li>
       </ol>
       <h3>Quins QR funcionen</h3>
-      <p>Només enllaços de <b>cançons</b> de Spotify: <code>open.spotify.com/track/…</code> o
-        <code>spotify:track:…</code>. Els enllaços curts (<code>spotify.link</code>), els àlbums,
-        les llistes i altres serveis no funcionen.</p>
-      <h3>Previsualització o cançó sencera</h3>
+      <ul>
+        <li><b>Cançons de Spotify:</b> <code>open.spotify.com/track/…</code> o
+          <code>spotify:track:…</code>. Els enllaços curts (<code>spotify.link</code>), els àlbums
+          i les llistes no funcionen.</li>
+        <li><b>Vídeos de YouTube:</b> <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code> o
+          <code>music.youtube.com/watch?v=…</code>. Si l'enllaç porta un temps d'inici
+          (<code>t=90</code>), la cançó comença allà. YouTube sempre posa la cançó sencera, sense
+          compte, però pot posar un anunci abans; Revela mostra el títol i el canal, mai l'any.</li>
+      </ul>
+      <p>Altres serveis no funcionen.</p>
+      <h3>Previsualització o cançó sencera (Spotify)</h3>
       <ul>
         <li><b>Només la previsualització</b> (activada): el fragment de 30 segons de Spotify.
           No cal compte de Spotify.</li>
@@ -191,7 +210,7 @@ export const TEXTS = {
       <ul>
         <li><b>Sense servidor</b> (per defecte): Revela mostra la caràtula i el títol, i el
           reproductor de Spotify. Funciona a qualsevol lloc, sense res més.</li>
-        <li><b>Amb servidor</b>: també l'artista i l'<b>any</b>. Necessita <code>server.py</code>
+        <li><b>Amb servidor</b>: també l'artista i l'<b>any</b> de les cançons de Spotify. Necessita <code>server.py</code>
           darrere la pàgina; si no n'hi ha, l'opció està desactivada.</li>
       </ul>
       <p>Per què? Des d'una pàgina web, Spotify només deixa llegir el títol i la caràtula
