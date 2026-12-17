@@ -62,8 +62,9 @@ export const TEXTS = {
         <li>Tap <b>Start</b> and allow the camera.</li>
         <li>Point at a card's QR code, or paste a Spotify link in the box and tap <b>▶ Play</b>.
           First comes the countdown, if it is on (3 seconds by default).</li>
-        <li>The song plays by itself for the chosen seconds (at most 30 with the preview).
-          <b>■ Stop</b> ends it early.</li>
+        <li>The song plays by itself for the chosen seconds (at most 30 with the preview),
+          with its cover hidden. <b>■ Stop</b> ends it early, and <b>↻ Play again</b> plays it
+          again from the start.</li>
         <li><b>Reveal</b> shows the song; <b>Scan the next one</b> goes back to the camera.
           <b>← Home</b> comes back here from any screen.</li>
       </ol>
@@ -94,6 +95,7 @@ export const TEXTS = {
         <li><b>No camera:</b> allow the camera for this page in the browser, or paste the link.</li>
       </ul>`,
     home: '← Home',
+    playAgain: '↻ Play again',
   },
   ca: {
     tagline: 'Escaneja una carta, escolta la cançó i endevina-\u2060la.', // \u2060: no line break at the hyphen
@@ -145,8 +147,9 @@ export const TEXTS = {
         <li>Toca <b>Comença</b> i dona permís a la càmera.</li>
         <li>Apunta al QR d'una carta, o enganxa un enllaç de Spotify a la caixa i toca
           <b>▶ Sona</b>. Primer hi ha el compte enrere, si està activat (3 segons per defecte).</li>
-        <li>La cançó sona sola durant els segons triats (com a màxim 30 amb la previsualització).
-          <b>■ Atura</b> l'acaba abans.</li>
+        <li>La cançó sona sola durant els segons triats (com a màxim 30 amb la previsualització),
+          amb la caràtula amagada. <b>■ Atura</b> l'acaba abans, i <b>↻ Torna-la a posar</b> la
+          fa sonar de nou des del principi.</li>
         <li><b>Revela</b> mostra la cançó; <b>Escaneja la següent</b> torna a la càmera.
           <b>← Inici</b> torna aquí des de qualsevol pantalla.</li>
       </ol>
@@ -181,6 +184,7 @@ export const TEXTS = {
           enganxa l'enllaç.</li>
       </ul>`,
     home: '← Inici',
+    playAgain: '↻ Torna-la a posar',
   },
 };
 

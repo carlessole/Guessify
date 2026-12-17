@@ -48,6 +48,7 @@ Milestones follow the build order.
 - [x] Reveal also uncovers the Spotify player; if the song had stopped, the player is reloaded first so it shows the track instead of Spotify's "listen to the full track" ad.
 - [x] If no data can be fetched, it says so.
 - [x] **Scan the next one** goes back to the scanner.
+- [x] Once the song has stopped, **↻ Play again** plays it again from the start (no countdown, same duration), as many times as wanted until the next scan; if it was revealed, it stays revealed.
 
 ## 6. Server mode (optional)
 

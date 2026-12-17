@@ -159,15 +159,19 @@ function countdown(done) {
 
 // ---------------------------------------------------------------- playback
 
-function playSong(song) {
+// keepReveal: playing it again after Reveal leaves the song revealed.
+function playSong(song, { keepReveal = false } = {}) {
   const play = { song, startedAt: null, stopped: false };
   state.play = play;
 
   $('btn-tap-play').hidden = true;
+  $('btn-replay').hidden = true;
   $('btn-stop').hidden = false;
-  $('btn-reveal').hidden = false;
-  $('reveal').hidden = true;
-  document.body.classList.remove('revealed');
+  if (!keepReveal) {
+    $('btn-reveal').hidden = false;
+    $('reveal').hidden = true;
+    document.body.classList.remove('revealed');
+  }
   $('progress-bar').style.width = '0%';
   $('remaining').textContent = t('loading');
   show('song');
@@ -221,8 +225,17 @@ function endSong() {
   stopSong();
   $('btn-stop').hidden = true;
   $('btn-tap-play').hidden = true;
+  $('btn-replay').hidden = false;
   $('progress-bar').style.width = '100%';
   $('remaining').textContent = t('timesUp');
+}
+
+// The same song again from the start: no countdown, same duration.
+function playAgain() {
+  const song = state.play?.song;
+  if (!song) return;
+  stopSong();
+  playSong(song, { keepReveal: document.body.classList.contains('revealed') });
 }
 
 // ---------------------------------------------------------------- reveal
@@ -364,6 +377,7 @@ function init() {
   $('btn-next').addEventListener('click', startScanning);
   $('btn-error-next').addEventListener('click', startScanning);
   $('btn-stop').addEventListener('click', endSong);
+  $('btn-replay').addEventListener('click', playAgain);
   $('btn-reveal').addEventListener('click', reveal);
   $('btn-tap-play').addEventListener('click', () => {
     $('btn-tap-play').hidden = true;
