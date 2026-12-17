@@ -10,7 +10,7 @@ Milestones follow the build order.
 - [x] The browser tab shows the Guessify icon and the title "Guessify".
 - [x] Looks right on a phone (portrait) and on a desktop browser.
 - [x] **Start** opens the scanner.
-- [ ] Has an **Instructions** section (collapsed by default) explaining how it works, which QR codes work, preview vs full song, and the two modes.
+- [x] Has an **Instructions** section (collapsed by default) explaining how it works, which QR codes work, preview vs full song, and the two modes.
 
 ## 2. Scanner
 
@@ -26,7 +26,7 @@ Milestones follow the build order.
 ## 3. Countdown
 
 - [x] After a valid scan: 3, 2, 1 with "Turn the phone!", then the song starts.
-- [ ] Can be turned off in the options (the song starts straight away).
+- [x] Can be turned off in the options (the song starts straight away).
 - [x] The song data is fetched during the countdown.
 
 ## 4. Song playback
@@ -39,7 +39,7 @@ Milestones follow the build order.
 - [x] A **Stop** button ends it early; then it disappears and the screen stays.
 - [x] If nothing plays after 6 s (browser blocked the sound), a **Tap to play** button appears.
 - [x] **Preview only** (default): plays Spotify's 30 s preview with no Spotify login, even if the browser is logged in (anonymous `credentialless` player on Chrome/Edge).
-- [ ] **Full song** (preview unchecked): plays from the beginning using the browser's Spotify session; the options warn that a Spotify login is needed, with a link to log in.
+- [ ] **Full song** (preview unchecked): plays from the beginning using the browser's Spotify session; the options warn that it needs a Spotify login and a computer browser other than Safari, with a link to log in and the tip of Chrome's “Desktop site” on Android.
 - [x] The screen doesn't turn off while playing (Wake Lock, where supported).
 
 ## 5. Reveal
@@ -59,11 +59,11 @@ Milestones follow the build order.
 
 ## 7. Options
 
-- [ ] Shown on the start screen, open by default, saved in the browser.
+- [x] Shown on the start screen, open by default, saved in the browser.
 - [x] **Mode**: Serverless (default) or Server (full).
-- [ ] **Duration**: 5–120 s, default 20.
-- [ ] **Countdown**: on by default.
-- [ ] **Preview only**: on by default.
+- [x] **Duration**: 5–120 s, default 20.
+- [x] **Countdown**: on by default.
+- [x] **Preview only**: on by default.
 
 ## 8. Languages
 
@@ -72,7 +72,7 @@ Milestones follow the build order.
 
 ## 9. Navigation
 
-- [ ] A **← Home** button on every screen except the start screen; it stops the camera, the countdown and the music.
+- [x] A **← Home** button on every screen except the start screen; it stops the camera, the countdown and the music.
 
 ## 10. Quality and release
 

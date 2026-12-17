@@ -1,16 +1,15 @@
-// Guessify: screens, the QR scanner, song playback and reveal.
+// Guessify: screens, options, the QR scanner, song playback and reveal.
 import QrScanner from '../vendor/qr-scanner/qr-scanner.min.js';
 import { SERVER_URL } from './config.js';
 import { applyTexts, getLanguage, LANGUAGES, setLanguage, t } from './i18n.js';
 import * as player from './player.js';
 import { detectServer } from './server.js';
+import { clampDuration, loadSettings, saveSettings } from './settings.js';
 import { extractLink, parseSpotifyTrack } from './spotify.js';
 import { fetchTrackInfo } from './track-info.js';
 
-// Settings (they become options later).
-// mode: where Reveal gets the song data. 'serverless': title and cover (Spotify's
-// oEmbed); 'server': also artist and year, from server.py.
-const settings = { duration: 20, countdown: true, previewOnly: true, mode: 'serverless' };
+// The options on the start screen (see settings.js), saved in the browser.
+const settings = loadSettings();
 
 const COUNTDOWN_SECONDS = 3;
 const TAP_TO_PLAY_AFTER_MS = 6000; // if nothing plays by then, the browser blocked the sound
@@ -263,6 +262,55 @@ function stopSong() {
   document.body.classList.remove('is-playing');
 }
 
+// ---------------------------------------------------------------- home
+
+// Back to the start screen from anywhere: stops the camera, the countdown and the music.
+function goHome() {
+  stopSong();
+  stopScanning();
+  state.play = null;
+  state.wakeLock?.release().catch(() => {});
+  state.wakeLock = null;
+  show('start');
+}
+
+// ---------------------------------------------------------------- options
+
+function initOptions() {
+  const duration = $('opt-duration');
+  const countdown = $('opt-countdown');
+  const preview = $('opt-preview');
+  const renderNote = () => ($('full-song-note').hidden = settings.previewOnly);
+  const changed = () => {
+    saveSettings(settings);
+    renderNote();
+  };
+
+  duration.value = settings.duration;
+  countdown.checked = settings.countdown;
+  preview.checked = settings.previewOnly;
+  renderNote();
+
+  duration.addEventListener('change', () => {
+    settings.duration = clampDuration(duration.value);
+    duration.value = settings.duration; // show the value really used
+    changed();
+  });
+  countdown.addEventListener('change', () => {
+    settings.countdown = countdown.checked;
+    changed();
+  });
+  preview.addEventListener('change', () => {
+    settings.previewOnly = preview.checked;
+    changed();
+  });
+  $('opt-mode').addEventListener('change', (event) => {
+    settings.mode = event.target.value;
+    changed();
+    renderMode();
+  });
+}
+
 // ---------------------------------------------------------------- mode
 
 const MODE_NOTES = { checking: 'serverChecking', none: 'serverNone' };
@@ -308,13 +356,11 @@ function init() {
   player.mount($('spotify'));
   player.loadApi().catch(() => {}); // preload, so the first song doesn't wait
 
-  $('opt-mode').addEventListener('change', (event) => {
-    settings.mode = event.target.value;
-    renderMode();
-  });
+  initOptions();
   findServer();
 
   $('btn-start').addEventListener('click', startScanning);
+  $('btn-home').addEventListener('click', goHome);
   $('btn-next').addEventListener('click', startScanning);
   $('btn-error-next').addEventListener('click', startScanning);
   $('btn-stop').addEventListener('click', endSong);

@@ -19,7 +19,7 @@ test('every language has every text, and none is empty', () => {
 });
 
 test('every text used in index.html exists', () => {
-  const used = [...html.matchAll(/data-i18n(?:-placeholder|-aria-label)?="([^"]+)"/g)];
+  const used = [...html.matchAll(/data-i18n(?:-placeholder|-aria-label|-html)?="([^"]+)"/g)];
   assert.ok(used.length > 0);
   for (const [, key] of used) assert.ok(keys.includes(key), `index.html uses unknown "${key}"`);
 });
@@ -32,6 +32,7 @@ test("every t('…') in the app code exists", () => {
 
 test('the English texts in index.html match TEXTS.en (what shows before JavaScript runs)', () => {
   for (const [, key, text] of html.matchAll(/data-i18n="([^"]+)"[^>]*>\s*([^<]*?)\s*</g)) {
-    assert.equal(text.replaceAll('&#39;', "'"), TEXTS.en[key], key);
+    // Prettier may wrap a long text over several lines.
+    assert.equal(text.replaceAll('&#39;', "'").replace(/\s+/g, ' '), TEXTS.en[key], key);
   }
 });

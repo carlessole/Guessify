@@ -25,7 +25,9 @@
           Start
         </button>
 
-        <div class="options">
+        <!-- Options: saved in the browser (js/settings.js) -->
+        <details class="panel options" open>
+          <summary data-i18n="options">Options</summary>
           <label class="option">
             <span data-i18n="mode">Mode</span>
             <select id="opt-mode">
@@ -34,7 +36,44 @@
             </select>
           </label>
           <p id="mode-note" class="note" hidden></p>
-        </div>
+          <label class="option">
+            <span data-i18n="duration">Duration (seconds)</span>
+            <input id="opt-duration" type="number" min="5" max="120" step="1" inputmode="numeric" />
+          </label>
+          <label class="option">
+            <span data-i18n="countdownOption">Countdown “Turn the phone!”</span>
+            <input id="opt-countdown" type="checkbox" />
+          </label>
+          <label class="option">
+            <span data-i18n="previewOnly">Preview only (30 s)</span>
+            <input id="opt-preview" type="checkbox" />
+          </label>
+          <div id="full-song-note" class="note" hidden>
+            <p>
+              <span data-i18n="fullSongNote"
+                >⚠ The full song needs a Spotify login in this browser, and it only plays in a
+                computer browser other than Safari. Otherwise, the preview plays.</span
+              >
+              <a
+                href="https://accounts.spotify.com/login"
+                target="_blank"
+                rel="noopener"
+                data-i18n="spotifyLogin"
+                >Log in to Spotify</a
+              >
+            </p>
+            <p class="tip" data-i18n="fullSongTip">
+              Tip for Android: in Chrome, turn on “Desktop site” and the phone works like a
+              computer.
+            </p>
+          </div>
+        </details>
+
+        <!-- How it works: the text is in js/i18n.js (data-i18n-html) -->
+        <details class="panel instructions">
+          <summary data-i18n="instructions">Instructions</summary>
+          <div data-i18n-html="instructionsBody"></div>
+        </details>
       </div>
     </section>
 
@@ -124,6 +163,9 @@
     <div id="stage" class="stage" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
+
+    <!-- Back to the start screen, on every other screen -->
+    <button id="btn-home" class="btn-home" type="button" data-i18n="home">← Home</button>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>

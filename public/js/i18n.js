@@ -4,6 +4,8 @@
 //   data-i18n="key"             → textContent
 //   data-i18n-placeholder="key" → placeholder
 //   data-i18n-aria-label="key"  → aria-label
+//   data-i18n-html="key"        → innerHTML (only for long texts with markup, like the
+//                                 instructions; the texts are ours, never user input)
 // In JavaScript, t('key') gives the text in the current language.
 
 export const LANGUAGES = { en: 'English', ca: 'Català' };
@@ -43,6 +45,54 @@ export const TEXTS = {
     next: 'Scan the next one',
     playerError: "Couldn't load the Spotify player.",
     tryAgain: 'Try again',
+    options: 'Options',
+    duration: 'Duration (seconds)',
+    countdownOption: 'Countdown “Turn the phone!”',
+    previewOnly: 'Preview only (30 s)',
+    fullSongNote:
+      '⚠ The full song needs a Spotify login in this browser, and it only plays in a computer browser other than Safari. Otherwise, the preview plays.',
+    fullSongTip:
+      'Tip for Android: in Chrome, turn on “Desktop site” and the phone works like a computer.',
+    spotifyLogin: 'Log in to Spotify',
+    instructions: 'Instructions',
+    instructionsBody: `
+      <h3>How it works</h3>
+      <ol>
+        <li>Tap <b>Start</b> and allow the camera.</li>
+        <li>Point at a card's QR code, or paste a Spotify link in the box and tap <b>▶ Play</b>.
+          With the countdown on you get 3, 2, 1: turn the phone so nobody sees the screen.</li>
+        <li>The song plays by itself for the chosen seconds (at most 30 with the preview).
+          <b>■ Stop</b> ends it early.</li>
+        <li><b>Reveal</b> shows the song; <b>Scan the next one</b> goes back to the camera.
+          <b>← Home</b> comes back here from any screen.</li>
+      </ol>
+      <h3>Which QR codes work</h3>
+      <p>Only Spotify <b>song</b> links: <code>open.spotify.com/track/…</code> or
+        <code>spotify:track:…</code>. Short links (<code>spotify.link</code>), albums, playlists
+        and other services don't work.</p>
+      <h3>Preview or full song</h3>
+      <ul>
+        <li><b>Preview only</b> (on): Spotify's 30-second clip. No Spotify account needed.</li>
+        <li><b>Full song</b> (off): plays from the beginning. It needs a Spotify login in this
+          browser, and it only plays in a computer browser other than Safari. Otherwise, the preview
+          plays. Tip for Android: in Chrome, turn on “Desktop site” and the phone works like a
+          computer.</li>
+      </ul>
+      <h3>Modes</h3>
+      <ul>
+        <li><b>Serverless</b> (default): Reveal shows the cover and the title, plus the Spotify
+          player. Works anywhere, with nothing else to run.</li>
+        <li><b>Server</b>: also the artist and the <b>year</b>. It needs <code>server.py</code>
+          behind the page; if there is none, the option is disabled.</li>
+      </ul>
+      <p>Why? From a web page, Spotify only lets the browser read a song's title and cover.
+        The artist and year are on Spotify's player page, which only a server can read.</p>
+      <h3>If something goes wrong</h3>
+      <ul>
+        <li><b>No sound:</b> tap <b>▶ Tap to play</b> if it appears, and check the volume.</li>
+        <li><b>No camera:</b> allow the camera for this page in the browser, or paste the link.</li>
+      </ul>`,
+    home: '← Home',
   },
   ca: {
     tagline: 'Escaneja una carta, escolta la cançó i endevina-\u2060la.', // \u2060: no line break at the hyphen
@@ -77,6 +127,59 @@ export const TEXTS = {
     next: 'Escaneja la següent',
     playerError: "No s'ha pogut carregar el reproductor de Spotify.",
     tryAgain: 'Torna-ho a provar',
+    options: 'Opcions',
+    duration: 'Durada (segons)',
+    countdownOption: 'Compte enrere «Gira el mòbil!»',
+    previewOnly: 'Només la previsualització (30 s)',
+    fullSongNote:
+      '⚠ La cançó sencera necessita haver iniciat sessió a Spotify en aquest navegador, i només sona en un navegador d’ordinador que no sigui Safari. Si no, sona la previsualització.',
+    fullSongTip:
+      'Truc per a Android: a Chrome, activa «Desktop site» (versió per a ordinador) i el mòbil funcionarà com un ordinador.',
+    spotifyLogin: 'Inicia sessió a Spotify',
+    instructions: 'Instruccions',
+    instructionsBody: `
+      <h3>Com funciona</h3>
+      <ol>
+        <li>Toca <b>Comença</b> i dona permís a la càmera.</li>
+        <li>Apunta al QR d'una carta, o enganxa un enllaç de Spotify a la caixa i toca
+          <b>▶ Sona</b>. Amb el compte enrere veuràs 3, 2, 1: gira el mòbil perquè ningú no
+          vegi la pantalla.</li>
+        <li>La cançó sona sola durant els segons triats (com a màxim 30 amb la previsualització).
+          <b>■ Atura</b> l'acaba abans.</li>
+        <li><b>Revela</b> mostra la cançó; <b>Escaneja la següent</b> torna a la càmera.
+          <b>← Inici</b> torna aquí des de qualsevol pantalla.</li>
+      </ol>
+      <h3>Quins QR funcionen</h3>
+      <p>Només enllaços de <b>cançons</b> de Spotify: <code>open.spotify.com/track/…</code> o
+        <code>spotify:track:…</code>. Els enllaços curts (<code>spotify.link</code>), els àlbums,
+        les llistes i altres serveis no funcionen.</p>
+      <h3>Previsualització o cançó sencera</h3>
+      <ul>
+        <li><b>Només la previsualització</b> (activada): el fragment de 30 segons de Spotify.
+          No cal compte de Spotify.</li>
+        <li><b>Cançó sencera</b> (desactivada): sona des del principi. Cal haver iniciat sessió a Spotify en
+          aquest navegador, i només sona en un navegador d’ordinador que no sigui Safari. Si no, sona
+          la previsualització. Truc per a Android: a Chrome, activa «Desktop site» (versió per a
+          ordinador) i el mòbil funcionarà com un ordinador.</li>
+      </ul>
+      <h3>Modes</h3>
+      <ul>
+        <li><b>Sense servidor</b> (per defecte): Revela mostra la caràtula i el títol, i el
+          reproductor de Spotify. Funciona a qualsevol lloc, sense res més.</li>
+        <li><b>Amb servidor</b>: també l'artista i l'<b>any</b>. Necessita <code>server.py</code>
+          darrere la pàgina; si no n'hi ha, l'opció està desactivada.</li>
+      </ul>
+      <p>Per què? Des d'una pàgina web, Spotify només deixa llegir el títol i la caràtula
+        d'una cançó. L'artista i l'any són a la pàgina del reproductor de Spotify, que només
+        pot llegir un servidor.</p>
+      <h3>Si alguna cosa falla</h3>
+      <ul>
+        <li><b>No se sent res:</b> toca <b>▶ Toca per fer-la sonar</b> si apareix, i mira el
+          volum.</li>
+        <li><b>No va la càmera:</b> dona permís de càmera a aquesta pàgina al navegador, o
+          enganxa l'enllaç.</li>
+      </ul>`,
+    home: '← Inici',
   },
 };
 
@@ -120,4 +223,5 @@ export function applyTexts(root = document) {
   for (const el of root.querySelectorAll('[data-i18n-aria-label]')) {
     el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel));
   }
+  for (const el of root.querySelectorAll('[data-i18n-html]')) el.innerHTML = t(el.dataset.i18nHtml);
 }
