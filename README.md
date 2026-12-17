@@ -36,6 +36,22 @@ The start screen has the **options** (saved in the browser) and the full **instr
 
 Any QR code with a Spotify **song** link works: `https://open.spotify.com/track/…` (in Spotify: _Share → Copy Song Link_) or `spotify:track:…`. Put the QR on one side of the card and, if you like, the title, artist and year on the other. Short links (`spotify.link/…`), albums and playlists don't work.
 
+## A non-commercial hobby project
+
+Guessify is a personal, non-profit project, made to enjoy music cards at home with family and friends, with physical cards around one phone.
+
+- **No money involved.** It is free and has no ads, no paid features, no donations and no sponsors. Nobody earns anything from it.
+- **No music is copied.** Guessify doesn't host, download, record or redistribute any song or cover. Every song plays through the official Spotify embedded player, streamed by Spotify itself, as on any web page that embeds it.
+- **Only public addresses.** Each card holds the song's public link, the same one Spotify gives with _Share_ and that anyone can open in a browser. Guessify only uses the public addresses that a browser would use for that song: the official embedded player (`open.spotify.com/embed/…`), the public oEmbed (title and cover), and, in Server mode, the song's public Spotify embed page. It uses no private APIs, keys, logins or accounts of its own, and it doesn't get around any restriction: what can't be played in a browser can't be played in Guessify either.
+- **Rights holders stay in control.** Only what Spotify allows to be embedded can be played. By default, Spotify plays its own 30-second preview, and the full song needs your own Spotify account.
+- **The source is always visible.** While the song plays, the player is covered so that everyone guesses by ear, but the Spotify logo stays on screen. **Reveal** shows the official player, with its links to the song on Spotify, plus the title and cover Spotify gives.
+- **Light on the services.** Song data is asked for one song at a time, only when a card is scanned or a link is pasted, through Spotify's public oEmbed; the optional `server.py` reads one public Spotify page per song and keeps it in memory.
+- **Your own cards.** It comes with no cards, artwork or content: the cards are your own, made from your own song links.
+- **No personal data.** See [Privacy and terms](#privacy-and-terms).
+- **Open source.** All the code is public under the [MIT License](LICENSE), so anyone can check what it does.
+
+If you are a rights holder, or from Spotify, and something here concerns you, please [open an issue](https://github.com/carlessole/guessify/issues): it will be answered, and Guessify will be changed or the feature removed if needed.
+
 ## Privacy and terms
 
 Guessify collects no personal data: no accounts, no analytics and no cookies of its own. The options and the language are saved only in the browser, and the camera is only used in the browser to read QR codes. The songs play, and their data for Reveal is read, through the official Spotify player, which follows the [Spotify Privacy Policy](https://www.spotify.com/legal/privacy-policy/). In Server mode, the id of each Spotify song is also sent to `server.py`. Playing Spotify songs means agreeing to the [Spotify Terms of Use](https://www.spotify.com/legal/end-user-agreement/). The start screen has a **Privacy and terms** section that says the same, in English and Catalan.
