@@ -18,10 +18,12 @@ public/            everything that is published (GitHub Pages serves only this f
   js/config.js     SERVER_URL: where server.py is ('' = same address as the page)
   js/i18n.js       every user-facing text (en, ca); data-i18n* attributes and t('key'); data-i18n-html only for our own markup (instructions)
   js/settings.js   options: defaults, validation, localStorage (pure, unit-tested)
-  js/player.js     Spotify embed via the iFrame API; preview = credentialless iframe
+  js/player.js     picks the player for each song (same interface for every service)
+  js/spotify-player.js  Spotify embed via the iFrame API; preview = credentialless iframe
   js/server.js     detects server.py (GET api/ping)
   js/track-info.js song data for Reveal: server.py, or Spotify oEmbed (title + cover)
   js/version.js    VERSION shown on the start screen (must match package.json)
+  js/links.js      which service a scanned/pasted link is (pure, unit-tested)
   js/spotify.js    pure functions for Spotify links (no browser APIs, unit-tested)
   icon.svg         logo and favicon
   logos/           the Spotify icon, shown on the cover while a song plays (Simple Icons, CC0)

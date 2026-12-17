@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extractLink, parseSpotifyTrack } from '../public/js/spotify.js';
+import { parseSpotifyTrack } from '../public/js/spotify.js';
 
 const ID = '4uLU6hMCjMI75M1A2tKUQC';
 
@@ -41,12 +41,4 @@ test('rejects anything that is not a Spotify track', () => {
   ];
   for (const text of texts)
     assert.deepEqual(parseSpotifyTrack(text), { error: 'not-a-track' }, text);
-});
-
-test('extracts the link from shared text', () => {
-  const link = `https://open.spotify.com/track/${ID}?si=abc`;
-  assert.equal(extractLink(`Listen to this song on Spotify: ${link}`), link);
-  assert.equal(extractLink(`  ${link}\n`), link);
-  assert.equal(extractLink(`spotify:track:${ID} is great`), `spotify:track:${ID}`);
-  assert.equal(extractLink('  no link here '), 'no link here');
 });

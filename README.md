@@ -106,22 +106,24 @@ Guessify detects the server by itself: without one, the **Server** mode can't be
 
 **The app** (everything in `public/` is published as-is):
 
-| Path                        | What it is                                                                                                                                                         |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `public/index.html`         | The screens of the app                                                                                                                                             |
-| `public/css/style.css`      | Styles                                                                                                                                                             |
-| `public/js/app.js`          | App logic: screens, options, the QR scanner, countdown, playback and reveal                                                                                        |
-| `public/js/settings.js`     | The options (duration, countdown, preview, mode): checked and saved in the browser                                                                                 |
-| `public/js/config.js`       | Where the server is, for whoever hosts Guessify                                                                                                                    |
-| `public/js/i18n.js`         | Every text users see, in English and Catalan, and the language switch                                                                                              |
-| `public/js/player.js`       | The Spotify player (embed + iFrame API), with the anonymous preview mode                                                                                           |
-| `public/js/server.js`       | Detects whether `server.py` is behind the page                                                                                                                     |
-| `public/js/track-info.js`   | Song data for Reveal: from the server, or from Spotify's oEmbed (title and cover)                                                                                  |
-| `public/js/spotify.js`      | Reads the track id from a Spotify link                                                                                                                             |
-| `public/js/version.js`      | Guessify's version, shown on the start screen                                                                                                                      |
-| `public/icon.svg`           | Logo and favicon                                                                                                                                                   |
-| `public/logos/spotify.svg`  | The Spotify icon, shown while a song plays to say where it comes from. From [Simple Icons](https://simpleicons.org/) (CC0); "Spotify" is a trademark of Spotify AB |
-| `public/vendor/qr-scanner/` | [qr-scanner](https://github.com/nimiq/qr-scanner) 1.4.2 (MIT), copied as-is from npm so Guessify doesn't depend on a CDN                                           |
+| Path                          | What it is                                                                                                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `public/index.html`           | The screens of the app                                                                                                                                             |
+| `public/css/style.css`        | Styles                                                                                                                                                             |
+| `public/js/app.js`            | App logic: screens, options, the QR scanner, countdown, playback and reveal                                                                                        |
+| `public/js/settings.js`       | The options (duration, countdown, preview, mode): checked and saved in the browser                                                                                 |
+| `public/js/config.js`         | Where the server is, for whoever hosts Guessify                                                                                                                    |
+| `public/js/i18n.js`           | Every text users see, in English and Catalan, and the language switch                                                                                              |
+| `public/js/player.js`         | Picks the player for each song                                                                                                                                     |
+| `public/js/spotify-player.js` | The Spotify player (embed + iFrame API), with the anonymous preview mode                                                                                           |
+| `public/js/server.js`         | Detects whether `server.py` is behind the page                                                                                                                     |
+| `public/js/track-info.js`     | Song data for Reveal: from the server, or from Spotify's oEmbed (title and cover)                                                                                  |
+| `public/js/links.js`          | Tells which service a scanned or pasted link is, and takes the link out of a pasted text                                                                           |
+| `public/js/spotify.js`        | Reads the track id from a Spotify link                                                                                                                             |
+| `public/js/version.js`        | Guessify's version, shown on the start screen                                                                                                                      |
+| `public/icon.svg`             | Logo and favicon                                                                                                                                                   |
+| `public/logos/spotify.svg`    | The Spotify icon, shown while a song plays to say where it comes from. From [Simple Icons](https://simpleicons.org/) (CC0); "Spotify" is a trademark of Spotify AB |
+| `public/vendor/qr-scanner/`   | [qr-scanner](https://github.com/nimiq/qr-scanner) 1.4.2 (MIT), copied as-is from npm so Guessify doesn't depend on a CDN                                           |
 
 **The server** (optional):
 

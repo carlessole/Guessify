@@ -403,7 +403,7 @@ body[data-screen='start'] .btn-home {
 }
 
 /* ---------- Song ----------
-   #stage (animation) and #spotify (player) take exactly the same place at the
+   #stage (animation) and #player (Spotify or YouTube) take exactly the same place at the
    top of the song screen: the animation sits on top and covers the player. */
 #screen-song {
   padding-top: calc(var(--top) + var(--home-h) + var(--stage-h) + 1.5rem);
@@ -414,7 +414,7 @@ body[data-screen='start'] .btn-home {
 }
 
 .stage,
-.spotify {
+.player {
   position: fixed;
   top: calc(var(--top) + var(--home-h)); /* below ← Home */
   left: 50%;
@@ -426,20 +426,20 @@ body[data-screen='start'] .btn-home {
 }
 
 /* Off screen, but rendered, until the song screen shows it. */
-.spotify {
+.player {
   z-index: 1;
   left: -10000px;
   transform: none;
 }
 
-.spotify iframe {
+.player iframe {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
 }
 
-body[data-screen='song'] .spotify {
+body[data-screen='song'] .player {
   left: 50%;
   transform: translateX(-50%);
 }
@@ -480,7 +480,7 @@ body[data-screen='song'] .stage {
   height: 24px;
 }
 
-/* "Reveal": the animation goes away and the Spotify player shows. */
+/* "Reveal": the animation goes away and the player shows. */
 body.revealed .stage {
   display: none;
 }

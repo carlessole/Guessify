@@ -3,9 +3,9 @@ import QrScanner from '../vendor/qr-scanner/qr-scanner.min.js';
 import { SERVER_URL } from './config.js';
 import { applyTexts, getLanguage, LANGUAGES, setLanguage, t } from './i18n.js';
 import * as player from './player.js';
+import { extractLink, parseSongLink } from './links.js';
 import { detectServer } from './server.js';
 import { clampCountdown, clampDuration, loadSettings, saveSettings } from './settings.js';
-import { extractLink, parseSpotifyTrack } from './spotify.js';
 import { fetchTrackInfo } from './track-info.js';
 import { VERSION } from './version.js';
 
@@ -19,7 +19,7 @@ const $ = (id) => document.getElementById(id);
 
 const state = {
   scanner: null,
-  song: null, // { id, info, infoPromise }: the song on screen
+  song: null, // { provider, id, start, info, infoPromise }: the song on screen
   play: null, // { song, startedAt, stopped }: the current playback
   countdown: null,
   tick: null,
@@ -109,13 +109,13 @@ function stopScanning() {
 // A QR code was read, or a link was pasted (fromLink = true).
 function onCode(text, fromLink = false) {
   if (currentScreen() !== 'scan') return;
-  const track = parseSpotifyTrack(text);
+  const link = parseSongLink(text);
 
-  if (track.error === 'short-link') {
+  if (link.error === 'short-link') {
     toast(t('shortLink'), 4000);
     return;
   }
-  if (track.error) {
+  if (link.error) {
     toast(t(fromLink ? 'notSpotifyLink' : 'notSpotifyQr'));
     return;
   }
@@ -125,7 +125,7 @@ function onCode(text, fromLink = false) {
   navigator.vibrate?.(80);
   keepScreenOn();
   // Fetch the song data while the countdown runs, so Reveal is instant.
-  const song = { id: track.id, info: null };
+  const song = { ...link, info: null };
   const serverUrl = mode() === 'server' ? SERVER_URL : null;
   song.infoPromise = fetchTrackInfo(song.id, { serverUrl }).then((info) => (song.info = info));
   state.song = song;
@@ -181,7 +181,7 @@ function playSong(song, { keepReveal = false } = {}) {
   state.tapTimer = setTimeout(askForTap, TAP_TO_PLAY_AFTER_MS);
 
   player
-    .load(song.id, { previewOnly: settings.previewOnly })
+    .load(song, { previewOnly: settings.previewOnly })
     .then(() => {
       if (state.play === play) player.play();
       else player.pause(); // left the song while the player was loading
@@ -195,7 +195,7 @@ function playSong(song, { keepReveal = false } = {}) {
 function tick() {
   const play = state.play;
   if (!play || play.stopped) return;
-  const { position, duration, isPaused } = player.playback;
+  const { position, duration, isPaused } = player.playback();
   document.body.classList.toggle('is-playing', !isPaused);
 
   // Count from where the sound really started (Spotify may start a bit later).
@@ -241,7 +241,7 @@ function playAgain() {
 
 // ---------------------------------------------------------------- reveal
 
-// Shows the song data and uncovers the Spotify player.
+// Shows the song data and uncovers the player.
 async function reveal() {
   const play = state.play;
   if (!play) return;
@@ -257,10 +257,10 @@ async function reveal() {
   if (info?.cover) cover.src = info.cover;
   $('reveal').hidden = false;
 
-  // A finished preview leaves Spotify's "listen to the full track" ad in the
-  // player: load the track again so it shows the song.
+  // A finished song may leave something else in the player (Spotify's "listen to
+  // the full track" ad, YouTube's suggested videos): load it again so it shows the song.
   // (Only once it has stopped: reloading would cut a song that is playing or starting.)
-  if (play.stopped) player.showTrack(play.song.id);
+  if (play.stopped) player.showTrack(play.song);
   document.body.classList.add('revealed');
 }
 
@@ -369,8 +369,8 @@ function init() {
     });
   }
 
-  player.mount($('spotify'));
-  player.loadApi().catch(() => {}); // preload, so the first song doesn't wait
+  player.mount($('player'));
+  player.preload();
 
   initOptions();
   findServer();
