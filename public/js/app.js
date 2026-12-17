@@ -7,6 +7,7 @@ import { detectServer } from './server.js';
 import { clampCountdown, clampDuration, loadSettings, saveSettings } from './settings.js';
 import { extractLink, parseSpotifyTrack } from './spotify.js';
 import { fetchTrackInfo } from './track-info.js';
+import { VERSION } from './version.js';
 
 // The options on the start screen (see settings.js), saved in the browser.
 const settings = loadSettings();
@@ -358,6 +359,8 @@ function renderLanguage() {
 
 function init() {
   renderLanguage();
+  $('version').textContent = `Guessify v${VERSION}`;
+  $('version').href = `https://github.com/carlessole/guessify/releases/tag/v${VERSION}`;
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.title = LANGUAGES[button.dataset.lang];
     button.addEventListener('click', () => {

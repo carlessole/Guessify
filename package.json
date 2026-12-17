@@ -1,5 +1,6 @@
 {
   "name": "guessify",
+  "version": "0.1.0",
   "private": true,
   "description": "Scan a card, listen to the song and guess it.",
   "license": "MIT",

@@ -10,6 +10,7 @@ Milestones follow the build order.
 - [x] The browser tab shows the Guessify icon and the title "Guessify".
 - [x] Looks right on a phone (portrait) and on a desktop browser.
 - [x] **Start** opens the scanner.
+- [x] Shows the version at the bottom, linked to its release notes on GitHub.
 - [x] Has an **Instructions** section (collapsed by default) explaining how it works, which QR codes work, preview vs full song, and the two modes.
 - [x] Has a **Privacy and terms** section (collapsed by default), in English and Catalan: Guessify collects no personal data and has no cookies of its own; the options are saved only in the browser; the camera is only used in the browser to read QR codes; in Server mode the song id is sent to the server; only the public addresses a browser would use for each song are used, with no private APIs, keys or accounts of its own; the Spotify player follows its own privacy policy (linked); playing Spotify songs means agreeing to the Spotify Terms of Use (linked); Guessify is a free, non-profit hobby project that uses Spotify's official player (linked to the README), and anything Spotify or a rights holder asks us to change or remove will be.
 
@@ -82,7 +83,7 @@ Milestones follow the build order.
 - [x] Works on iPhone (Safari) and Android (Chrome): 5 cards in a row play without touching anything.
 - [x] Works from GitHub Pages (Serverless) and from `server.py` (Server).
 - [x] README and CLAUDE.md describe the final behaviour.
-- [ ] Release tagged `v1.0.0`.
+- [x] Release `v0.1.0`: version in `package.json`, `public/js/version.js` and `CHANGELOG.md`, and a git tag.
 
 ## Out of scope
 

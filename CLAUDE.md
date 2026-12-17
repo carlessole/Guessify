@@ -21,6 +21,7 @@ public/            everything that is published (GitHub Pages serves only this f
   js/player.js     Spotify embed via the iFrame API; preview = credentialless iframe
   js/server.js     detects server.py (GET api/ping)
   js/track-info.js song data for Reveal: server.py, or Spotify oEmbed (title + cover)
+  js/version.js    VERSION shown on the start screen (must match package.json)
   js/spotify.js    pure functions for Spotify links (no browser APIs, unit-tested)
   icon.svg         logo and favicon
   logos/           the Spotify icon, shown on the cover while a song plays (Simple Icons, CC0)
@@ -56,6 +57,13 @@ python3 -m unittest discover -s test   # Python tests
 - **Mobile first.** Everything must work on Android (Chrome) and iPhone (Safari). The camera needs HTTPS or `localhost`.
 - When a PR makes a spec in `SPECS.md` work, tick it (`[x]`) in that same PR. New requirements go to `SPECS.md` first.
 - Update `README.md` (and this file) when behaviour, structure or commands change. Every file added to the repository must be listed in the README's _Repository layout_ section.
+
+## Releases
+
+Versions follow [Semantic Versioning](https://semver.org/) (`0.x` while the project is young): PATCH for fixes, MINOR for new features, MAJOR for breaking changes.
+
+1. In the pull request: `npm version X.Y.Z --no-git-tag-version` (updates `package.json` and `package-lock.json`), the same version in `public/js/version.js`, and its entry at the top of `CHANGELOG.md` (`test/version.test.js` checks they match).
+2. After merging: tag the merge commit and publish the release, with the changelog entry as its notes: `gh release create vX.Y.Z --target main --title vX.Y.Z --notes "…"`.
 
 ## Git workflow
 
