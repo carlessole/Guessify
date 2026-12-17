@@ -31,7 +31,8 @@ Every pull request runs these checks on GitHub Actions. Every push to `main` dep
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `public/index.html`         | The screens of the app                                                                                                   |
 | `public/css/style.css`      | Styles                                                                                                                   |
-| `public/js/app.js`          | App logic: screens and the QR scanner                                                                                    |
+| `public/js/app.js`          | App logic: screens, the QR scanner, countdown and playback                                                               |
+| `public/js/player.js`       | The Spotify player (embed + iFrame API), with the anonymous preview mode                                                 |
 | `public/js/spotify.js`      | Reads the track id from a Spotify link                                                                                   |
 | `public/icon.svg`           | Logo and favicon                                                                                                         |
 | `public/vendor/qr-scanner/` | [qr-scanner](https://github.com/nimiq/qr-scanner) 1.4.2 (MIT), copied as-is from npm so Guessify doesn't depend on a CDN |

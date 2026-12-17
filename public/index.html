@@ -43,16 +43,46 @@
       </div>
     </section>
 
-    <!-- Song (playback comes in a later step) -->
+    <!-- Countdown -->
+    <section class="screen" id="screen-countdown">
+      <div class="center-col">
+        <div id="count" class="count">3</div>
+        <p class="turn">Turn the phone!</p>
+      </div>
+    </section>
+
+    <!-- Song: plays with the cover hidden -->
     <section class="screen" id="screen-song">
       <div class="center-col">
-        <p class="sub">Song found</p>
-        <code id="song-id" class="song-id"></code>
+        <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+        <p id="remaining" class="remaining"></p>
+        <button id="btn-tap-play" class="btn btn-primary btn-big" type="button" hidden>
+          ▶ Tap to play
+        </button>
+        <button id="btn-stop" class="btn" type="button">■ Stop</button>
         <button id="btn-next" class="btn btn-primary btn-big" type="button">
           Scan the next one
         </button>
       </div>
     </section>
+
+    <!-- Error -->
+    <section class="screen" id="screen-error">
+      <div class="center-col">
+        <p id="error-msg" class="error-msg"></p>
+        <p id="error-detail" class="sub"></p>
+        <button id="btn-error-next" class="btn btn-primary btn-big" type="button">Try again</button>
+      </div>
+    </section>
+
+    <!-- Spotify player. It must be on screen to play by itself, so on the song
+         screen it sits under #stage, which covers it. It never leaves the page. -->
+    <div id="spotify" class="spotify"></div>
+
+    <!-- Animation on the song screen; also the cover over the Spotify player. -->
+    <div id="stage" class="stage" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>

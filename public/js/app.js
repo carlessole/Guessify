@@ -1,12 +1,25 @@
-// Guessify: screens and the QR scanner.
+// Guessify: screens, the QR scanner and song playback.
 import QrScanner from '../vendor/qr-scanner/qr-scanner.min.js';
+import * as player from './player.js';
 import { extractLink, parseSpotifyTrack } from './spotify.js';
+
+// Settings (they become options later).
+const settings = { duration: 20, countdown: true, previewOnly: true };
+
+const COUNTDOWN_SECONDS = 3;
+const TAP_TO_PLAY_AFTER_MS = 6000; // if nothing plays by then, the browser blocked the sound
+const TICK_MS = 250;
 
 const $ = (id) => document.getElementById(id);
 
 const state = {
   scanner: null,
   song: null, // { id }
+  play: null, // { song, startedAt, stopped }: the current playback
+  countdown: null,
+  tick: null,
+  tapTimer: null,
+  wakeLock: null,
 };
 
 // ---------------------------------------------------------------- screens
@@ -14,10 +27,11 @@ const state = {
 function show(screen) {
   document.body.dataset.screen = screen;
   $('toast').classList.remove('show'); // a notice belongs to the screen it was shown on
+  if (screen !== 'song') document.body.classList.remove('is-playing');
 }
 const currentScreen = () => document.body.dataset.screen;
 
-// Short message at the bottom of the screen.
+// Short message at the top of the screen.
 let toastTimer = null;
 let lastToast = { text: '', at: 0 };
 function toast(text, ms = 2500) {
@@ -34,9 +48,27 @@ function toast(text, ms = 2500) {
   toastTimer = setTimeout(() => el.classList.remove('show'), ms);
 }
 
+function showError(message, detail = '') {
+  stopSong();
+  $('error-msg').textContent = message;
+  $('error-detail').textContent = detail;
+  show('error');
+}
+
+// Keeps the screen on while playing (where supported).
+async function keepScreenOn() {
+  if (state.wakeLock && !state.wakeLock.released) return;
+  try {
+    state.wakeLock = await navigator.wakeLock?.request('screen');
+  } catch {
+    // not critical
+  }
+}
+
 // ---------------------------------------------------------------- scanner
 
 async function startScanning() {
+  stopSong();
   $('scan-error').hidden = true;
   $('link-input').value = '';
   show('scan');
@@ -83,22 +115,130 @@ function onCode(text, fromLink = false) {
   stopScanning();
   document.activeElement?.blur(); // close the phone keyboard
   navigator.vibrate?.(80);
+  keepScreenOn();
   state.song = { id: track.id };
-  showSong(state.song);
+  if (settings.countdown) countdown(() => playSong(state.song));
+  else playSong(state.song);
 }
 
-// ---------------------------------------------------------------- song
+// ---------------------------------------------------------------- countdown
 
-function showSong(song) {
-  $('song-id').textContent = song.id;
+function countdown(done) {
+  let n = COUNTDOWN_SECONDS;
+  const el = $('count');
+  el.textContent = n;
+  show('countdown');
+  clearInterval(state.countdown);
+  state.countdown = setInterval(() => {
+    n -= 1;
+    if (n <= 0) {
+      clearInterval(state.countdown);
+      state.countdown = null;
+      done();
+      return;
+    }
+    el.textContent = n;
+    // Restart the "pop" animation for the new number.
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
+    navigator.vibrate?.(40);
+  }, 1000);
+}
+
+// ---------------------------------------------------------------- playback
+
+function playSong(song) {
+  const play = { song, startedAt: null, stopped: false };
+  state.play = play;
+
+  $('btn-tap-play').hidden = true;
+  $('btn-stop').hidden = false;
+  $('progress-bar').style.width = '0%';
+  $('remaining').textContent = 'Loading…';
   show('song');
+
+  state.tick = setInterval(tick, TICK_MS);
+  state.tapTimer = setTimeout(askForTap, TAP_TO_PLAY_AFTER_MS);
+
+  player
+    .load(song.id, { previewOnly: settings.previewOnly })
+    .then(() => {
+      if (state.play === play) player.play();
+      else player.pause(); // left the song while the player was loading
+    })
+    .catch((err) => {
+      if (state.play === play) showError("Couldn't load the Spotify player.", err.message);
+    });
+}
+
+// Runs every TICK_MS while a song is on screen: animation, progress and the end.
+function tick() {
+  const play = state.play;
+  if (!play || play.stopped) return;
+  const { position, duration, isPaused } = player.playback;
+  document.body.classList.toggle('is-playing', !isPaused);
+
+  // Count from where the sound really started (Spotify may start a bit later).
+  if (play.startedAt === null) {
+    if (isPaused) return;
+    play.startedAt = position;
+    $('btn-tap-play').hidden = true;
+  }
+
+  const total = settings.duration;
+  const played = Math.min(total, Math.max(0, position - play.startedAt));
+  $('progress-bar').style.width = `${(played / total) * 100}%`;
+  $('remaining').textContent = `${Math.ceil(total - played)} s`;
+
+  // The 30-second preview may end before the chosen duration.
+  const previewEnded = isPaused && duration > 0 && position >= duration - 0.5;
+  if (played >= total - 0.15 || previewEnded) endSong();
+}
+
+function askForTap() {
+  if (state.play?.startedAt !== null || currentScreen() !== 'song') return;
+  $('remaining').textContent = 'The browser blocked the sound.';
+  $('btn-tap-play').hidden = false;
+}
+
+// The song ends (time is up or Stop): the song screen stays.
+function endSong() {
+  stopSong();
+  $('btn-stop').hidden = true;
+  $('btn-tap-play').hidden = true;
+  $('progress-bar').style.width = '100%';
+  $('remaining').textContent = 'Time’s up!';
+}
+
+// Stops everything that may be running: countdown, timers and music.
+function stopSong() {
+  clearInterval(state.countdown);
+  clearInterval(state.tick);
+  clearTimeout(state.tapTimer);
+  state.countdown = state.tick = state.tapTimer = null;
+  if (state.play) state.play.stopped = true;
+  player.pause();
+  document.body.classList.remove('is-playing');
 }
 
 // ---------------------------------------------------------------- setup
 
 function init() {
+  player.mount($('spotify'));
+  player.loadApi().catch(() => {}); // preload, so the first song doesn't wait
+
   $('btn-start').addEventListener('click', startScanning);
   $('btn-next').addEventListener('click', startScanning);
+  $('btn-error-next').addEventListener('click', startScanning);
+  $('btn-stop').addEventListener('click', endSong);
+  $('btn-tap-play').addEventListener('click', () => {
+    $('btn-tap-play').hidden = true;
+    $('remaining').textContent = 'Loading…';
+    player.play();
+    clearTimeout(state.tapTimer);
+    state.tapTimer = setTimeout(askForTap, TAP_TO_PLAY_AFTER_MS);
+  });
 
   $('link-form').addEventListener('submit', (event) => {
     event.preventDefault();
@@ -106,11 +246,16 @@ function init() {
     if (link) onCode(link, true);
   });
 
-  // Free the camera while the tab is in the background.
   document.addEventListener('visibilitychange', () => {
-    if (currentScreen() !== 'scan') return;
-    if (document.hidden) stopScanning();
-    else state.scanner?.start().catch((err) => console.error('Camera error:', err));
+    if (document.hidden) {
+      // Free the camera while the tab is in the background.
+      if (currentScreen() === 'scan') stopScanning();
+      return;
+    }
+    if (currentScreen() === 'scan') {
+      state.scanner?.start().catch((err) => console.error('Camera error:', err));
+    }
+    if (currentScreen() !== 'start') keepScreenOn(); // the browser releases it when hidden
   });
 }
 

@@ -25,22 +25,22 @@ Milestones follow the build order.
 
 ## 3. Countdown
 
-- [ ] After a valid scan: 3, 2, 1 with "Turn the phone!", then the song starts.
+- [x] After a valid scan: 3, 2, 1 with "Turn the phone!", then the song starts.
 - [ ] Can be turned off in the options (the song starts straight away).
 - [ ] The song data is fetched during the countdown.
 
 ## 4. Song playback
 
-- [ ] The song **plays by itself** after the scan, with no extra tap (on Android and iPhone).
-- [ ] Plays through the Spotify embed player, which stays on screen but **covered** by an animation, so the cover and title are not visible.
-- [ ] The animation only moves while the song is really playing.
-- [ ] A progress bar and the remaining seconds are shown.
-- [ ] The song stops automatically after the chosen duration (default 20 s), or when the 30 s preview ends.
-- [ ] A **Stop** button ends it early; then it disappears and the screen stays.
-- [ ] If nothing plays after 6 s (browser blocked the sound), a **Tap to play** button appears.
-- [ ] **Preview only** (default): plays Spotify's 30 s preview with no Spotify login, even if the browser is logged in (anonymous `credentialless` player on Chrome/Edge).
+- [x] The song **plays by itself** after the scan, with no extra tap (on Android and iPhone).
+- [x] Plays through the Spotify embed player, which stays on screen but **covered** by an animation, so the cover and title are not visible.
+- [x] The animation only moves while the song is really playing.
+- [x] A progress bar and the remaining seconds are shown.
+- [x] The song stops automatically after the chosen duration (default 20 s), or when the 30 s preview ends.
+- [x] A **Stop** button ends it early; then it disappears and the screen stays.
+- [x] If nothing plays after 6 s (browser blocked the sound), a **Tap to play** button appears.
+- [x] **Preview only** (default): plays Spotify's 30 s preview with no Spotify login, even if the browser is logged in (anonymous `credentialless` player on Chrome/Edge).
 - [ ] **Full song** (preview unchecked): plays from the beginning using the browser's Spotify session; the options warn that a Spotify login is needed, with a link to log in.
-- [ ] The screen doesn't turn off while playing (Wake Lock, where supported).
+- [x] The screen doesn't turn off while playing (Wake Lock, where supported).
 
 ## 5. Reveal
 

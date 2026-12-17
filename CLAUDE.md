@@ -14,7 +14,8 @@ Guessify is a music guesser that runs in a phone's browser. Each card has a QR c
 public/            everything that is published (GitHub Pages serves only this folder)
   index.html       screens (one <section class="screen"> per screen)
   css/style.css    styles; body[data-screen="…"] selects the visible screen
-  js/app.js        entry point (ES module): screens and the QR scanner
+  js/app.js        entry point (ES module): screens, scanner, countdown, playback timing
+  js/player.js     Spotify embed via the iFrame API; preview = credentialless iframe
   js/spotify.js    pure functions for Spotify links (no browser APIs, unit-tested)
   icon.svg         logo and favicon
   vendor/          third-party code copied as-is (qr-scanner); never edit, not linted
