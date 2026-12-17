@@ -21,9 +21,10 @@ export const TEXTS = {
     modeServerless: 'Serverless',
     modeServer: 'Server (artist and year)',
     serverChecking: 'Looking for a server…',
-    serverNone:
-      'Server mode is off: no server.py behind this page. Without a server, Spotify only ' +
-      'lets the browser read the title and cover, not the artist or year.',
+    serverlessLead: 'Serverless: no artist or year.',
+    serverlessWhy: 'Spotify only lets the browser read the title and cover.',
+    serverNone: 'Server mode needs server.py behind this page, and there is none.',
+    serverAvailable: 'Choose Server to see them.',
     scanHint: "Point at a card's QR code",
     pasteLink: 'Or paste a Spotify link',
     linkLabel: 'Spotify link',
@@ -105,9 +106,10 @@ export const TEXTS = {
     modeServerless: 'Sense servidor',
     modeServer: 'Amb servidor (artista i any)',
     serverChecking: 'Buscant el servidor…',
-    serverNone:
-      'El mode amb servidor no està disponible: aquesta pàgina no té server.py al darrere. ' +
-      "Sense servidor, Spotify només deixa llegir el títol i la caràtula des del navegador, no l'artista ni l'any.",
+    serverlessLead: 'Sense servidor: ni artista ni any.',
+    serverlessWhy: 'Des del navegador, Spotify només deixa llegir el títol i la caràtula.',
+    serverNone: "El mode amb servidor necessita server.py darrere la pàgina, i no n'hi ha.",
+    serverAvailable: "Tria «Amb servidor» per veure'ls.",
     scanHint: "Apunta al QR d'una carta",
     pasteLink: 'O enganxa un enllaç de Spotify',
     linkLabel: 'Enllaç de Spotify',

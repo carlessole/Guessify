@@ -230,6 +230,10 @@ body[data-screen='start'] .btn-home {
   color: var(--muted);
 }
 
+.note strong {
+  color: var(--accent2);
+}
+
 .note a {
   color: var(--accent2);
 }

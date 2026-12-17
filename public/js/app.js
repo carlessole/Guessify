@@ -326,16 +326,17 @@ function initOptions() {
 
 // ---------------------------------------------------------------- mode
 
-const MODE_NOTES = { checking: 'serverChecking', none: 'serverNone' };
-
-// The mode selector: "Server" can't be chosen without a server, and a note says why.
+// The mode selector: "Server" can't be chosen without a server. With Serverless, a
+// note says what is missing (artist and year) and how to get it.
 function renderMode() {
   const select = $('opt-mode');
   select.querySelector('option[value="server"]').disabled = state.server === 'none';
   select.value = mode();
-  const note = MODE_NOTES[state.server];
-  $('mode-note').hidden = !note;
-  $('mode-note').textContent = note ? t(note) : '';
+  const checking = state.server === 'checking';
+  $('note-checking').hidden = !checking;
+  $('note-serverless').hidden = checking || mode() !== 'serverless';
+  $('note-server-none').hidden = state.server !== 'none';
+  $('note-server-ok').hidden = state.server !== 'ok';
 }
 
 async function findServer() {
@@ -351,7 +352,6 @@ function renderLanguage() {
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === getLanguage()));
   }
-  renderMode(); // its note is set from JavaScript
 }
 
 // ---------------------------------------------------------------- setup

@@ -35,7 +35,20 @@
               <option value="server" data-i18n="modeServer">Server (artist and year)</option>
             </select>
           </label>
-          <p id="mode-note" class="note" hidden></p>
+          <!-- Shown while looking for server.py, and whenever Serverless is the mode -->
+          <p id="note-checking" class="note" hidden data-i18n="serverChecking">
+            Looking for a server…
+          </p>
+          <p id="note-serverless" class="note" hidden>
+            <strong data-i18n="serverlessLead">Serverless: no artist or year.</strong>
+            <span data-i18n="serverlessWhy"
+              >Spotify only lets the browser read the title and cover.</span
+            >
+            <span id="note-server-none" data-i18n="serverNone"
+              >Server mode needs server.py behind this page, and there is none.</span
+            >
+            <span id="note-server-ok" data-i18n="serverAvailable">Choose Server to see them.</span>
+          </p>
           <label class="option">
             <span data-i18n="duration">Duration (seconds)</span>
             <input id="opt-duration" type="number" min="5" max="120" step="1" inputmode="numeric" />
