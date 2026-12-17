@@ -25,7 +25,7 @@ Milestones follow the build order.
 
 ## 3. Countdown
 
-- [x] After a valid scan: 3, 2, 1 with "Turn the phone!", then the song starts.
+- [x] After a valid scan: 3, 2, 1 with "Get ready!", then the song starts.
 - [x] Can be turned off in the options (the song starts straight away).
 - [x] The song data is fetched during the countdown.
 

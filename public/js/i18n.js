@@ -34,7 +34,7 @@ export const TEXTS = {
     shortLink: 'Short Spotify links don’t work: use the full open.spotify.com/track/… link.',
     notSpotifyLink: 'That is not a Spotify song link.',
     notSpotifyQr: 'This QR is not a Spotify song.',
-    turnPhone: 'Turn the phone!',
+    getReady: 'Get ready!',
     loading: 'Loading…',
     tapToPlay: '▶ Tap to play',
     soundBlocked: 'The browser blocked the sound.',
@@ -47,7 +47,7 @@ export const TEXTS = {
     tryAgain: 'Try again',
     options: 'Options',
     duration: 'Duration (seconds)',
-    countdownOption: 'Countdown “Turn the phone!”',
+    countdownOption: 'Countdown before the song',
     previewOnly: 'Preview only (30 s)',
     fullSongNote:
       '⚠ The full song needs a Spotify login in this browser, and it only plays in a computer browser other than Safari. Otherwise, the preview plays.',
@@ -60,7 +60,7 @@ export const TEXTS = {
       <ol>
         <li>Tap <b>Start</b> and allow the camera.</li>
         <li>Point at a card's QR code, or paste a Spotify link in the box and tap <b>▶ Play</b>.
-          With the countdown on you get 3, 2, 1: turn the phone so nobody sees the screen.</li>
+          With the countdown on, you get 3, 2, 1 first.</li>
         <li>The song plays by itself for the chosen seconds (at most 30 with the preview).
           <b>■ Stop</b> ends it early.</li>
         <li><b>Reveal</b> shows the song; <b>Scan the next one</b> goes back to the camera.
@@ -116,7 +116,7 @@ export const TEXTS = {
       "Els enllaços curts de Spotify no funcionen: fes servir l'enllaç sencer open.spotify.com/track/…",
     notSpotifyLink: 'Aquest enllaç no és una cançó de Spotify.',
     notSpotifyQr: 'Aquest QR no és una cançó de Spotify.',
-    turnPhone: 'Gira el mòbil!',
+    getReady: 'Preparats!',
     loading: 'Carregant…',
     tapToPlay: '▶ Toca per fer-la sonar',
     soundBlocked: 'El navegador ha bloquejat el so.',
@@ -129,7 +129,7 @@ export const TEXTS = {
     tryAgain: 'Torna-ho a provar',
     options: 'Opcions',
     duration: 'Durada (segons)',
-    countdownOption: 'Compte enrere «Gira el mòbil!»',
+    countdownOption: 'Compte enrere abans de la cançó',
     previewOnly: 'Només la previsualització (30 s)',
     fullSongNote:
       '⚠ La cançó sencera necessita haver iniciat sessió a Spotify en aquest navegador, i només sona en un navegador d’ordinador que no sigui Safari. Si no, sona la previsualització.',
@@ -142,8 +142,7 @@ export const TEXTS = {
       <ol>
         <li>Toca <b>Comença</b> i dona permís a la càmera.</li>
         <li>Apunta al QR d'una carta, o enganxa un enllaç de Spotify a la caixa i toca
-          <b>▶ Sona</b>. Amb el compte enrere veuràs 3, 2, 1: gira el mòbil perquè ningú no
-          vegi la pantalla.</li>
+          <b>▶ Sona</b>. Amb el compte enrere, primer veuràs 3, 2, 1.</li>
         <li>La cançó sona sola durant els segons triats (com a màxim 30 amb la previsualització).
           <b>■ Atura</b> l'acaba abans.</li>
         <li><b>Revela</b> mostra la cançó; <b>Escaneja la següent</b> torna a la càmera.

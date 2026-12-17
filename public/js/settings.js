@@ -6,7 +6,7 @@ export const DURATION_MAX = 120;
 
 export const DEFAULT_SETTINGS = Object.freeze({
   duration: 20, // seconds the song plays
-  countdown: true, // 3, 2, 1 "Turn the phone!" before the song
+  countdown: true, // 3, 2, 1 "Get ready!" before the song
   previewOnly: true, // Spotify's 30 s preview, no login needed; false: full song
   mode: 'serverless', // where Reveal gets the song data: 'serverless' | 'server'
 });
