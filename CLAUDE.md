@@ -1,0 +1,46 @@
+# CLAUDE.md
+
+Guidance for Claude Code (and other AI coding agents) working in this repository.
+
+## Project
+
+Guessify is a music guesser that runs in a phone's browser. Each card has a QR code with a Spotify track link; Guessify scans it, plays the song for a few seconds with the cover hidden, and then lets everyone reveal it.
+
+Feature roadmap, in order: start screen ✅ → QR scanner + paste a link → Spotify playback (countdown, stop) → reveal (oEmbed) → optional `server.py` server mode with server detection → i18n (English, Catalan) → options and Home button → final docs and `v1.0.0`.
+
+## Structure
+
+```
+public/            everything that is published (GitHub Pages serves only this folder)
+  index.html       screens (one <section class="screen"> per screen)
+  css/style.css    styles; body[data-screen="…"] selects the visible screen
+  icon.svg         logo and favicon
+.github/workflows  ci.yml (lint + format check), pages.yml (deploy public/ on push to main)
+```
+
+## Commands
+
+```sh
+npm install                          # dev tools only (Prettier, ESLint)
+npm run check                        # lint + format check — must pass before every commit
+npm run format                       # auto-format
+python3 -m http.server -d public     # run Guessify locally (http://localhost:8000)
+```
+
+## Rules
+
+- **No build step.** Plain HTML, CSS and JavaScript served as-is from `public/`. Node.js is for dev tools only; don't add runtime npm dependencies or bundlers.
+- **English everywhere** in code, identifiers, comments, commit messages, PRs and docs. User-facing texts are translated (English and Catalan); never hard-code UI text in only one language once i18n exists.
+- **Spotify only.** Playback goes through the Spotify embed (iFrame API); no other music providers, including for metadata.
+- **Keep it simple.** Small, readable functions; no frameworks. Prefer the smallest change that solves the problem.
+- **Mobile first.** Everything must work on Android (Chrome) and iPhone (Safari). The camera needs HTTPS or `localhost`.
+- Update `README.md` (and this file) when behaviour, structure or commands change.
+
+## Git workflow
+
+- `main` is protected: every change goes through a branch and a pull request; the **Lint and format** check must pass.
+- Branch names: `feat/…`, `fix/…`, `docs/…`, `chore/…`, `ci/…`, `refactor/…`.
+- Commit messages and PR titles follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `refactor:`).
+- Fill in the PR template (Summary, Changes, How to test, Checklist).
+- Never push to `main`, force-push or rewrite published history.
+- Commits authored with Claude end with a `Co-Authored-By: Claude …` trailer.

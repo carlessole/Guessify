@@ -21,3 +21,7 @@ __pycache__/
 # Local environment
 .env
 .env.*
+
+# Claude Code (personal, not shared)
+.claude/settings.local.json
+CLAUDE.local.md

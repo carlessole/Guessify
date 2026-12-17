@@ -22,6 +22,16 @@ To try Guessify locally, serve the `public/` folder, e.g. `python3 -m http.serve
 
 Every pull request runs these checks on GitHub Actions. Every push to `main` deploys `public/` to GitHub Pages.
 
+## Built with AI
+
+Guessify is **100% vibe-coded**: all the code, configuration and docs in this repository were written by [Claude](https://claude.ai/) (Anthropic) through [Claude Code](https://claude.com/claude-code), following my instructions in plain language.
+
+My part is the human one: deciding what Guessify should do, choosing between options, testing it on real phones and reviewing every pull request before it is merged.
+
+The project follows the usual engineering practices anyway: protected `main`, pull requests, Conventional Commits, linting and formatting checks in CI, and automatic deployment. [`CLAUDE.md`](CLAUDE.md) holds the conventions that AI agents (and humans) follow when working on the code.
+
+Treat it as a hobby project: review the code before reusing it.
+
 ## License
 
 [MIT](LICENSE) © 2026 Carles Sole Grau
