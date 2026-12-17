@@ -11,6 +11,7 @@ Milestones follow the build order.
 - [x] Looks right on a phone (portrait) and on a desktop browser.
 - [x] **Start** opens the scanner.
 - [x] Has an **Instructions** section (collapsed by default) explaining how it works, which QR codes work, preview vs full song, and the two modes.
+- [x] Has a **Privacy and terms** section (collapsed by default), in English and Catalan: Guessify collects no personal data and has no cookies of its own; the options are saved only in the browser; the camera is only used in the browser to read QR codes; in Server mode the song id is sent to the server; only the public addresses a browser would use for each song are used, with no private APIs, keys or accounts of its own; the Spotify player follows its own privacy policy (linked); playing Spotify songs means agreeing to the Spotify Terms of Use (linked); Guessify is a free, non-profit hobby project that uses Spotify's official player (linked to the README), and anything Spotify or a rights holder asks us to change or remove will be.
 
 ## 2. Scanner
 
@@ -34,6 +35,7 @@ Milestones follow the build order.
 - [x] The song **plays by itself** after the scan, with no extra tap (on Android and iPhone).
 - [x] Plays through the Spotify embed player, which stays on screen but **covered** by an animation, so the cover and title are not visible.
 - [x] The animation only moves while the song is really playing.
+- [x] While the player is covered, the cover shows the Spotify logo and "Playing on Spotify", so it is always clear where the song comes from.
 - [x] A progress bar and the remaining seconds are shown.
 - [x] The song stops automatically after the chosen duration (default 20 s), or when the 30 s preview ends.
 - [x] A **Stop** button ends it early; then it disappears and the screen stays.

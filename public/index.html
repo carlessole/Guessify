@@ -90,6 +90,12 @@
           <summary data-i18n="instructions">Instructions</summary>
           <div data-i18n-html="instructionsBody"></div>
         </details>
+
+        <!-- Privacy and terms: the text is in js/i18n.js (data-i18n-html) -->
+        <details class="panel instructions">
+          <summary data-i18n="privacy">Privacy and terms</summary>
+          <div data-i18n-html="privacyBody"></div>
+        </details>
       </div>
     </section>
 
@@ -178,9 +184,14 @@
          screen it sits under #stage, which covers it. It never leaves the page. -->
     <div id="spotify" class="spotify"></div>
 
-    <!-- Animation on the song screen; also the cover over the Spotify player. -->
-    <div id="stage" class="stage" aria-hidden="true">
+    <!-- Animation on the song screen; also the cover over the Spotify player. The cover
+         always shows where the song comes from: the Spotify logo stays visible. -->
+    <div id="stage" class="stage">
       <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <p class="provider">
+        <img src="logos/spotify.svg" alt="" width="24" height="24" />
+        <strong data-i18n="onSpotify">Playing on Spotify</strong>
+      </p>
     </div>
 
     <!-- Back to the start screen, on every other screen -->
