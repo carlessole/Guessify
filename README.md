@@ -52,6 +52,16 @@ Guessify is a personal, non-profit project, made to enjoy music cards at home wi
 
 If you are a rights holder, or from Spotify, and something here concerns you, please [open an issue](https://github.com/carlessole/guessify/issues): it will be answered, and Guessify will be changed or the feature removed if needed.
 
+### How Guessify uses Spotify
+
+Guessify plays every song through Spotify's official embedded player. So that everyone can guess by ear, it uses the player in a few particular ways, listed here for transparency:
+
+- While the song plays, the player is covered, so its cover art and song details are not visible. The Spotify logo stays on screen the whole time, so it is always clear that the song comes from Spotify, and **Reveal** uncovers the full player.
+- **Preview only** opens the player without the browser's Spotify cookies (a `credentialless` iframe), so it plays Spotify's 30-second preview even if someone is logged in.
+- In Server mode, `server.py` reads the song's public Spotify embed page to get the artist and year.
+
+Not every point of [Spotify's developer terms](https://developer.spotify.com/policy) was written with this kind of use in mind. Guessify is a small, non-profit project for personal use, and these choices are noted here openly. If Spotify or a rights holder has any concern, we will gladly change or remove whatever they ask.
+
 ## Privacy and terms
 
 Guessify collects no personal data: no accounts, no analytics and no cookies of its own. The options and the language are saved only in the browser, and the camera is only used in the browser to read QR codes. The songs play, and their data for Reveal is read, through the official Spotify player, which follows the [Spotify Privacy Policy](https://www.spotify.com/legal/privacy-policy/). In Server mode, the id of each Spotify song is also sent to `server.py`. Playing Spotify songs means agreeing to the [Spotify Terms of Use](https://www.spotify.com/legal/end-user-agreement/). The start screen has a **Privacy and terms** section that says the same, in English and Catalan.

@@ -111,7 +111,7 @@ export const TEXTS = {
         what can't be played in a browser can't be played here either.</p>
       <p>By playing Spotify songs, you agree to the <a href="https://www.spotify.com/legal/end-user-agreement/" target="_blank" rel="noopener">Spotify Terms of Use</a>.</p>
       <p>Guessify is a free, non-profit hobby project, not affiliated with Spotify. It uses
-        Spotify's official player. If Spotify or a rights holder has any concern, we will
+        Spotify's official player (<a href="https://github.com/carlessole/guessify#how-guessify-uses-spotify" target="_blank" rel="noopener">more about it</a>). If Spotify or a rights holder has any concern, we will
         gladly change or remove whatever they ask.</p>`,
     home: '← Home',
     playAgain: '↻ Play again',
@@ -223,7 +223,7 @@ export const TEXTS = {
       <p>En reproduir cançons de Spotify, acceptes les
         <a href="https://www.spotify.com/legal/end-user-agreement/" target="_blank" rel="noopener">condicions d'ús de Spotify</a>.</p>
       <p>Guessify és un projecte personal, gratuït i sense ànim de lucre, sense cap relació amb
-        Spotify. Fa servir el seu reproductor oficial. Si Spotify o algun titular de drets té
+        Spotify. Fa servir el seu reproductor oficial (<a href="https://github.com/carlessole/guessify#how-guessify-uses-spotify" target="_blank" rel="noopener">més informació</a>). Si Spotify o algun titular de drets té
         qualsevol inquietud, canviarem o traurem de bon grat el que ens demanin.</p>`,
     home: '← Inici',
     playAgain: '↻ Torna-la a posar',
