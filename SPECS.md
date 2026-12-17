@@ -25,8 +25,8 @@ Milestones follow the build order.
 
 ## 3. Countdown
 
-- [x] After a valid scan: 3, 2, 1 with "Get ready!", then the song starts.
-- [x] Can be turned off in the options (the song starts straight away).
+- [x] After a valid scan: a countdown (3, 2, 1 by default) with "Get ready!", then the song starts.
+- [x] Its length is an option, 0–10 s (default 3); 0 turns it off and the song starts straight away.
 - [x] The song data is fetched during the countdown.
 
 ## 4. Song playback
@@ -62,7 +62,7 @@ Milestones follow the build order.
 - [x] Shown on the start screen, open by default, saved in the browser.
 - [x] **Mode**: Serverless (default) or Server (full).
 - [x] **Duration**: 5–120 s, default 20.
-- [x] **Countdown**: on by default.
+- [x] **Countdown**: 0–10 s, default 3 (0 = off).
 - [x] **Preview only**: on by default.
 
 ## 8. Languages

@@ -41,8 +41,11 @@
             <input id="opt-duration" type="number" min="5" max="120" step="1" inputmode="numeric" />
           </label>
           <label class="option">
-            <span data-i18n="countdownOption">Countdown before the song</span>
-            <input id="opt-countdown" type="checkbox" />
+            <span
+              ><span data-i18n="countdownOption">Countdown (seconds)</span>
+              <small class="hint" data-i18n="countdownOff">0 = off</small></span
+            >
+            <input id="opt-countdown" type="number" min="0" max="10" step="1" inputmode="numeric" />
           </label>
           <label class="option">
             <span data-i18n="previewOnly">Preview only (30 s)</span>

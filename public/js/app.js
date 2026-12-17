@@ -4,14 +4,13 @@ import { SERVER_URL } from './config.js';
 import { applyTexts, getLanguage, LANGUAGES, setLanguage, t } from './i18n.js';
 import * as player from './player.js';
 import { detectServer } from './server.js';
-import { clampDuration, loadSettings, saveSettings } from './settings.js';
+import { clampCountdown, clampDuration, loadSettings, saveSettings } from './settings.js';
 import { extractLink, parseSpotifyTrack } from './spotify.js';
 import { fetchTrackInfo } from './track-info.js';
 
 // The options on the start screen (see settings.js), saved in the browser.
 const settings = loadSettings();
 
-const COUNTDOWN_SECONDS = 3;
 const TAP_TO_PLAY_AFTER_MS = 6000; // if nothing plays by then, the browser blocked the sound
 const TICK_MS = 250;
 
@@ -129,14 +128,14 @@ function onCode(text, fromLink = false) {
   const serverUrl = mode() === 'server' ? SERVER_URL : null;
   song.infoPromise = fetchTrackInfo(song.id, { serverUrl }).then((info) => (song.info = info));
   state.song = song;
-  if (settings.countdown) countdown(() => playSong(song));
+  if (settings.countdown > 0) countdown(() => playSong(song));
   else playSong(song);
 }
 
 // ---------------------------------------------------------------- countdown
 
 function countdown(done) {
-  let n = COUNTDOWN_SECONDS;
+  let n = settings.countdown;
   const el = $('count');
   el.textContent = n;
   show('countdown');
@@ -287,7 +286,7 @@ function initOptions() {
   };
 
   duration.value = settings.duration;
-  countdown.checked = settings.countdown;
+  countdown.value = settings.countdown;
   preview.checked = settings.previewOnly;
   renderNote();
 
@@ -297,7 +296,8 @@ function initOptions() {
     changed();
   });
   countdown.addEventListener('change', () => {
-    settings.countdown = countdown.checked;
+    settings.countdown = clampCountdown(countdown.value);
+    countdown.value = settings.countdown;
     changed();
   });
   preview.addEventListener('change', () => {

@@ -3,10 +3,11 @@
 
 export const DURATION_MIN = 5;
 export const DURATION_MAX = 120;
+export const COUNTDOWN_MAX = 10; // 0 turns the countdown off
 
 export const DEFAULT_SETTINGS = Object.freeze({
   duration: 20, // seconds the song plays
-  countdown: true, // 3, 2, 1 "Get ready!" before the song
+  countdown: 3, // seconds of "Get ready!" before the song; 0: none
   previewOnly: true, // Spotify's 30 s preview, no login needed; false: full song
   mode: 'serverless', // where Reveal gets the song data: 'serverless' | 'server'
 });
@@ -14,23 +15,31 @@ export const DEFAULT_SETTINGS = Object.freeze({
 const STORAGE_KEY = 'guessify.settings';
 const MODES = ['serverless', 'server'];
 
-/** Duration in whole seconds, kept within the limits; the default if it isn't a number. */
-export function clampDuration(value) {
+// Whole seconds within [min, max]; the fallback if the value isn't a number.
+function clampSeconds(value, min, max, fallback) {
   const seconds = Math.round(Number(value));
-  if (value === '' || value === null || !Number.isFinite(seconds)) {
-    return DEFAULT_SETTINGS.duration;
+  if (value === '' || value === null || typeof value === 'boolean' || !Number.isFinite(seconds)) {
+    return fallback;
   }
-  return Math.min(DURATION_MAX, Math.max(DURATION_MIN, seconds));
+  return Math.min(max, Math.max(min, seconds));
 }
+
+/** Song duration in seconds (5–120), or the default. */
+export const clampDuration = (value) =>
+  clampSeconds(value, DURATION_MIN, DURATION_MAX, DEFAULT_SETTINGS.duration);
+
+/** Countdown in seconds (0–10), or the default. */
+export const clampCountdown = (value) =>
+  clampSeconds(value, 0, COUNTDOWN_MAX, DEFAULT_SETTINGS.countdown);
 
 /** Valid settings from anything (saved data may be old, partial or edited by hand). */
 export function normalizeSettings(raw) {
   const value = raw && typeof raw === 'object' ? raw : {};
-  const flag = (key) => (typeof value[key] === 'boolean' ? value[key] : DEFAULT_SETTINGS[key]);
   return {
-    duration: 'duration' in value ? clampDuration(value.duration) : DEFAULT_SETTINGS.duration,
-    countdown: flag('countdown'),
-    previewOnly: flag('previewOnly'),
+    duration: clampDuration(value.duration),
+    countdown: clampCountdown(value.countdown),
+    previewOnly:
+      typeof value.previewOnly === 'boolean' ? value.previewOnly : DEFAULT_SETTINGS.previewOnly,
     mode: MODES.includes(value.mode) ? value.mode : DEFAULT_SETTINGS.mode,
   };
 }

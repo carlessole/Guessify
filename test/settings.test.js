@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  clampCountdown,
   clampDuration,
   DEFAULT_SETTINGS,
   loadSettings,
@@ -31,6 +32,16 @@ test('clampDuration falls back to the default when it is not a number', () => {
   }
 });
 
+test('clampCountdown keeps the countdown between 0 (off) and 10 whole seconds', () => {
+  assert.equal(clampCountdown(0), 0);
+  assert.equal(clampCountdown('5'), 5);
+  assert.equal(clampCountdown(-2), 0);
+  assert.equal(clampCountdown(30), 10);
+  for (const value of ['', 'abc', null, undefined, true]) {
+    assert.equal(clampCountdown(value), DEFAULT_SETTINGS.countdown, String(value));
+  }
+});
+
 test('normalizeSettings fills in missing or wrong values with the defaults', () => {
   assert.deepEqual(normalizeSettings(null), DEFAULT_SETTINGS);
   assert.deepEqual(normalizeSettings('text'), DEFAULT_SETTINGS);
@@ -39,8 +50,8 @@ test('normalizeSettings fills in missing or wrong values with the defaults', () 
     DEFAULT_SETTINGS,
   );
   assert.deepEqual(
-    normalizeSettings({ duration: 60, countdown: false, previewOnly: false, mode: 'server' }),
-    { duration: 60, countdown: false, previewOnly: false, mode: 'server' },
+    normalizeSettings({ duration: 60, countdown: 0, previewOnly: false, mode: 'server' }),
+    { duration: 60, countdown: 0, previewOnly: false, mode: 'server' },
   );
 });
 
@@ -52,7 +63,7 @@ test('loadSettings gives the defaults when nothing is saved or the data is broke
 
 test('saveSettings and loadSettings round-trip', () => {
   const storage = fakeStorage();
-  const settings = { duration: 200, countdown: false, previewOnly: false, mode: 'server' };
+  const settings = { duration: 200, countdown: 7, previewOnly: false, mode: 'server' };
   saveSettings(settings, storage);
   assert.deepEqual(loadSettings(storage), { ...settings, duration: 120 });
 });

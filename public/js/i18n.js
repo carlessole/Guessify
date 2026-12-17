@@ -47,7 +47,8 @@ export const TEXTS = {
     tryAgain: 'Try again',
     options: 'Options',
     duration: 'Duration (seconds)',
-    countdownOption: 'Countdown before the song',
+    countdownOption: 'Countdown (seconds)',
+    countdownOff: '0 = off',
     previewOnly: 'Preview only (30 s)',
     fullSongNote:
       '⚠ The full song needs a Spotify login in this browser, and it only plays in a computer browser other than Safari. Otherwise, the preview plays.',
@@ -60,7 +61,7 @@ export const TEXTS = {
       <ol>
         <li>Tap <b>Start</b> and allow the camera.</li>
         <li>Point at a card's QR code, or paste a Spotify link in the box and tap <b>▶ Play</b>.
-          With the countdown on, you get 3, 2, 1 first.</li>
+          First comes the countdown, if it is on (3 seconds by default).</li>
         <li>The song plays by itself for the chosen seconds (at most 30 with the preview).
           <b>■ Stop</b> ends it early.</li>
         <li><b>Reveal</b> shows the song; <b>Scan the next one</b> goes back to the camera.
@@ -129,7 +130,8 @@ export const TEXTS = {
     tryAgain: 'Torna-ho a provar',
     options: 'Opcions',
     duration: 'Durada (segons)',
-    countdownOption: 'Compte enrere abans de la cançó',
+    countdownOption: 'Compte enrere (segons)',
+    countdownOff: '0 = sense',
     previewOnly: 'Només la previsualització (30 s)',
     fullSongNote:
       '⚠ La cançó sencera necessita haver iniciat sessió a Spotify en aquest navegador, i només sona en un navegador d’ordinador que no sigui Safari. Si no, sona la previsualització.',
@@ -142,7 +144,7 @@ export const TEXTS = {
       <ol>
         <li>Toca <b>Comença</b> i dona permís a la càmera.</li>
         <li>Apunta al QR d'una carta, o enganxa un enllaç de Spotify a la caixa i toca
-          <b>▶ Sona</b>. Amb el compte enrere, primer veuràs 3, 2, 1.</li>
+          <b>▶ Sona</b>. Primer hi ha el compte enrere, si està activat (3 segons per defecte).</li>
         <li>La cançó sona sola durant els segons triats (com a màxim 30 amb la previsualització).
           <b>■ Atura</b> l'acaba abans.</li>
         <li><b>Revela</b> mostra la cançó; <b>Escaneja la següent</b> torna a la càmera.

@@ -223,6 +223,13 @@ body[data-screen='start'] .btn-home {
   accent-color: var(--accent);
 }
 
+.hint {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .note a {
   color: var(--accent2);
 }
