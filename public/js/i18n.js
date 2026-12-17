@@ -19,9 +19,9 @@ export const TEXTS = {
     language: 'Language',
     mode: 'Mode',
     modeServerless: 'Serverless',
-    modeServer: 'Server (artist and year)',
+    modeServer: 'Server (Spotify artist and year)',
     serverChecking: 'Looking for a server…',
-    serverlessLead: 'Serverless: no artist or year.',
+    serverlessLead: 'Serverless: no artist or year for Spotify songs.',
     serverlessWhy: 'Spotify only lets the browser read the title and cover.',
     serverNone: 'Server mode needs server.py behind this page, and there is none.',
     serverAvailable: 'Choose Server to see them.',
@@ -54,7 +54,7 @@ export const TEXTS = {
     countdownOff: '0 = off',
     previewOnly: 'Spotify: preview only (30 s)',
     fullSongNote:
-      '⚠ The full song needs a Spotify login in this browser, and it only plays in a computer browser other than Safari. Otherwise, the preview plays.',
+      '⚠ The full Spotify song needs a Spotify login in this browser, and it only plays in a computer browser other than Safari. Otherwise, the preview plays.',
     fullSongTip:
       'Tip for Android: in Chrome, turn on “Desktop site” and the phone works like a computer.',
     spotifyLogin: 'Log in to Spotify',
@@ -64,9 +64,8 @@ export const TEXTS = {
       <ol>
         <li>Tap <b>Start</b> and allow the camera.</li>
         <li>Point at a card's QR code, or paste a Spotify or YouTube link in the box and tap
-          <b>▶ Play</b>.
-          First comes the countdown, if it is on (3 seconds by default).</li>
-        <li>The song plays by itself for the chosen seconds (at most 30 with the preview),
+          <b>▶ Play</b>. First comes the countdown, if it is on (3 seconds by default).</li>
+        <li>The song plays by itself for the chosen seconds (at most 30 with Spotify's preview),
           with its cover hidden. <b>■ Stop</b> ends it early, and <b>↻ Play again</b> plays it
           again from the start.</li>
         <li><b>Reveal</b> shows the song; <b>Scan the next one</b> goes back to the camera.
@@ -78,11 +77,19 @@ export const TEXTS = {
           <code>spotify:track:…</code>. Short links (<code>spotify.link</code>), albums and
           playlists don't work.</li>
         <li><b>YouTube videos:</b> <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code> or
-          <code>music.youtube.com/watch?v=…</code>. A start time in the link (<code>t=90</code>)
-          starts the song there. YouTube always plays the full song, with no account, but it may
+          <code>music.youtube.com/watch?v=…</code>. A start time in the link starts the song
+          there (see below). YouTube always plays the full song, with no account, but it may
           show an ad first; Reveal shows the title and the channel, never the year.</li>
       </ul>
       <p>Other services don't work.</p>
+      <h3>Start a YouTube video at a given second</h3>
+      <p>Add <code>t=</code> and the seconds to a YouTube link, and the song starts there (also
+        with <b>↻ Play again</b>). Handy to skip a long intro. For example,
+        <code>youtu.be/dQw4w9WgXcQ?t=43</code> starts at 0:43, and
+        <code>youtube.com/watch?v=dQw4w9WgXcQ&amp;t=1m30s</code> at 1:30. Put <code>?</code>
+        before <code>t=</code> if the link has nothing after a <code>?</code> yet, and
+        <code>&amp;</code> if it does. In YouTube, <i>Share → Start at</i> makes this link for
+        you.</p>
       <h3>Preview or full song (Spotify)</h3>
       <ul>
         <li><b>Preview only</b> (on): Spotify's 30-second clip. No Spotify account needed.</li>
@@ -93,13 +100,14 @@ export const TEXTS = {
       </ul>
       <h3>Modes</h3>
       <ul>
-        <li><b>Serverless</b> (default): Reveal shows the cover and the title, plus the Spotify
-          player. Works anywhere, with nothing else to run.</li>
-        <li><b>Server</b>: also the artist and the <b>year</b> of Spotify songs. It needs <code>server.py</code>
-          behind the page; if there is none, the option is disabled.</li>
+        <li><b>Serverless</b> (default): Reveal shows the cover and the title (and the channel,
+          for YouTube videos), plus the player. Works anywhere, with nothing else to run.</li>
+        <li><b>Server</b>: also the artist and the <b>year</b> of Spotify songs. It needs
+          <code>server.py</code> behind the page; if there is none, the option is disabled.</li>
       </ul>
       <p>Why? From a web page, Spotify only lets the browser read a song's title and cover.
-        The artist and year are on Spotify's player page, which only a server can read.</p>
+        The artist and year are on Spotify's player page, which only a server can read.
+        YouTube videos show the same in both modes: title, channel and cover, never the year.</p>
       <h3>If something goes wrong</h3>
       <ul>
         <li><b>No sound:</b> tap <b>▶ Tap to play</b> if it appears, and check the volume.</li>
@@ -133,9 +141,9 @@ export const TEXTS = {
     language: 'Idioma',
     mode: 'Mode',
     modeServerless: 'Sense servidor',
-    modeServer: 'Amb servidor (artista i any)',
+    modeServer: 'Amb servidor (artista i any de Spotify)',
     serverChecking: 'Buscant el servidor…',
-    serverlessLead: 'Sense servidor: ni artista ni any.',
+    serverlessLead: 'Sense servidor: ni artista ni any a les cançons de Spotify.',
     serverlessWhy: 'Des del navegador, Spotify només deixa llegir el títol i la caràtula.',
     serverNone: "El mode amb servidor necessita server.py darrere la pàgina, i no n'hi ha.",
     serverAvailable: "Tria «Amb servidor» per veure'ls.",
@@ -169,7 +177,7 @@ export const TEXTS = {
     countdownOff: '0 = sense',
     previewOnly: 'Spotify: només la previsualització (30 s)',
     fullSongNote:
-      '⚠ La cançó sencera necessita haver iniciat sessió a Spotify en aquest navegador, i només sona en un navegador d’ordinador que no sigui Safari. Si no, sona la previsualització.',
+      '⚠ La cançó sencera de Spotify necessita haver iniciat sessió a Spotify en aquest navegador, i només sona en un navegador d’ordinador que no sigui Safari. Si no, sona la previsualització.',
     fullSongTip:
       'Truc per a Android: a Chrome, activa «Desktop site» (versió per a ordinador) i el mòbil funcionarà com un ordinador.',
     spotifyLogin: 'Inicia sessió a Spotify',
@@ -180,9 +188,9 @@ export const TEXTS = {
         <li>Toca <b>Comença</b> i dona permís a la càmera.</li>
         <li>Apunta al QR d'una carta, o enganxa un enllaç de Spotify o YouTube a la caixa i toca
           <b>▶ Sona</b>. Primer hi ha el compte enrere, si està activat (3 segons per defecte).</li>
-        <li>La cançó sona sola durant els segons triats (com a màxim 30 amb la previsualització),
-          amb la caràtula amagada. <b>■ Atura</b> l'acaba abans, i <b>↻ Torna-la a posar</b> la
-          fa sonar de nou des del principi.</li>
+        <li>La cançó sona sola durant els segons triats (com a màxim 30 amb la previsualització
+          de Spotify), amb la caràtula amagada. <b>■ Atura</b> l'acaba abans, i
+          <b>↻ Torna-la a posar</b> la fa sonar de nou des del principi.</li>
         <li><b>Revela</b> mostra la cançó; <b>Escaneja la següent</b> torna a la càmera.
           <b>← Inici</b> torna aquí des de qualsevol pantalla.</li>
       </ol>
@@ -192,11 +200,19 @@ export const TEXTS = {
           <code>spotify:track:…</code>. Els enllaços curts (<code>spotify.link</code>), els àlbums
           i les llistes no funcionen.</li>
         <li><b>Vídeos de YouTube:</b> <code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code> o
-          <code>music.youtube.com/watch?v=…</code>. Si l'enllaç porta un temps d'inici
-          (<code>t=90</code>), la cançó comença allà. YouTube sempre posa la cançó sencera, sense
-          compte, però pot posar un anunci abans; Revela mostra el títol i el canal, mai l'any.</li>
+          <code>music.youtube.com/watch?v=…</code>. Si l'enllaç porta un temps d'inici, la cançó
+          comença allà (mira més avall). YouTube sempre posa la cançó sencera, sense compte,
+          però pot posar un anunci abans; Revela mostra el títol i el canal, mai l'any.</li>
       </ul>
       <p>Altres serveis no funcionen.</p>
+      <h3>Començar un vídeo de YouTube en un segon concret</h3>
+      <p>Afegeix <code>t=</code> i els segons a un enllaç de YouTube, i la cançó començarà allà
+        (també amb <b>↻ Torna-la a posar</b>). Va bé per saltar-se una intro llarga. Per exemple,
+        <code>youtu.be/dQw4w9WgXcQ?t=43</code> comença al 0:43, i
+        <code>youtube.com/watch?v=dQw4w9WgXcQ&amp;t=1m30s</code>, a l'1:30. Posa <code>?</code>
+        davant de <code>t=</code> si l'enllaç encara no té cap <code>?</code>, i <code>&amp;</code>
+        si ja en té. A YouTube, l'opció de començar en un moment concret de <i>Comparteix</i> et
+        fa l'enllaç.</p>
       <h3>Previsualització o cançó sencera (Spotify)</h3>
       <ul>
         <li><b>Només la previsualització</b> (activada): el fragment de 30 segons de Spotify.
@@ -208,14 +224,16 @@ export const TEXTS = {
       </ul>
       <h3>Modes</h3>
       <ul>
-        <li><b>Sense servidor</b> (per defecte): Revela mostra la caràtula i el títol, i el
-          reproductor de Spotify. Funciona a qualsevol lloc, sense res més.</li>
-        <li><b>Amb servidor</b>: també l'artista i l'<b>any</b> de les cançons de Spotify. Necessita <code>server.py</code>
-          darrere la pàgina; si no n'hi ha, l'opció està desactivada.</li>
+        <li><b>Sense servidor</b> (per defecte): Revela mostra la caràtula i el títol (i el canal,
+          als vídeos de YouTube), i el reproductor. Funciona a qualsevol lloc, sense res més.</li>
+        <li><b>Amb servidor</b>: també l'artista i l'<b>any</b> de les cançons de Spotify.
+          Necessita <code>server.py</code> darrere la pàgina; si no n'hi ha, l'opció està
+          desactivada.</li>
       </ul>
       <p>Per què? Des d'una pàgina web, Spotify només deixa llegir el títol i la caràtula
         d'una cançó. L'artista i l'any són a la pàgina del reproductor de Spotify, que només
-        pot llegir un servidor.</p>
+        pot llegir un servidor.
+        Els vídeos de YouTube mostren el mateix en tots dos modes: títol, canal i caràtula, mai l'any.</p>
       <h3>Si alguna cosa falla</h3>
       <ul>
         <li><b>No se sent res:</b> toca <b>▶ Toca per fer-la sonar</b> si apareix, i mira el

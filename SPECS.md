@@ -17,11 +17,11 @@ Milestones follow the build order.
 ## 2. Scanner
 
 - [x] Opens the rear camera full screen, with a hint "Point at a card's QR code".
-- [x] Reads a QR code and, if it is a Spotify track, starts the song flow.
+- [x] Reads a QR code and, if it is a Spotify track (or a YouTube video, see 11), starts the song flow.
 - [x] Accepted formats: `https://open.spotify.com/track/<id>` (also with `/intl-xx/`, `/embed/` or `?si=…`) and `spotify:track:<id>`.
 - [x] Any other QR (albums, playlists, other services, plain text) shows a short notice and keeps scanning; the same notice is not repeated while the code stays in view.
 - [x] A short Spotify link shows a specific notice: use the full `open.spotify.com/track/…` link.
-- [x] Below the camera, a box to **paste a Spotify link** and a **▶ Play** button, with the same rules as a QR. If the pasted text contains more than the link, the link is extracted.
+- [x] Below the camera, a box to **paste a Spotify (or YouTube) link** and a **▶ Play** button, with the same rules as a QR. If the pasted text contains more than the link, the link is extracted.
 - [x] If the camera can't be used (no permission, no HTTPS), the error is shown on the same screen and pasting a link still works.
 - [x] The camera stops when leaving the scanner, and restarts when coming back to the tab.
 
@@ -64,7 +64,7 @@ Milestones follow the build order.
 ## 7. Options
 
 - [x] Shown on the start screen, open by default, saved in the browser.
-- [x] **Mode**: Serverless (default) or Server (full).
+- [x] **Mode**: Serverless (default) or Server (full; only adds to Spotify songs).
 - [x] **Duration**: 5–120 s, default 20.
 - [x] **Countdown**: 0–10 s, default 3 (0 = off).
 - [x] **Preview only**: on by default.
@@ -87,14 +87,14 @@ Milestones follow the build order.
 
 ## 11. YouTube links
 
-- [ ] A QR or a pasted link to a YouTube video plays it like a Spotify song: countdown, covered player, progress, Stop, Play again, Tap to play and Reveal.
-- [ ] Accepted formats: `https://www.youtube.com/watch?v=<id>`, `https://youtu.be/<id>`, `https://music.youtube.com/watch?v=<id>`, `https://m.youtube.com/watch?v=<id>`, `/shorts/<id>`, `/embed/<id>` and `/live/<id>`, with or without extra parameters.
-- [ ] A start time in the link (`t=90`, `t=1m30s` or `start=90`) starts the song there, also on Play again.
-- [ ] Plays through the YouTube embed (IFrame Player API), always the full video, no login; the **Preview only** option doesn't apply.
-- [ ] Reveal shows the video's title, channel (without " - Topic") and thumbnail, from YouTube's oEmbed, in both modes; there is no year.
-- [ ] A video that can't be played in an embed (removed, private or not allowed by its owner) shows an error screen that says so.
-- [ ] The instructions and the scanner texts mention YouTube links.
-- [ ] The player is at least 200 × 200 px while a YouTube video is on screen (YouTube's minimum for embedded players).
+- [x] A QR or a pasted link to a YouTube video plays it like a Spotify song: countdown, covered player, progress, Stop, Play again, Tap to play and Reveal.
+- [x] Accepted formats: `https://www.youtube.com/watch?v=<id>`, `https://youtu.be/<id>`, `https://music.youtube.com/watch?v=<id>`, `https://m.youtube.com/watch?v=<id>`, `/shorts/<id>`, `/embed/<id>` and `/live/<id>`, with or without extra parameters.
+- [x] A start time in the link (`t=90`, `t=1m30s` or `start=90`) starts the song there, also on Play again.
+- [x] Plays through the YouTube embed (IFrame Player API), always the full video, no login; the **Preview only** option doesn't apply.
+- [x] Reveal shows the video's title, channel (without " - Topic") and thumbnail, from YouTube's oEmbed, in both modes; there is no year.
+- [x] A video that can't be played in an embed (removed, private or not allowed by its owner) shows an error screen that says so.
+- [x] The instructions and the scanner texts mention YouTube links.
+- [x] The player is at least 200 × 200 px while a YouTube video is on screen (YouTube's minimum for embedded players).
 - [ ] The instructions say that a YouTube video may start with an ad that can't be skipped (the player is covered), and that if it happens often we'll look for a way to handle it.
 - [ ] While the player is covered, the cover shows the YouTube logo and "Playing on YouTube", like the Spotify logo for Spotify songs.
 - [ ] The **Privacy and terms** section and the README also cover YouTube: the Google Privacy Policy and the YouTube Terms of Service (linked).

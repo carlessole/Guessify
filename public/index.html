@@ -32,7 +32,9 @@
             <span data-i18n="mode">Mode</span>
             <select id="opt-mode">
               <option value="serverless" data-i18n="modeServerless">Serverless</option>
-              <option value="server" data-i18n="modeServer">Server (artist and year)</option>
+              <option value="server" data-i18n="modeServer">
+                Server (Spotify artist and year)
+              </option>
             </select>
           </label>
           <!-- Shown while looking for server.py, and whenever Serverless is the mode -->
@@ -40,7 +42,9 @@
             Looking for a server…
           </p>
           <p id="note-serverless" class="note" hidden>
-            <strong data-i18n="serverlessLead">Serverless: no artist or year.</strong>
+            <strong data-i18n="serverlessLead"
+              >Serverless: no artist or year for Spotify songs.</strong
+            >
             <span data-i18n="serverlessWhy"
               >Spotify only lets the browser read the title and cover.</span
             >
@@ -67,8 +71,8 @@
           <div id="full-song-note" class="note" hidden>
             <p>
               <span data-i18n="fullSongNote"
-                >⚠ The full song needs a Spotify login in this browser, and it only plays in a
-                computer browser other than Safari. Otherwise, the preview plays.</span
+                >⚠ The full Spotify song needs a Spotify login in this browser, and it only plays in
+                a computer browser other than Safari. Otherwise, the preview plays.</span
               >
               <a
                 href="https://accounts.spotify.com/login"

@@ -20,11 +20,13 @@ public/            everything that is published (GitHub Pages serves only this f
   js/settings.js   options: defaults, validation, localStorage (pure, unit-tested)
   js/player.js     picks the player for each song (same interface for every service)
   js/spotify-player.js  Spotify embed via the iFrame API; preview = credentialless iframe
+  js/youtube-player.js  YouTube embed via the IFrame Player API (always the full video)
   js/server.js     detects server.py (GET api/ping)
-  js/track-info.js song data for Reveal: server.py, or Spotify oEmbed (title + cover)
+  js/track-info.js song data for Reveal: server.py, or Spotify/YouTube oEmbed
   js/version.js    VERSION shown on the start screen (must match package.json)
   js/links.js      which service a scanned/pasted link is (pure, unit-tested)
   js/spotify.js    pure functions for Spotify links (no browser APIs, unit-tested)
+  js/youtube.js    pure functions for YouTube links: video id and start time (unit-tested)
   icon.svg         logo and favicon
   logos/           the Spotify icon, shown on the cover while a song plays (Simple Icons, CC0)
   vendor/          third-party code copied as-is (qr-scanner); never edit, not linted

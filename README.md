@@ -15,26 +15,40 @@
 
 ---
 
-Each card has a QR code with a [Spotify](https://open.spotify.com/) song link: Guessify plays the song for a few seconds with its cover hidden, and then you reveal it.
+Each card has a QR code with a [Spotify](https://open.spotify.com/) song or [YouTube](https://www.youtube.com/) video link: Guessify plays the song for a few seconds with its cover hidden, and then you reveal it.
 
 ## How to use it
 
 1. Open Guessify on a phone and tap **Start**. Allow the camera.
-2. Scan a card's QR code (or paste a Spotify song link). After a short countdown, the song plays by itself for a few seconds, with its cover hidden.
+2. Scan a card's QR code (or paste a Spotify or YouTube link). After a short countdown, the song plays by itself for a few seconds, with its cover hidden.
 3. Guess the song, then tap **Reveal** to see it. **↻ Play again** plays it again; **Scan the next one** goes back to the camera.
 
 The start screen has the **options** (saved in the browser) and the full **instructions**, in English and Catalan:
 
-| Option       | Default    | What it does                                                                                                                      |
-| ------------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Mode         | Serverless | Serverless: Reveal shows the title and cover. Server: also the artist and year (needs `server.py`)                                |
-| Duration     | 20 s       | How long the song plays (5–120 s)                                                                                                 |
-| Countdown    | 3 s        | "Get ready!" before the song (0–10 s; 0 = none)                                                                                   |
-| Preview only | On         | Spotify's 30-second preview, no account needed. Off: the full song, logged in to Spotify, in a computer browser other than Safari |
+| Option       | Default    | What it does                                                                                                                                                          |
+| ------------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mode         | Serverless | Serverless: Reveal shows the title and cover. Server: also the artist and year of Spotify songs (needs `server.py`)                                                   |
+| Duration     | 20 s       | How long the song plays (5–120 s)                                                                                                                                     |
+| Countdown    | 3 s        | "Get ready!" before the song (0–10 s; 0 = none)                                                                                                                       |
+| Preview only | On         | Spotify's 30-second preview, no account needed. Off: the full song, logged in to Spotify, in a computer browser other than Safari. YouTube always plays the full song |
 
 ### Making cards
 
-Any QR code with a Spotify **song** link works: `https://open.spotify.com/track/…` (in Spotify: _Share → Copy Song Link_) or `spotify:track:…`. Put the QR on one side of the card and, if you like, the title, artist and year on the other. Short links (`spotify.link/…`), albums and playlists don't work.
+Any QR code with one of these links works:
+
+- A Spotify **song**: `https://open.spotify.com/track/…` (in Spotify: _Share → Copy Song Link_) or `spotify:track:…`. Short links (`spotify.link/…`), albums and playlists don't work.
+- A YouTube **video**: `https://www.youtube.com/watch?v=…`, `https://youtu.be/…` (YouTube's _Share_ link), `https://music.youtube.com/watch?v=…`, or a `/shorts/`, `/embed/` or `/live/` link. A start time in the link starts the song there (see below). YouTube plays the full song with no account, but it may show an ad first, and Reveal shows the title and the channel, not the year. Videos whose owner doesn't allow embedding can't be played.
+
+Put the QR on one side of the card and, if you like, the title, artist and year on the other.
+
+#### Starting a YouTube video at a given second
+
+Add `t=` and the seconds to a YouTube link, and the song starts there (also with **↻ Play again**): handy to skip a long intro. Use `?` if the link has no `?` yet, `&` if it has:
+
+- `https://youtu.be/dQw4w9WgXcQ?t=43` starts at 0:43.
+- `https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1m30s` starts at 1:30 (`90`, `90s` and `1m30s` all work; so does `start=` instead of `t=`).
+
+In YouTube, _Share → Start at_ makes this link for you.
 
 ## A non-commercial hobby project
 
@@ -91,7 +105,7 @@ Every pull request runs these checks on GitHub Actions. Every push to `main` dep
 
 ## Server mode (optional)
 
-Guessify works without a server (**Serverless**): Reveal shows the song's title and cover, which Spotify lets the browser read.
+Guessify works without a server (**Serverless**): Reveal shows the song's title and cover, which Spotify lets the browser read. Server mode only adds to Spotify songs: for YouTube videos, Reveal always shows the title, channel and thumbnail from YouTube's oEmbed, which the browser can read, and never the year.
 
 The artist and year are only on Spotify's embed page, which the browser can't read (no CORS). [`server.py`](server.py) reads it for Guessify: it serves the page and adds `GET /api/track?id=<id>` (title, artist, year and cover) and `GET /api/ping`. It only needs Python 3.10+.
 
@@ -116,10 +130,12 @@ Guessify detects the server by itself: without one, the **Server** mode can't be
 | `public/js/i18n.js`           | Every text users see, in English and Catalan, and the language switch                                                                                              |
 | `public/js/player.js`         | Picks the player for each song                                                                                                                                     |
 | `public/js/spotify-player.js` | The Spotify player (embed + iFrame API), with the anonymous preview mode                                                                                           |
+| `public/js/youtube-player.js` | The YouTube player (embed + IFrame Player API)                                                                                                                     |
 | `public/js/server.js`         | Detects whether `server.py` is behind the page                                                                                                                     |
-| `public/js/track-info.js`     | Song data for Reveal: from the server, or from Spotify's oEmbed (title and cover)                                                                                  |
+| `public/js/track-info.js`     | Song data for Reveal: from the server, or from Spotify's or YouTube's oEmbed                                                                                       |
 | `public/js/links.js`          | Tells which service a scanned or pasted link is, and takes the link out of a pasted text                                                                           |
 | `public/js/spotify.js`        | Reads the track id from a Spotify link                                                                                                                             |
+| `public/js/youtube.js`        | Reads the video id and the start time from a YouTube link                                                                                                          |
 | `public/js/version.js`        | Guessify's version, shown on the start screen                                                                                                                      |
 | `public/icon.svg`             | Logo and favicon                                                                                                                                                   |
 | `public/logos/spotify.svg`    | The Spotify icon, shown while a song plays to say where it comes from. From [Simple Icons](https://simpleicons.org/) (CC0); "Spotify" is a trademark of Spotify AB |
@@ -184,4 +200,4 @@ Treat it as a hobby project: review the code before reusing it.
 
 [MIT](LICENSE) © 2026 Carles Sole Grau
 
-Guessify is an independent project and is not affiliated with, endorsed by or sponsored by [Spotify](https://www.spotify.com/). "Spotify" is a trademark of Spotify AB.
+Guessify is an independent project and is not affiliated with, endorsed by or sponsored by [Spotify](https://www.spotify.com/) or [YouTube](https://www.youtube.com/). "Spotify" is a trademark of Spotify AB. "YouTube" is a trademark of Google LLC.
