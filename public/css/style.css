@@ -413,6 +413,11 @@ body[data-screen='start'] .btn-home {
   margin-top: 0;
 }
 
+/* YouTube requires embedded players of at least 200 × 200 px. */
+body[data-provider='youtube'] {
+  --stage-h: 200px;
+}
+
 .stage,
 .player {
   position: fixed;
