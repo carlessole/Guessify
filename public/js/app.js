@@ -1,11 +1,15 @@
 // Guessify: screens, the QR scanner, song playback and reveal.
 import QrScanner from '../vendor/qr-scanner/qr-scanner.min.js';
+import { SERVER_URL } from './config.js';
 import * as player from './player.js';
+import { detectServer } from './server.js';
 import { extractLink, parseSpotifyTrack } from './spotify.js';
 import { fetchTrackInfo } from './track-info.js';
 
 // Settings (they become options later).
-const settings = { duration: 20, countdown: true, previewOnly: true };
+// mode: where Reveal gets the song data. 'serverless': title and cover (Spotify's
+// oEmbed); 'server': also artist and year, from server.py.
+const settings = { duration: 20, countdown: true, previewOnly: true, mode: 'serverless' };
 
 const COUNTDOWN_SECONDS = 3;
 const TAP_TO_PLAY_AFTER_MS = 6000; // if nothing plays by then, the browser blocked the sound
@@ -21,7 +25,12 @@ const state = {
   tick: null,
   tapTimer: null,
   wakeLock: null,
+  server: 'checking', // is server.py behind the page? 'checking' | 'ok' | 'none'
 };
+
+// Mode really used: Server only if it was chosen and there is a server.
+const mode = () =>
+  settings.mode === 'server' && state.server !== 'none' ? 'server' : 'serverless';
 
 // ---------------------------------------------------------------- screens
 
@@ -119,7 +128,8 @@ function onCode(text, fromLink = false) {
   keepScreenOn();
   // Fetch the song data while the countdown runs, so Reveal is instant.
   const song = { id: track.id, info: null };
-  song.infoPromise = fetchTrackInfo(song.id).then((info) => (song.info = info));
+  const serverUrl = mode() === 'server' ? SERVER_URL : null;
+  song.infoPromise = fetchTrackInfo(song.id, { serverUrl }).then((info) => (song.info = info));
   state.song = song;
   if (settings.countdown) countdown(() => playSong(song));
   else playSong(song);
@@ -254,11 +264,42 @@ function stopSong() {
   document.body.classList.remove('is-playing');
 }
 
+// ---------------------------------------------------------------- mode
+
+const MODE_NOTES = {
+  checking: 'Looking for a server…',
+  none:
+    'Server mode is off: no server.py behind this page. Without a server, Spotify only ' +
+    'lets the browser read the title and cover, not the artist or year.',
+};
+
+// The mode selector: "Server" can't be chosen without a server, and a note says why.
+function renderMode() {
+  const select = $('opt-mode');
+  select.querySelector('option[value="server"]').disabled = state.server === 'none';
+  select.value = mode();
+  const note = MODE_NOTES[state.server];
+  $('mode-note').hidden = !note;
+  $('mode-note').textContent = note ?? '';
+}
+
+async function findServer() {
+  renderMode();
+  state.server = (await detectServer(SERVER_URL)) ? 'ok' : 'none';
+  renderMode();
+}
+
 // ---------------------------------------------------------------- setup
 
 function init() {
   player.mount($('spotify'));
   player.loadApi().catch(() => {}); // preload, so the first song doesn't wait
+
+  $('opt-mode').addEventListener('change', (event) => {
+    settings.mode = event.target.value;
+    renderMode();
+  });
+  findServer();
 
   $('btn-start').addEventListener('click', startScanning);
   $('btn-next').addEventListener('click', startScanning);

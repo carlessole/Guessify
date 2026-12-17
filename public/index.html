@@ -18,6 +18,17 @@
         <h1>Guessify</h1>
         <p class="sub">Scan a card, listen to the song and guess it.</p>
         <button id="btn-start" class="btn btn-primary btn-big" type="button">Start</button>
+
+        <div class="options">
+          <label class="option">
+            <span>Mode</span>
+            <select id="opt-mode">
+              <option value="serverless">Serverless</option>
+              <option value="server">Server (artist and year)</option>
+            </select>
+          </label>
+          <p id="mode-note" class="note" hidden></p>
+        </div>
       </div>
     </section>
 

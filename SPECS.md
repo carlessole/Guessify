@@ -44,23 +44,23 @@ Milestones follow the build order.
 
 ## 5. Reveal
 
-- [ ] A **Reveal** button shows the cover and the title (Serverless) or the cover, year, title and artist (Server mode).
+- [x] A **Reveal** button shows the cover and the title (Serverless) or the cover, year, title and artist (Server mode).
 - [x] Reveal also uncovers the Spotify player; if the song had stopped, the player is reloaded first so it shows the track instead of Spotify's "listen to the full track" ad.
 - [x] If no data can be fetched, it says so.
 - [x] **Scan the next one** goes back to the scanner.
 
 ## 6. Server mode (optional)
 
-- [ ] `server.py` serves the page and `GET /api/track?id=<id>` → title, artist, year and cover, read from Spotify's public embed page.
-- [ ] `GET /api/ping` → `{"ok": true}`; the API sends open CORS so the page can be hosted elsewhere.
-- [ ] The page detects whether a server is behind it (`api/ping`, waiting long enough for a sleeping free host to wake up).
-- [ ] Without a server, the **Server** option is disabled and a note explains why (no server; Spotify only lets the browser read the title and cover).
-- [ ] The address of a remote server (for the GitHub Pages version) is configurable.
+- [x] `server.py` serves the page and `GET /api/track?id=<id>` → title, artist, year and cover, read from Spotify's public embed page.
+- [x] `GET /api/ping` → `{"ok": true}`; the API sends open CORS so the page can be hosted elsewhere.
+- [x] The page detects whether a server is behind it (`api/ping`, waiting long enough for a sleeping free host to wake up).
+- [x] Without a server, the **Server** option is disabled and a note explains why (no server; Spotify only lets the browser read the title and cover).
+- [x] The address of a remote server (for the GitHub Pages version) is configurable.
 
 ## 7. Options
 
 - [ ] Shown on the start screen, open by default, saved in the browser.
-- [ ] **Mode**: Serverless (default) or Server (full).
+- [x] **Mode**: Serverless (default) or Server (full).
 - [ ] **Duration**: 5–120 s, default 20.
 - [ ] **Countdown**: on by default.
 - [ ] **Preview only**: on by default.
