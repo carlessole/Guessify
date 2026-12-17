@@ -23,6 +23,7 @@ public/            everything that is published (GitHub Pages serves only this f
   js/track-info.js song data for Reveal: server.py, or Spotify oEmbed (title + cover)
   js/spotify.js    pure functions for Spotify links (no browser APIs, unit-tested)
   icon.svg         logo and favicon
+  logos/           the Spotify icon, shown on the cover while a song plays (Simple Icons, CC0)
   vendor/          third-party code copied as-is (qr-scanner); never edit, not linted
 server.py          optional server: serves public/ + /api/track, /api/ping (stdlib only)
 test/              unit tests: *.test.js (node --test), test_server.py (unittest)

@@ -439,13 +439,34 @@ body[data-screen='song'] .spotify {
   align-items: flex-end;
   justify-content: center;
   gap: 8px;
-  padding: 20px 0;
+  padding: 48px 0 20px; /* room at the top for the logo */
   background: var(--bg);
   box-shadow: 0 0 0 4px var(--bg); /* hides the player's edges peeking out */
 }
 
 body[data-screen='song'] .stage {
   display: flex;
+}
+
+/* Where the song comes from: the service's logo stays visible while the player is covered. */
+.provider {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--fg);
+}
+
+.provider img {
+  display: block;
+  width: 24px;
+  height: 24px;
 }
 
 /* "Reveal": the animation goes away and the Spotify player shows. */

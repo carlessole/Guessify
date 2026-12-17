@@ -34,6 +34,7 @@ Milestones follow the build order.
 - [x] The song **plays by itself** after the scan, with no extra tap (on Android and iPhone).
 - [x] Plays through the Spotify embed player, which stays on screen but **covered** by an animation, so the cover and title are not visible.
 - [x] The animation only moves while the song is really playing.
+- [x] While the player is covered, the cover shows the Spotify logo and "Playing on Spotify", so it is always clear where the song comes from.
 - [x] A progress bar and the remaining seconds are shown.
 - [x] The song stops automatically after the chosen duration (default 20 s), or when the 30 s preview ends.
 - [x] A **Stop** button ends it early; then it disappears and the screen stays.
