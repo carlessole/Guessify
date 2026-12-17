@@ -1,0 +1,88 @@
+# Guessify — Specs
+
+What Guessify must do. Each item is a requirement that can be checked by hand; tick it (`[x]`) in the pull request that makes it work.
+
+Milestones follow the build order.
+
+## 1. Start screen
+
+- [x] Shows the logo, the name "Guessify", a one-line tagline and a **Start** button.
+- [x] The browser tab shows the Guessify icon and the title "Guessify".
+- [x] Looks right on a phone (portrait) and on a desktop browser.
+- [ ] **Start** opens the scanner.
+- [ ] Has an **Instructions** section (collapsed by default) explaining how it works, which QR codes work, preview vs full song, and the two modes.
+
+## 2. Scanner
+
+- [ ] Opens the rear camera full screen, with a hint "Point at a card's QR code".
+- [ ] Reads a QR code and, if it is a Spotify track, starts the song flow.
+- [ ] Accepted formats: `https://open.spotify.com/track/<id>` (also with `/intl-xx/`, `/embed/` or `?si=…`) and `spotify:track:<id>`.
+- [ ] Any other QR (albums, playlists, other services, plain text) shows a short notice and keeps scanning; the same notice is not repeated while the code stays in view.
+- [ ] A short Spotify link shows a specific notice: use the full `open.spotify.com/track/…` link.
+- [ ] Below the camera, a box to **paste a Spotify link** and a **▶ Play** button, with the same rules as a QR. If the pasted text contains more than the link, the link is extracted.
+- [ ] If the camera can't be used (no permission, no HTTPS), the error is shown on the same screen and pasting a link still works.
+- [ ] The camera stops when leaving the scanner, and restarts when coming back to the tab.
+
+## 3. Countdown
+
+- [ ] After a valid scan: 3, 2, 1 with "Turn the phone!", then the song starts.
+- [ ] Can be turned off in the options (the song starts straight away).
+- [ ] The song data is fetched during the countdown.
+
+## 4. Song playback
+
+- [ ] The song **plays by itself** after the scan, with no extra tap (on Android and iPhone).
+- [ ] Plays through the Spotify embed player, which stays on screen but **covered** by an animation, so the cover and title are not visible.
+- [ ] The animation only moves while the song is really playing.
+- [ ] A progress bar and the remaining seconds are shown.
+- [ ] The song stops automatically after the chosen duration (default 20 s), or when the 30 s preview ends.
+- [ ] A **Stop** button ends it early; then it disappears and the screen stays.
+- [ ] If nothing plays after 6 s (browser blocked the sound), a **Tap to play** button appears.
+- [ ] **Preview only** (default): plays Spotify's 30 s preview with no Spotify login, even if the browser is logged in (anonymous `credentialless` player on Chrome/Edge).
+- [ ] **Full song** (preview unchecked): plays from the beginning using the browser's Spotify session; the options warn that a Spotify login is needed, with a link to log in.
+- [ ] The screen doesn't turn off while playing (Wake Lock, where supported).
+
+## 5. Reveal
+
+- [ ] A **Reveal** button shows the cover and the title (Serverless) or the cover, year, title and artist (Server mode).
+- [ ] Reveal also uncovers the Spotify player; if the song had stopped, the player is reloaded first so it shows the track instead of Spotify's "listen to the full track" ad.
+- [ ] If no data can be fetched, it says so.
+- [ ] **Scan the next one** goes back to the scanner.
+
+## 6. Server mode (optional)
+
+- [ ] `server.py` serves the page and `GET /api/track?id=<id>` → title, artist, year and cover, read from Spotify's public embed page.
+- [ ] `GET /api/ping` → `{"ok": true}`; the API sends open CORS so the page can be hosted elsewhere.
+- [ ] The page detects whether a server is behind it (`api/ping`, waiting long enough for a sleeping free host to wake up).
+- [ ] Without a server, the **Server** option is disabled and a note explains why (no server; Spotify only lets the browser read the title and cover).
+- [ ] The address of a remote server (for the GitHub Pages version) is configurable.
+
+## 7. Options
+
+- [ ] Shown on the start screen, open by default, saved in the browser.
+- [ ] **Mode**: Serverless (default) or Server (full).
+- [ ] **Duration**: 5–120 s, default 20.
+- [ ] **Countdown**: on by default.
+- [ ] **Preview only**: on by default.
+
+## 8. Languages
+
+- [ ] English (default) and Catalan, with a selector on the start screen; the choice is saved.
+- [ ] Every visible text, including the instructions and notices, is translated.
+
+## 9. Navigation
+
+- [ ] A **← Home** button on every screen except the start screen; it stops the camera, the countdown and the music.
+
+## 10. Quality and release
+
+- [ ] Works on iPhone (Safari) and Android (Chrome): 5 cards in a row play without touching anything.
+- [ ] Works from GitHub Pages (Serverless) and from `server.py` (Server).
+- [ ] README and CLAUDE.md describe the final behaviour.
+- [ ] Release tagged `v1.0.0`.
+
+## Out of scope
+
+- Music services other than Spotify (YouTube, Tidal, Apple Music…).
+- Short Spotify links (`spotify.link`): they can't be resolved from the browser.
+- Accounts, scores or sync between phones: Guessify is used with physical cards around one phone.
