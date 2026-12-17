@@ -85,8 +85,23 @@ Milestones follow the build order.
 - [x] README and CLAUDE.md describe the final behaviour.
 - [x] Release `v0.1.0`: version in `package.json`, `public/js/version.js` and `CHANGELOG.md`, and a git tag.
 
+## 11. YouTube links
+
+- [ ] A QR or a pasted link to a YouTube video plays it like a Spotify song: countdown, covered player, progress, Stop, Play again, Tap to play and Reveal.
+- [ ] Accepted formats: `https://www.youtube.com/watch?v=<id>`, `https://youtu.be/<id>`, `https://music.youtube.com/watch?v=<id>`, `https://m.youtube.com/watch?v=<id>`, `/shorts/<id>`, `/embed/<id>` and `/live/<id>`, with or without extra parameters.
+- [ ] A start time in the link (`t=90`, `t=1m30s` or `start=90`) starts the song there, also on Play again.
+- [ ] Plays through the YouTube embed (IFrame Player API), always the full video, no login; the **Preview only** option doesn't apply.
+- [ ] Reveal shows the video's title, channel (without " - Topic") and thumbnail, from YouTube's oEmbed, in both modes; there is no year.
+- [ ] A video that can't be played in an embed (removed, private or not allowed by its owner) shows an error screen that says so.
+- [ ] The instructions and the scanner texts mention YouTube links.
+- [ ] The player is at least 200 × 200 px while a YouTube video is on screen (YouTube's minimum for embedded players).
+- [ ] The instructions say that a YouTube video may start with an ad that can't be skipped (the player is covered), and that if it happens often we'll look for a way to handle it.
+- [ ] While the player is covered, the cover shows the YouTube logo and "Playing on YouTube", like the Spotify logo for Spotify songs.
+- [ ] The **Privacy and terms** section and the README also cover YouTube: the Google Privacy Policy and the YouTube Terms of Service (linked).
+
 ## Out of scope
 
-- Music services other than Spotify (YouTube, Tidal, Apple Music…).
+- Music services other than Spotify and YouTube (Tidal, Apple Music…).
+- The year of a YouTube video: YouTube doesn't give a song's release year.
 - Short Spotify links (`spotify.link`): they can't be resolved from the browser.
 - Accounts, scores or sync between phones: Guessify is used with physical cards around one phone.
