@@ -51,7 +51,7 @@
       </div>
     </section>
 
-    <!-- Song: plays with the cover hidden -->
+    <!-- Song: plays with the cover hidden, then Reveal shows it -->
     <section class="screen" id="screen-song">
       <div class="center-col">
         <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
@@ -60,6 +60,15 @@
           ▶ Tap to play
         </button>
         <button id="btn-stop" class="btn" type="button">■ Stop</button>
+
+        <div id="reveal" class="reveal" hidden>
+          <img id="reveal-cover" class="reveal-cover" alt="" hidden />
+          <div id="reveal-year" class="reveal-year"></div>
+          <div id="reveal-title" class="reveal-title"></div>
+          <div id="reveal-artist" class="reveal-artist"></div>
+        </div>
+
+        <button id="btn-reveal" class="btn" type="button">Reveal</button>
         <button id="btn-next" class="btn btn-primary btn-big" type="button">
           Scan the next one
         </button>

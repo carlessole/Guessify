@@ -1,7 +1,8 @@
-// Guessify: screens, the QR scanner and song playback.
+// Guessify: screens, the QR scanner, song playback and reveal.
 import QrScanner from '../vendor/qr-scanner/qr-scanner.min.js';
 import * as player from './player.js';
 import { extractLink, parseSpotifyTrack } from './spotify.js';
+import { fetchTrackInfo } from './track-info.js';
 
 // Settings (they become options later).
 const settings = { duration: 20, countdown: true, previewOnly: true };
@@ -14,7 +15,7 @@ const $ = (id) => document.getElementById(id);
 
 const state = {
   scanner: null,
-  song: null, // { id }
+  song: null, // { id, info, infoPromise }: the song on screen
   play: null, // { song, startedAt, stopped }: the current playback
   countdown: null,
   tick: null,
@@ -116,9 +117,12 @@ function onCode(text, fromLink = false) {
   document.activeElement?.blur(); // close the phone keyboard
   navigator.vibrate?.(80);
   keepScreenOn();
-  state.song = { id: track.id };
-  if (settings.countdown) countdown(() => playSong(state.song));
-  else playSong(state.song);
+  // Fetch the song data while the countdown runs, so Reveal is instant.
+  const song = { id: track.id, info: null };
+  song.infoPromise = fetchTrackInfo(song.id).then((info) => (song.info = info));
+  state.song = song;
+  if (settings.countdown) countdown(() => playSong(song));
+  else playSong(song);
 }
 
 // ---------------------------------------------------------------- countdown
@@ -154,6 +158,9 @@ function playSong(song) {
 
   $('btn-tap-play').hidden = true;
   $('btn-stop').hidden = false;
+  $('btn-reveal').hidden = false;
+  $('reveal').hidden = true;
+  document.body.classList.remove('revealed');
   $('progress-bar').style.width = '0%';
   $('remaining').textContent = 'Loading…';
   show('song');
@@ -211,6 +218,31 @@ function endSong() {
   $('remaining').textContent = 'Time’s up!';
 }
 
+// ---------------------------------------------------------------- reveal
+
+// Shows the song data and uncovers the Spotify player.
+async function reveal() {
+  const play = state.play;
+  if (!play) return;
+  $('btn-reveal').hidden = true;
+  const info = play.song.info ?? (await play.song.infoPromise);
+  if (state.play !== play || currentScreen() !== 'song') return; // left the song while waiting
+
+  $('reveal-title').textContent = info?.title ?? "Couldn't get the song details.";
+  $('reveal-artist').textContent = info?.artist ?? '';
+  $('reveal-year').textContent = info?.year ?? '';
+  const cover = $('reveal-cover');
+  cover.hidden = !info?.cover;
+  if (info?.cover) cover.src = info.cover;
+  $('reveal').hidden = false;
+
+  // A finished preview leaves Spotify's "listen to the full track" ad in the
+  // player: load the track again so it shows the song.
+  // (Only once it has stopped: reloading would cut a song that is playing or starting.)
+  if (play.stopped) player.showTrack(play.song.id);
+  document.body.classList.add('revealed');
+}
+
 // Stops everything that may be running: countdown, timers and music.
 function stopSong() {
   clearInterval(state.countdown);
@@ -232,6 +264,7 @@ function init() {
   $('btn-next').addEventListener('click', startScanning);
   $('btn-error-next').addEventListener('click', startScanning);
   $('btn-stop').addEventListener('click', endSong);
+  $('btn-reveal').addEventListener('click', reveal);
   $('btn-tap-play').addEventListener('click', () => {
     $('btn-tap-play').hidden = true;
     $('remaining').textContent = 'Loading…';

@@ -96,6 +96,16 @@ export function play() {
   setTimeout(() => wantsToPlay && controller?.play(), 1500);
 }
 
+/**
+ * Loads the track again without playing it. When the preview ends, Spotify
+ * shows an ad for the full track instead of the track card; this brings the
+ * card (cover, title, artist) back.
+ */
+export function showTrack(id) {
+  wantsToPlay = false;
+  controller?.loadUri(`spotify:track:${id}`);
+}
+
 export function pause() {
   wantsToPlay = false;
   controller?.pause();

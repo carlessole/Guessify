@@ -27,7 +27,7 @@ Milestones follow the build order.
 
 - [x] After a valid scan: 3, 2, 1 with "Turn the phone!", then the song starts.
 - [ ] Can be turned off in the options (the song starts straight away).
-- [ ] The song data is fetched during the countdown.
+- [x] The song data is fetched during the countdown.
 
 ## 4. Song playback
 
@@ -45,9 +45,9 @@ Milestones follow the build order.
 ## 5. Reveal
 
 - [ ] A **Reveal** button shows the cover and the title (Serverless) or the cover, year, title and artist (Server mode).
-- [ ] Reveal also uncovers the Spotify player; if the song had stopped, the player is reloaded first so it shows the track instead of Spotify's "listen to the full track" ad.
-- [ ] If no data can be fetched, it says so.
-- [ ] **Scan the next one** goes back to the scanner.
+- [x] Reveal also uncovers the Spotify player; if the song had stopped, the player is reloaded first so it shows the track instead of Spotify's "listen to the full track" ad.
+- [x] If no data can be fetched, it says so.
+- [x] **Scan the next one** goes back to the scanner.
 
 ## 6. Server mode (optional)
 

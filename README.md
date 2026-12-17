@@ -31,8 +31,9 @@ Every pull request runs these checks on GitHub Actions. Every push to `main` dep
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `public/index.html`         | The screens of the app                                                                                                   |
 | `public/css/style.css`      | Styles                                                                                                                   |
-| `public/js/app.js`          | App logic: screens, the QR scanner, countdown and playback                                                               |
+| `public/js/app.js`          | App logic: screens, the QR scanner, countdown, playback and reveal                                                       |
 | `public/js/player.js`       | The Spotify player (embed + iFrame API), with the anonymous preview mode                                                 |
+| `public/js/track-info.js`   | Song data for Reveal (title and cover from Spotify's oEmbed)                                                             |
 | `public/js/spotify.js`      | Reads the track id from a Spotify link                                                                                   |
 | `public/icon.svg`           | Logo and favicon                                                                                                         |
 | `public/vendor/qr-scanner/` | [qr-scanner](https://github.com/nimiq/qr-scanner) 1.4.2 (MIT), copied as-is from npm so Guessify doesn't depend on a CDN |
@@ -62,7 +63,7 @@ Every pull request runs these checks on GitHub Actions. Every push to `main` dep
 | `.gitignore`                       | Files git must not track: `node_modules/`, OS and editor files, Python caches, `.env` secrets, personal Claude Code files                                           |
 | `.vscode/extensions.json`          | VS Code suggests installing the Prettier, ESLint and EditorConfig extensions                                                                                        |
 | `.vscode/settings.json`            | VS Code formats files with Prettier on save                                                                                                                         |
-| `test/spotify.test.js`             | Unit tests for `public/js/spotify.js`, run with `npm test`                                                                                                          |
+| `test/*.test.js`                   | Unit tests for the modules in `public/js/` that don't need a browser, run with `npm test`                                                                           |
 | `.github/workflows/ci.yml`         | **CI**: runs ESLint, the Prettier check and the tests on every pull request and push to `main`. Required to merge                                                   |
 | `.github/workflows/pages.yml`      | **Deploy**: publishes `public/` to GitHub Pages on every push to `main`                                                                                             |
 | `.github/dependabot.yml`           | [Dependabot](https://docs.github.com/code-security/dependabot) opens weekly PRs to update the dev tools and GitHub Actions                                          |

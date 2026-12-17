@@ -7,7 +7,7 @@
   --accent2: #ffc24f;
   --border: #3a3655;
   --radius: 14px;
-  --stage-h: 200px; /* height of the animation that covers the Spotify player */
+  --stage-h: 152px; /* height of the compact Spotify player, and of the animation that covers it */
   --top: max(1rem, env(safe-area-inset-top));
   font-family:
     system-ui,
@@ -268,13 +268,18 @@ body[data-screen='song'] .spotify {
   align-items: flex-end;
   justify-content: center;
   gap: 8px;
-  padding: 30px 0;
+  padding: 20px 0;
   background: var(--bg);
   box-shadow: 0 0 0 4px var(--bg); /* hides the player's edges peeking out */
 }
 
 body[data-screen='song'] .stage {
   display: flex;
+}
+
+/* "Reveal": the animation goes away and the Spotify player shows. */
+body.revealed .stage {
+  display: none;
 }
 
 /* Equalizer bars: they only move while the song is really playing. */
@@ -363,6 +368,45 @@ body.is-playing .stage span {
   font-size: 1.1rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Reveal ---------- */
+.reveal {
+  width: 100%;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--bg2);
+}
+
+.reveal-cover {
+  display: block;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 0.75rem;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 40%);
+}
+
+.reveal-year {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--accent2);
+}
+
+.reveal-year:empty,
+.reveal-artist:empty {
+  display: none;
+}
+
+.reveal-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.reveal-artist {
+  color: var(--muted);
 }
 
 /* ---------- Error ---------- */
