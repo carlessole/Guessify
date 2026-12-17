@@ -464,19 +464,25 @@ body[data-screen='song'] .stage {
   display: flex;
 }
 
-/* Where the song comes from: the service's logo stays visible while the player is covered. */
+/* Where the song comes from: the service's logo stays visible while the player is covered.
+   Only the one of the song on screen shows (body[data-provider], set by app.js). */
 .provider {
   position: absolute;
   top: 12px;
   left: 0;
   right: 0;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   gap: 8px;
   margin: 0;
   font-size: 0.95rem;
   color: var(--fg);
+}
+
+body[data-provider='spotify'] .provider[data-provider='spotify'],
+body[data-provider='youtube'] .provider[data-provider='youtube'] {
+  display: flex;
 }
 
 .provider img {

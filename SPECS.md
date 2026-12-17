@@ -96,7 +96,7 @@ Milestones follow the build order.
 - [x] The instructions and the scanner texts mention YouTube links.
 - [x] The player is at least 200 × 200 px while a YouTube video is on screen (YouTube's minimum for embedded players).
 - [ ] The instructions say that a YouTube video may start with an ad that can't be skipped (the player is covered), and that if it happens often we'll look for a way to handle it.
-- [ ] While the player is covered, the cover shows the YouTube logo and "Playing on YouTube", like the Spotify logo for Spotify songs.
+- [x] While the player is covered, the cover shows the YouTube logo and "Playing on YouTube", like the Spotify logo for Spotify songs.
 - [ ] The **Privacy and terms** section and the README also cover YouTube: the Google Privacy Policy and the YouTube Terms of Service (linked).
 
 ## Out of scope

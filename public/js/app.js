@@ -175,7 +175,7 @@ function playSong(song, { keepReveal = false } = {}) {
   }
   $('progress-bar').style.width = '0%';
   $('remaining').textContent = t('loading');
-  document.body.dataset.provider = song.provider; // the player's size depends on it (style.css)
+  document.body.dataset.provider = song.provider; // the player's size and the logo on the cover depend on it (style.css)
   show('song');
 
   state.tick = setInterval(tick, TICK_MS);

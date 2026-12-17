@@ -134,6 +134,7 @@ export const TEXTS = {
     home: '← Home',
     playAgain: '↻ Play again',
     onSpotify: 'Playing on Spotify',
+    onYoutube: 'Playing on YouTube',
   },
   ca: {
     tagline: 'Escaneja una carta, escolta la cançó i endevina-\u2060la.', // \u2060: no line break at the hyphen
@@ -265,6 +266,7 @@ export const TEXTS = {
     home: '← Inici',
     playAgain: '↻ Torna-la a posar',
     onSpotify: 'Sonant a Spotify',
+    onYoutube: 'Sonant a YouTube',
   },
 };
 
