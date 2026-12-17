@@ -36,6 +36,10 @@ The start screen has the **options** (saved in the browser) and the full **instr
 
 Any QR code with a Spotify **song** link works: `https://open.spotify.com/track/…` (in Spotify: _Share → Copy Song Link_) or `spotify:track:…`. Put the QR on one side of the card and, if you like, the title, artist and year on the other. Short links (`spotify.link/…`), albums and playlists don't work.
 
+## Privacy and terms
+
+Guessify collects no personal data: no accounts, no analytics and no cookies of its own. The options and the language are saved only in the browser, and the camera is only used in the browser to read QR codes. The songs play, and their data for Reveal is read, through the official Spotify player, which follows the [Spotify Privacy Policy](https://www.spotify.com/legal/privacy-policy/). In Server mode, the id of each Spotify song is also sent to `server.py`. Playing Spotify songs means agreeing to the [Spotify Terms of Use](https://www.spotify.com/legal/end-user-agreement/). The start screen has a **Privacy and terms** section that says the same, in English and Catalan.
+
 ## Development
 
 Guessify itself is plain HTML, CSS and JavaScript, with no build step. Node.js (22+) is only needed for the development tools:
