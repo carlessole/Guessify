@@ -34,11 +34,12 @@ Every pull request runs these checks on GitHub Actions. Every push to `main` dep
 
 **Project files:**
 
-| Path        | What it is                                                 |
-| ----------- | ---------------------------------------------------------- |
-| `README.md` | This page                                                  |
-| `CLAUDE.md` | Conventions for AI agents (and humans) working on the code |
-| `LICENSE`   | MIT License                                                |
+| Path        | What it is                                                             |
+| ----------- | ---------------------------------------------------------------------- |
+| `README.md` | This page                                                              |
+| `SPECS.md`  | What Guessify must do, as a checklist ticked off as features are built |
+| `CLAUDE.md` | Conventions for AI agents (and humans) working on the code             |
+| `LICENSE`   | MIT License                                                            |
 
 <details>
 <summary><b>Tooling and configuration files</b></summary>

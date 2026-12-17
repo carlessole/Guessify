@@ -6,7 +6,7 @@ Guidance for Claude Code (and other AI coding agents) working in this repository
 
 Guessify is a music guesser that runs in a phone's browser. Each card has a QR code with a Spotify track link; Guessify scans it, plays the song for a few seconds with the cover hidden, and then lets everyone reveal it.
 
-Feature roadmap, in order: start screen ✅ → QR scanner + paste a link → Spotify playback (countdown, stop) → reveal (oEmbed) → optional `server.py` server mode with server detection → i18n (English, Catalan) → options and Home button → final docs and `v1.0.0`.
+**[`SPECS.md`](SPECS.md) is the source of truth for what Guessify must do**, in build order.
 
 ## Structure
 
@@ -34,6 +34,7 @@ python3 -m http.server -d public     # run Guessify locally (http://localhost:80
 - **Spotify only.** Playback goes through the Spotify embed (iFrame API); no other music providers, including for metadata.
 - **Keep it simple.** Small, readable functions; no frameworks. Prefer the smallest change that solves the problem.
 - **Mobile first.** Everything must work on Android (Chrome) and iPhone (Safari). The camera needs HTTPS or `localhost`.
+- When a PR makes a spec in `SPECS.md` work, tick it (`[x]`) in that same PR. New requirements go to `SPECS.md` first.
 - Update `README.md` (and this file) when behaviour, structure or commands change. Every file added to the repository must be listed in the README's _Repository layout_ section.
 
 ## Git workflow
